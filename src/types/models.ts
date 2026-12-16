@@ -47,6 +47,16 @@ export interface CoachProfile {
   updatedAt?: string;
 }
 
+export type AllowedCoachPreset = 'head' | 'assistant' | 'observer';
+
+export interface AllowedCoach {
+  email: string; // normalized lowercase doc ID
+  note: string;
+  defaultPreset: AllowedCoachPreset;
+  addedBy: string;
+  createdAt: string;
+}
+
 export interface PlayerStats {
   spike: number;
   pass: number;

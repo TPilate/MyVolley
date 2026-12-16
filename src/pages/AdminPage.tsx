@@ -2,20 +2,28 @@ import React, { useState } from 'react';
 import {
   CheckCircle2,
   Database,
+  MailCheck,
+  Plus,
   RefreshCw,
   ShieldCheck,
+  Trash2,
   UserCheck,
   UserX,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
+import { SUPERADMIN_EMAIL } from '../lib/firebase';
 import { SEED_COUNTS } from '../lib/seedFirestore';
 import {
   assistantCoachPermissions,
   fullPermissions,
   observerCoachPermissions,
 } from '../lib/volleyball';
-import type { CoachPermissions, CoachProfile } from '../types/models';
+import type {
+  AllowedCoachPreset,
+  CoachPermissions,
+  CoachProfile,
+} from '../types/models';
 
 const PERM_GROUPS: Array<{
   module: keyof CoachPermissions;
@@ -62,10 +70,17 @@ const PERM_GROUPS: Array<{
   },
 ];
 
+const PRESET_LABEL: Record<AllowedCoachPreset, string> = {
+  head: 'Head Coach (Full CRUD)',
+  assistant: 'Assistant Coach (No Delete)',
+  observer: 'View Only / Notes Only',
+};
+
 export function AdminPage() {
   const { isSuperAdmin, user } = useAuth();
   const {
     coaches,
+    allowedCoaches,
     exercises,
     knowledgeArticles,
     courtScenes,
@@ -73,9 +88,19 @@ export function AdminPage() {
     seeding,
     seedDatabase,
     updateCoachAccess,
+    addAllowedCoachEmail,
+    removeAllowedCoachEmail,
   } = useData();
+
   const [savingUid, setSavingUid] = useState<string | null>(null);
   const [seedSuccess, setSeedSuccess] = useState<string | null>(null);
+
+  // Email Allowlist Form State
+  const [newEmail, setNewEmail] = useState('');
+  const [newNote, setNewNote] = useState('');
+  const [newPreset, setNewPreset] = useState<AllowedCoachPreset>('assistant');
+  const [allowBusy, setAllowBusy] = useState(false);
+  const [allowError, setAllowError] = useState<string | null>(null);
 
   if (!isSuperAdmin) {
     return (
@@ -83,11 +108,52 @@ export function AdminPage() {
         <ShieldCheck className="w-10 h-10 text-gray-400 mx-auto mb-3" />
         <h2 className="text-lg font-bold text-gray-900">Superadmin Access Required</h2>
         <p className="text-sm text-gray-500 mt-1">
-          Only a Superadmin can approve coaches and configure edit/delete permissions.
+          Only a Superadmin can manage allowed coach emails and configure edit/delete permissions.
         </p>
       </div>
     );
   }
+
+  const handleAddAllowedEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = newEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      setAllowError('Please enter a valid Google email address.');
+      return;
+    }
+    if (cleaned === SUPERADMIN_EMAIL.toLowerCase()) {
+      setAllowError('The primary Superadmin email is always allowed.');
+      return;
+    }
+    setAllowBusy(true);
+    setAllowError(null);
+    try {
+      await addAllowedCoachEmail(cleaned, newNote.trim(), newPreset);
+      setNewEmail('');
+      setNewNote('');
+      setNewPreset('assistant');
+    } catch (err) {
+      setAllowError(err instanceof Error ? err.message : 'Failed to add email.');
+    } finally {
+      setAllowBusy(false);
+    }
+  };
+
+  const handleRevokeEmail = async (email: string) => {
+    if (
+      !window.confirm(
+        `Revoke login access for ${email}? They will be immediately blocked from accessing MyVolley.`
+      )
+    ) {
+      return;
+    }
+    setAllowBusy(true);
+    try {
+      await removeAllowedCoachEmail(email);
+    } finally {
+      setAllowBusy(false);
+    }
+  };
 
   const togglePermission = async (
     target: CoachProfile,
@@ -110,7 +176,7 @@ export function AdminPage() {
     }
   };
 
-  const applyPreset = async (target: CoachProfile, preset: 'head' | 'assistant' | 'observer') => {
+  const applyPreset = async (target: CoachProfile, preset: AllowedCoachPreset) => {
     setSavingUid(target.uid);
     try {
       const permissions =
@@ -119,6 +185,14 @@ export function AdminPage() {
           : preset === 'assistant'
           ? assistantCoachPermissions()
           : observerCoachPermissions();
+      const targetEmail = (target.email || '').trim().toLowerCase();
+      if (
+        targetEmail &&
+        targetEmail !== SUPERADMIN_EMAIL.toLowerCase() &&
+        !allowedCoaches.some((a) => a.email === targetEmail)
+      ) {
+        await addAllowedCoachEmail(targetEmail, target.displayName, preset);
+      }
       await updateCoachAccess(target.uid, { status: 'active', permissions });
     } finally {
       setSavingUid(null);
@@ -141,17 +215,133 @@ export function AdminPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Superadmin — Coach Rights & DB</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
-            Approve coaches, set exact create/edit/delete permissions (enforced in Firestore rules),
-            and manage the seeded volleyball knowledge base.
-          </p>
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Superadmin — Access & Coach Rights</h1>
+        <p className="text-sm text-gray-500 mt-0.5">
+          Control exactly which Google emails are allowed to sign in, configure per-coach CRUD
+          permissions (enforced in Firestore rules), and sync the seeded volleyball DB.
+        </p>
+      </div>
+
+      {/* 1. Strict Email Allowlist Panel */}
+      <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <MailCheck className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="font-bold text-gray-900 text-sm">
+              Allowed Coach Emails (Strict Login Allowlist)
+            </h2>
+            <p className="text-xs text-gray-500 mt-0.5">
+              <strong>Only</strong> emails on this list can sign in to MyVolley. Any unlisted Google
+              account is rejected at the Firestore rule level and signed out automatically.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleAddAllowedEmail} className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <input
+            type="email"
+            required
+            value={newEmail}
+            onChange={(e) => setNewEmail(e.target.value)}
+            placeholder="coach.name@gmail.com"
+            className="md:col-span-4 rounded-xl border border-gray-200 px-3 py-2 text-sm"
+          />
+          <input
+            value={newNote}
+            onChange={(e) => setNewNote(e.target.value)}
+            maxLength={100}
+            placeholder="Coach name / note (optional)"
+            className="md:col-span-3 rounded-xl border border-gray-200 px-3 py-2 text-sm"
+          />
+          <select
+            value={newPreset}
+            onChange={(e) => setNewPreset(e.target.value as AllowedCoachPreset)}
+            className="md:col-span-3 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700"
+          >
+            <option value="assistant">Assistant Coach (No Delete)</option>
+            <option value="head">Head Coach (Full CRUD)</option>
+            <option value="observer">View Only / Notes Only</option>
+          </select>
+          <button
+            type="submit"
+            disabled={allowBusy}
+            className="md:col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Allow Email
+          </button>
+        </form>
+
+        {allowError && (
+          <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+            {allowError}
+          </div>
+        )}
+
+        <div className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden">
+          {/* Primary Superadmin always allowed */}
+          <div className="px-4 py-2.5 bg-blue-50/40 flex items-center justify-between gap-3 text-xs">
+            <div className="min-w-0">
+              <span className="font-bold text-gray-900">{SUPERADMIN_EMAIL}</span>
+              <span className="ml-2 text-gray-500">Primary Superadmin</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase shrink-0">
+              Always Allowed
+            </span>
+          </div>
+
+          {allowedCoaches.length === 0 ? (
+            <div className="px-4 py-4 text-xs text-gray-400 text-center bg-gray-50/40">
+              No additional coach emails added yet — only you ({SUPERADMIN_EMAIL}) can sign in right
+              now.
+            </div>
+          ) : (
+            allowedCoaches.map((ac) => {
+              const matchedCoach = coaches.find(
+                (c) => (c.email || '').toLowerCase() === ac.email.toLowerCase()
+              );
+              return (
+                <div
+                  key={ac.email}
+                  className="px-4 py-2.5 bg-white flex flex-wrap items-center justify-between gap-3 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-gray-900">{ac.email}</span>
+                      {ac.note && <span className="text-gray-500">· {ac.note}</span>}
+                      <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[10px] font-semibold">
+                        {PRESET_LABEL[ac.defaultPreset]}
+                      </span>
+                      {matchedCoach ? (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                          Signed In ({matchedCoach.displayName})
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-semibold">
+                          Invited
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleRevokeEmail(ac.email)}
+                    disabled={allowBusy}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Revoke
+                  </button>
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
 
-      {/* Knowledge Base Seed Status Card */}
+      {/* 2. Knowledge Base Seed Status Card */}
       <div className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
@@ -159,7 +349,8 @@ export function AdminPage() {
           </div>
           <div>
             <h2 className="font-semibold text-gray-900 text-sm">
-              Volleyball Knowledge DB (Extracted from <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">docs/</code> PDFs)
+              Volleyball Knowledge DB (Extracted from{' '}
+              <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">docs/</code> PDFs)
             </h2>
             <p className="text-xs text-gray-500 mt-1">
               Live in Firestore: <strong>{exercises.length}</strong> exercises ·{' '}
@@ -181,12 +372,17 @@ export function AdminPage() {
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${seeding ? 'animate-spin' : ''}`} />
-          <span>{seeding ? 'Syncing to Firestore…' : `Seed / Sync ${SEED_COUNTS.total} Docs Records`}</span>
+          <span>
+            {seeding ? 'Syncing to Firestore…' : `Seed / Sync ${SEED_COUNTS.total} Docs Records`}
+          </span>
         </button>
       </div>
 
-      {/* Coaches Permissions Cards */}
+      {/* 3. Signed-in Coaches Granular Permissions Matrix */}
       <div className="space-y-4">
+        <div className="text-xs font-bold uppercase tracking-wider text-gray-400 px-1">
+          Registered Coaches & Granular Permissions ({sortedCoaches.length})
+        </div>
         {sortedCoaches.map((c) => {
           const isSelf = c.uid === user?.uid;
           const isBusy = savingUid === c.uid;
@@ -194,7 +390,9 @@ export function AdminPage() {
             <div
               key={c.uid}
               className={`bg-white border rounded-2xl p-5 transition-opacity ${
-                c.status === 'pending' ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-200'
+                c.status === 'pending'
+                  ? 'border-amber-300 ring-1 ring-amber-200'
+                  : 'border-gray-200'
               } ${isBusy ? 'opacity-70' : ''}`}
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-100">
@@ -246,7 +444,7 @@ export function AdminPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                     >
                       <UserCheck className="w-3.5 h-3.5" />
-                      Approve as Coach
+                      Re-Activate Coach
                     </button>
                   )}
                   {!isSelf && c.status === 'active' && (
@@ -274,7 +472,9 @@ export function AdminPage() {
                           updateCoachAccess(c.uid, {
                             role: c.role === 'superadmin' ? 'coach' : 'superadmin',
                             permissions:
-                              c.role === 'superadmin' ? assistantCoachPermissions() : fullPermissions(),
+                              c.role === 'superadmin'
+                                ? assistantCoachPermissions()
+                                : fullPermissions(),
                           })
                         }
                         className="px-2.5 py-1.5 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 text-xs font-medium cursor-pointer"

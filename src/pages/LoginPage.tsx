@@ -173,8 +173,8 @@ export function LoginPage() {
           )}
 
           <div className="mt-6 pt-5 border-t border-gray-100 text-xs text-gray-400">
-            Players do not use MyVolley. New coach sign-ins require Superadmin approval before
-            viewing or editing team records.
+            Players do not use MyVolley. Only Google emails added to the club Superadmin’s Allowed
+            Coach list can sign in.
           </div>
         </div>
       </div>

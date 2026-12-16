@@ -18,6 +18,8 @@ import {
 } from '../lib/volleyball';
 import { useAuth } from './AuthContext';
 import type {
+  AllowedCoach,
+  AllowedCoachPreset,
   CoachPermissions,
   CoachProfile,
   CoachRole,
@@ -42,6 +44,7 @@ interface DataContextValue {
   courtScenes: CourtScenePreset[];
   trainingTemplates: TrainingTemplate[];
   coaches: CoachProfile[];
+  allowedCoaches: AllowedCoach[];
   dataLoaded: boolean;
   seeding: boolean;
   seedDatabase: () => Promise<void>;
@@ -72,11 +75,17 @@ interface DataContextValue {
   saveCourtScene: (preset: CourtScenePreset) => Promise<void>;
   deleteCourtScene: (presetId: string) => Promise<void>;
 
-  // Superadmin Coach Management
+  // Superadmin Coach & Allowlist Management
   updateCoachAccess: (
     targetUid: string,
     updates: { role?: CoachRole; status?: CoachStatus; permissions?: CoachPermissions }
   ) => Promise<void>;
+  addAllowedCoachEmail: (
+    email: string,
+    note: string,
+    defaultPreset: AllowedCoachPreset
+  ) => Promise<void>;
+  removeAllowedCoachEmail: (email: string) => Promise<void>;
 }
 
 const DataContext = createContext<DataContextValue | null>(null);
@@ -93,6 +102,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [trainingTemplates, setTrainingTemplates] = useState<TrainingTemplate[]>([]);
   const [coachesRaw, setCoachesRaw] = useState<CoachProfile[]>([]);
   const [privateEmails, setPrivateEmails] = useState<Record<string, string>>({});
+  const [allowedCoaches, setAllowedCoaches] = useState<AllowedCoach[]>([]);
   const [loadedFlags, setLoadedFlags] = useState({ exercises: false, knowledge: false });
   const [seeding, setSeeding] = useState(false);
   const autoSeededRef = useRef(false);
@@ -113,6 +123,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       setTrainingTemplates([]);
       setCoachesRaw([]);
       setPrivateEmails({});
+      setAllowedCoaches([]);
       setLoadedFlags({ exercises: false, knowledge: false });
       return;
     }
@@ -240,6 +251,22 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
             setPrivateEmails(map);
           },
           (err) => handleFirestoreError(err, OperationType.LIST, 'coaches_private')
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          collection(db, 'allowedCoaches'),
+          (snap) => {
+            const list = snap.docs
+              .map((d) => ({
+                email: d.id,
+                ...(d.data() as Omit<AllowedCoach, 'email'>),
+              }))
+              .sort((a, b) => a.email.localeCompare(b.email));
+            setAllowedCoaches(list);
+          },
+          (err) => handleFirestoreError(err, OperationType.LIST, 'allowedCoaches')
         )
       );
     }
@@ -484,6 +511,48 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const addAllowedCoachEmail: DataContextValue['addAllowedCoachEmail'] = async (
+    email,
+    note,
+    defaultPreset
+  ) => {
+    if (!user) throw new Error('Not authenticated');
+    const normalized = email.trim().toLowerCase();
+    const now = new Date().toISOString();
+    const existing = allowedCoaches.find((a) => a.email === normalized);
+    try {
+      await setDoc(doc(db, 'allowedCoaches', normalized), {
+        email: normalized,
+        note: note.trim(),
+        defaultPreset,
+        addedBy: existing?.addedBy || user.uid,
+        createdAt: existing?.createdAt || now,
+      });
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, `allowedCoaches/${normalized}`);
+    }
+  };
+
+  const removeAllowedCoachEmail = async (email: string) => {
+    const normalized = email.trim().toLowerCase();
+    const now = new Date().toISOString();
+    try {
+      await deleteDoc(doc(db, 'allowedCoaches', normalized));
+      // Also mark any matching non-superadmin coach profile as disabled for clean Admin state
+      const matched = coaches.find(
+        (c) => (c.email || '').toLowerCase() === normalized && c.role !== 'superadmin'
+      );
+      if (matched) {
+        await updateDoc(doc(db, 'coaches', matched.uid), {
+          status: 'disabled',
+          updatedAt: now,
+        });
+      }
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, `allowedCoaches/${normalized}`);
+    }
+  };
+
   return (
     <DataContext.Provider
       value={{
@@ -495,6 +564,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         courtScenes,
         trainingTemplates,
         coaches,
+        allowedCoaches,
         dataLoaded: loadedFlags.exercises && loadedFlags.knowledge,
         seeding,
         seedDatabase,
@@ -510,6 +580,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         saveCourtScene,
         deleteCourtScene,
         updateCoachAccess,
+        addAllowedCoachEmail,
+        removeAllowedCoachEmail,
       }}
     >
       {children}

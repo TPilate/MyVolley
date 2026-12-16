@@ -14,8 +14,12 @@ import {
   OperationType,
   SUPERADMIN_EMAIL,
 } from '../lib/firebase';
-import { fullPermissions, observerCoachPermissions } from '../lib/volleyball';
-import type { CoachPermissions, CoachProfile } from '../types/models';
+import {
+  assistantCoachPermissions,
+  fullPermissions,
+  observerCoachPermissions,
+} from '../lib/volleyball';
+import type { AllowedCoach, CoachPermissions, CoachProfile } from '../types/models';
 
 interface AuthContextValue {
   user: User | null;
@@ -35,6 +39,12 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function permissionsForPreset(preset: AllowedCoach['defaultPreset']): CoachPermissions {
+  if (preset === 'head') return fullPermissions();
+  if (preset === 'assistant') return assistantCoachPermissions();
+  return observerCoachPermissions();
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [coach, setCoach] = useState<CoachProfile | null>(null);
@@ -43,7 +53,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [needsExternalBrowser, setNeedsExternalBrowser] = useState(false);
 
   useEffect(() => {
-    // Normalize 127.0.0.1 -> localhost so Firebase Auth authorized domains match
     if (window.location.hostname === '127.0.0.1') {
       const normalized = new URL(window.location.href);
       normalized.hostname = 'localhost';
@@ -55,10 +64,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     let unsubCoach: (() => void) | null = null;
+    let unsubAllow: (() => void) | null = null;
 
     const unsubAuth = onAuthStateChanged(auth, async (fbUser) => {
       unsubCoach?.();
       unsubCoach = null;
+      unsubAllow?.();
+      unsubAllow = null;
       setUser(fbUser);
 
       if (!fbUser) {
@@ -69,24 +81,48 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       setLoading(true);
       setAuthError(null);
+      const emailLower = (fbUser.email || '').trim().toLowerCase();
+      const isBootstrapAdmin =
+        fbUser.emailVerified && emailLower === SUPERADMIN_EMAIL.toLowerCase();
+
       const coachRef = doc(db, 'coaches', fbUser.uid);
       const privateRef = doc(db, 'coaches_private', fbUser.uid);
+      const allowRef = emailLower ? doc(db, 'allowedCoaches', emailLower) : null;
 
       try {
-        const snap = await getDoc(coachRef);
-        const now = new Date().toISOString();
-        const isBootstrapAdmin =
-          fbUser.emailVerified &&
-          (fbUser.email || '').toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
+        const [coachSnap, allowSnap] = await Promise.all([
+          getDoc(coachRef),
+          allowRef && fbUser.emailVerified ? getDoc(allowRef) : Promise.resolve(null),
+        ]);
 
-        if (!snap.exists()) {
+        const existingCoachData = coachSnap.exists() ? coachSnap.data() : null;
+        const isExistingSuperAdmin =
+          existingCoachData?.role === 'superadmin' && existingCoachData?.status === 'active';
+        const allowedDoc = allowSnap && allowSnap.exists() ? (allowSnap.data() as AllowedCoach) : null;
+
+        // Enforce strict Email Allowlist before creating or opening any session
+        if (!isBootstrapAdmin && !isExistingSuperAdmin && !allowedDoc) {
+          setCoach(null);
+          setAuthError(
+            `Access denied: ${fbUser.email || 'this account'} is not authorized to use MyVolley. Ask the club Superadmin to add your email to the Allowed Coach Emails list.`
+          );
+          await firebaseSignOut(auth);
+          setLoading(false);
+          return;
+        }
+
+        const now = new Date().toISOString();
+
+        if (!coachSnap.exists()) {
           const initialCoach = {
             uid: fbUser.uid,
-            displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'Coach',
+            displayName: fbUser.displayName || emailLower.split('@')[0] || 'Coach',
             photoURL: fbUser.photoURL || '',
             role: isBootstrapAdmin ? 'superadmin' : 'coach',
-            status: isBootstrapAdmin ? 'active' : 'pending',
-            permissions: isBootstrapAdmin ? fullPermissions() : observerCoachPermissions(),
+            status: 'active',
+            permissions: isBootstrapAdmin
+              ? fullPermissions()
+              : permissionsForPreset(allowedDoc?.defaultPreset || 'assistant'),
             createdAt: now,
             updatedAt: now,
           };
@@ -97,7 +133,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             updatedAt: now,
           });
         } else {
-          // Keep private email doc in sync for admin approval queue
           await setDoc(
             privateRef,
             {
@@ -107,6 +142,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             },
             { merge: true }
           );
+        }
+
+        // Live watcher on allowlist entry for non-superadmins so revoking an email kicks them out immediately
+        if (!isBootstrapAdmin && !isExistingSuperAdmin && allowRef) {
+          unsubAllow = onSnapshot(allowRef, async (snap) => {
+            if (!snap.exists()) {
+              setCoach(null);
+              setAuthError(
+                `Access revoked: ${fbUser.email} was removed from the MyVolley coach allowlist.`
+              );
+              await firebaseSignOut(auth);
+            }
+          });
         }
 
         unsubCoach = onSnapshot(
@@ -148,6 +196,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       unsubCoach?.();
+      unsubAllow?.();
       unsubAuth();
     };
   }, []);

@@ -3,6 +3,13 @@ rules_version = '2';
 // ===============================================================
 // Assumed Data Model (MyVolley — Coaches-Only Volleyball App)
 // ===============================================================
+// Collection: allowedCoaches/{email} (Superadmin-managed strict login allowlist)
+//   - email: string (required, immutable, lowercase == doc id, <= 320)
+//   - note: string (required, <= 200)
+//   - defaultPreset: 'head' | 'assistant' | 'observer'
+//   - addedBy: string (required, immutable, <= 128)
+//   - createdAt: string (required, immutable, <= 40)
+//
 // Collection: coaches/{uid} (PII-free coach profile & RBAC permissions)
 //   - uid: string (required, immutable, == doc id)
 //   - displayName: string (required, 1..100)
@@ -54,39 +61,24 @@ rules_version = '2';
 // ===============================================================
 // Access Matrix
 // ===============================================================
+// allowedCoaches:
+//   get:    superadmin OR signed-in user checking their OWN verified lowercase email doc
+//   list:   superadmin only
+//   create/update/delete: superadmin only
 // coaches:
 //   get:    owner OR active coach
 //   list:   active coach
-//   create: owner (bootstrap superadmin -> superadmin/active; others -> coach/pending/all-false)
-//   update: superadmin (except uid/createdAt) OR non-disabled owner (displayName/photoURL/updatedAt only)
+//   create: bootstrap superadmin (superadmin/active/full) OR allowlisted email owner
+//           (role == 'coach', status == 'active', permissions matching allowedCoaches/{email}.defaultPreset)
+//   update: superadmin (except uid/createdAt) OR non-disabled active owner (displayName/photoURL/updatedAt only)
 //   delete: superadmin only (cannot delete self)
 // coaches_private:
 //   get:    owner OR superadmin
 //   list:   superadmin only
-//   create/update: owner with email_verified == true && email == token.email (uid immutable)
+//   create/update: owner who is bootstrap superadmin OR superadmin OR allowlisted email (verified email match)
 //   delete: superadmin only (cannot delete self)
-// players / statHistory:
-//   read:   active coach
-//   create: players.create OR superadmin
-//   update: superadmin OR (players.edit && players.editStats) OR players.edit (profile fields only)
-//           OR players.editStats (stats fields only) OR sessions.edit (attendance fields only)
-//   delete: players.delete OR superadmin
-// sessions:
-//   read:   active coach
-//   create: sessions.create OR superadmin
-//   update: sessions.edit OR superadmin OR sessions.manageAttendance (playerIds-only across sections)
-//   delete: sessions.delete OR superadmin
-// exercises:
-//   read:   active coach
-//   create/update/delete: matching exercises.* permission OR superadmin (createdBy immutable)
-// trainings:
-//   read:   active coach
-//   create/update/delete: matching trainings.* permission OR superadmin (coachUid, coachName, createdAt immutable)
-// coachEvaluations:
-//   read:   active coach
-//   create/update/delete: active coach where coachUid == request.auth.uid (delete also superadmin)
-// personalNotes:
-//   get/create/update/delete: active coach where coachUid == request.auth.uid ONLY; list: false
+// players / statHistory / sessions / exercises / trainings / coachEvaluations / personalNotes / courtScenes / knowledgeArticles / trainingTemplates:
+//   Strictly gated by isActiveCoach() (which requires allowlisted email OR superadmin) + granular RBAC
 // ===============================================================
 
 service cloud.firestore {
@@ -100,10 +92,24 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    function isBootstrapSuperAdmin() {
+    function hasVerifiedEmail() {
       return isAuthenticated()
-        && request.auth.token.email == 'peroron.tm@gmail.com'
+        && request.auth.token.email is string
         && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapSuperAdmin() {
+      return hasVerifiedEmail()
+        && request.auth.token.email.lower() == 'peroron.tm@gmail.com';
+    }
+
+    function isAllowlistedEmail() {
+      return hasVerifiedEmail()
+        && exists(/databases/$(database)/documents/allowedCoaches/$(request.auth.token.email.lower()));
+    }
+
+    function allowedCoachPreset() {
+      return get(/databases/$(database)/documents/allowedCoaches/$(request.auth.token.email.lower())).data.defaultPreset;
     }
 
     function coachDocExists() {
@@ -124,7 +130,9 @@ service cloud.firestore {
 
     function isActiveCoach() {
       return isBootstrapSuperAdmin()
-        || (coachDocExists() && currentCoach().status == 'active');
+        || (coachDocExists()
+            && currentCoach().status == 'active'
+            && (currentCoach().role == 'superadmin' || isAllowlistedEmail()));
     }
 
     function hasPerm(mod, act) {
@@ -210,6 +218,24 @@ service cloud.firestore {
         && p.exercises.create is bool && p.exercises.edit is bool && p.exercises.delete is bool;
     }
 
+    function isFullPermissions(p) {
+      return p.players.create == true && p.players.edit == true
+        && p.players.delete == true && p.players.editStats == true
+        && p.sessions.create == true && p.sessions.edit == true
+        && p.sessions.delete == true && p.sessions.manageAttendance == true
+        && p.trainings.create == true && p.trainings.edit == true && p.trainings.delete == true
+        && p.exercises.create == true && p.exercises.edit == true && p.exercises.delete == true;
+    }
+
+    function isAssistantPermissions(p) {
+      return p.players.create == true && p.players.edit == false
+        && p.players.delete == false && p.players.editStats == true
+        && p.sessions.create == true && p.sessions.edit == true
+        && p.sessions.delete == false && p.sessions.manageAttendance == true
+        && p.trainings.create == true && p.trainings.edit == true && p.trainings.delete == false
+        && p.exercises.create == true && p.exercises.edit == true && p.exercises.delete == false;
+    }
+
     function isAllFalsePermissions(p) {
       return p.players.create == false && p.players.edit == false
         && p.players.delete == false && p.players.editStats == false
@@ -217,6 +243,25 @@ service cloud.firestore {
         && p.sessions.delete == false && p.sessions.manageAttendance == false
         && p.trainings.create == false && p.trainings.edit == false && p.trainings.delete == false
         && p.exercises.create == false && p.exercises.edit == false && p.exercises.delete == false;
+    }
+
+    function permissionsMatchPreset(p, preset) {
+      return (preset == 'head' && isFullPermissions(p))
+        || (preset == 'assistant' && isAssistantPermissions(p))
+        || (preset == 'observer' && isAllFalsePermissions(p));
+    }
+
+    function isValidAllowedCoach(d, emailId) {
+      return d.keys().hasAll(['email', 'note', 'defaultPreset', 'addedBy', 'createdAt'])
+        && d.keys().hasOnly(['email', 'note', 'defaultPreset', 'addedBy', 'createdAt'])
+        && d.email is string && d.email.size() >= 3 && d.email.size() <= 320
+        && d.email == emailId
+        && d.email == d.email.lower()
+        && d.email.matches("^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$")
+        && d.note is string && d.note.size() <= 200
+        && (d.defaultPreset == 'head' || d.defaultPreset == 'assistant' || d.defaultPreset == 'observer')
+        && d.addedBy is string && d.addedBy.size() <= 128
+        && d.createdAt is string && d.createdAt.size() <= 40;
     }
 
     function isValidCoach(d, uid) {
@@ -237,7 +282,7 @@ service cloud.firestore {
         && d.keys().hasOnly(['uid', 'email', 'updatedAt'])
         && d.uid is string && d.uid == uid
         && d.email is string && d.email.size() <= 320
-        && request.auth.token.email_verified == true
+        && hasVerifiedEmail()
         && d.email == request.auth.token.email
         && d.updatedAt is string && d.updatedAt.size() <= 40;
     }
@@ -290,7 +335,7 @@ service cloud.firestore {
         && s.coachUid is string && s.coachUid.size() <= 128
         && s.coachName is string && s.coachName.size() <= 100
         && s.maxPlayers is number && s.maxPlayers >= 1 && s.maxPlayers <= 12
-        && s.playerIds is list && s.playerIds.size() <= 12
+        && s.playerIds is list && s.playerIds.size() <= 12 && s.playerIds.size() <= s.maxPlayers
         && s.playerIds.toSet().size() == s.playerIds.size()
         && (s.trainingId == null || (s.trainingId is string && s.trainingId.size() <= 128));
     }
@@ -484,6 +529,20 @@ service cloud.firestore {
         && d.updatedAt is string && d.updatedAt.size() <= 40;
     }
 
+    // 0. Strict Email Allowlist (Superadmin controls who can sign in)
+    match /allowedCoaches/{email} {
+      allow get: if isSuperAdmin()
+        || (hasVerifiedEmail() && request.auth.token.email.lower() == email);
+      allow list: if isSuperAdmin();
+      allow create: if isSuperAdmin()
+        && isValidAllowedCoach(request.resource.data, email)
+        && request.resource.data.addedBy == request.auth.uid;
+      allow update: if isSuperAdmin()
+        && isValidAllowedCoach(request.resource.data, email)
+        && areImmutableFieldsUnchanged(['email', 'addedBy', 'createdAt']);
+      allow delete: if isSuperAdmin();
+    }
+
     // 1. Coaches (PII-free directory + RBAC rights)
     match /coaches/{uid} {
       allow get: if isOwner(uid) || isActiveCoach();
@@ -491,16 +550,21 @@ service cloud.firestore {
       allow create: if isOwner(uid)
         && isValidCoach(request.resource.data, uid)
         && (
-          (isBootstrapSuperAdmin() && request.resource.data.role == 'superadmin' && request.resource.data.status == 'active')
-          || (request.resource.data.role == 'coach'
-              && request.resource.data.status == 'pending'
-              && isAllFalsePermissions(request.resource.data.permissions))
+          (isBootstrapSuperAdmin()
+            && request.resource.data.role == 'superadmin'
+            && request.resource.data.status == 'active'
+            && isFullPermissions(request.resource.data.permissions))
+          || (isAllowlistedEmail()
+              && request.resource.data.role == 'coach'
+              && request.resource.data.status == 'active'
+              && permissionsMatchPreset(request.resource.data.permissions, allowedCoachPreset()))
         );
       allow update: if isValidCoach(request.resource.data, uid)
         && areImmutableFieldsUnchanged(['uid', 'createdAt'])
         && (
           isSuperAdmin()
           || (isOwner(uid)
+              && isActiveCoach()
               && resource.data.status != 'disabled'
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']))
         );
@@ -511,8 +575,11 @@ service cloud.firestore {
     match /coaches_private/{uid} {
       allow get: if isOwner(uid) || isSuperAdmin();
       allow list: if isSuperAdmin();
-      allow create: if isOwner(uid) && isValidCoachPrivate(request.resource.data, uid);
+      allow create: if isOwner(uid)
+        && (isBootstrapSuperAdmin() || isSuperAdmin() || isAllowlistedEmail())
+        && isValidCoachPrivate(request.resource.data, uid);
       allow update: if isOwner(uid)
+        && (isBootstrapSuperAdmin() || isSuperAdmin() || isAllowlistedEmail())
         && isValidCoachPrivate(request.resource.data, uid)
         && areImmutableFieldsUnchanged(['uid']);
       allow delete: if isSuperAdmin() && request.auth.uid != uid;
@@ -545,7 +612,9 @@ service cloud.firestore {
 
       match /statHistory/{snapId} {
         allow get, list: if isActiveCoach();
-        allow create: if (hasPerm('players', 'editStats') || hasPerm('players', 'create'))
+        allow create: if (hasPerm('players', 'editStats')
+            || (hasPerm('players', 'create')
+                && get(/databases/$(database)/documents/players/$(playerId)).data.createdBy == request.auth.uid))
           && exists(/databases/$(database)/documents/players/$(playerId))
           && isValidStatSnapshot(request.resource.data)
           && request.resource.data.recordedByUid == request.auth.uid;
