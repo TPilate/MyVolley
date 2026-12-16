@@ -1,0 +1,1747 @@
+[
+  {
+    "id": "scene-51-rot1-receive",
+    "title": "5-1 Serve-Receive (Rotation 1 -> 3-Option Attack)",
+    "category": "offense",
+    "recommendedSections": [
+      "or",
+      "silver"
+    ],
+    "description": "Setter penetrates from Zone 1 behind the Opposite while Libero + 2 Outsides pass in a 3-passer arc, opening OH, MB quick, and OPP.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. Pre-Serve Overlap Stack",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 52,
+              "y": 78
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 78,
+              "y": 78
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 76,
+              "y": 46
+            },
+            {
+              "id": "oh1",
+              "type": "playerA",
+              "label": "OH1",
+              "x": 56,
+              "y": 22
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 34,
+              "y": 28
+            },
+            {
+              "id": "oh2",
+              "type": "playerA",
+              "label": "OH2",
+              "x": 32,
+              "y": 54
+            },
+            {
+              "id": "sv",
+              "type": "playerB",
+              "label": "Sv",
+              "x": 170,
+              "y": 30
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 166,
+              "y": 30
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "attack",
+              "from": {
+                "x": 164,
+                "y": 30
+              },
+              "to": {
+                "x": 36,
+                "y": 54
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 52,
+                "y": 76
+              },
+              "to": {
+                "x": 78,
+                "y": 60
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Setter Penetrates & Pass Arrives",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 78,
+              "y": 60
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 62,
+              "y": 82
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 64,
+              "y": 48
+            },
+            {
+              "id": "oh1",
+              "type": "playerA",
+              "label": "OH1",
+              "x": 58,
+              "y": 16
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 36,
+              "y": 28
+            },
+            {
+              "id": "oh2",
+              "type": "playerA",
+              "label": "OH2",
+              "x": 34,
+              "y": 54
+            },
+            {
+              "id": "sv",
+              "type": "playerB",
+              "label": "D1",
+              "x": 146,
+              "y": 30
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 76,
+              "y": 58
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 36,
+                "y": 54
+              },
+              "to": {
+                "x": 76,
+                "y": 58
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 58,
+                "y": 16
+              },
+              "to": {
+                "x": 78,
+                "y": 18
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 48
+              },
+              "to": {
+                "x": 80,
+                "y": 48
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 62,
+                "y": 82
+              },
+              "to": {
+                "x": 78,
+                "y": 80
+              }
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "x": 70,
+              "y": 50,
+              "width": 16,
+              "height": 18,
+              "label": "Target",
+              "color": "rgba(16,185,129,0.22)"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "3. Set Outside & Full Coverage",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 68,
+              "y": 42
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 62,
+              "y": 68
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 72,
+              "y": 32
+            },
+            {
+              "id": "oh1",
+              "type": "playerA",
+              "label": "OH1",
+              "x": 80,
+              "y": 18
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 52,
+              "y": 26
+            },
+            {
+              "id": "oh2",
+              "type": "playerA",
+              "label": "OH2",
+              "x": 44,
+              "y": 46
+            },
+            {
+              "id": "sv",
+              "type": "playerB",
+              "label": "D1",
+              "x": 146,
+              "y": 30
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 84,
+              "y": 18
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 58
+              },
+              "to": {
+                "x": 80,
+                "y": 18
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "attack",
+              "from": {
+                "x": 84,
+                "y": 18
+              },
+              "to": {
+                "x": 146,
+                "y": 70
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-w-formation-bronze",
+    "title": "W-Formation Serve-Receive (Bronze 4-2)",
+    "category": "receive",
+    "recommendedSections": [
+      "bronze"
+    ],
+    "description": "5-passer W-formation giving Bronze players clear, small passing zones with Front-Row Setter anchored in Zone 3.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. W-Shape Ready",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 80,
+              "y": 50
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 60,
+              "y": 22
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 60,
+              "y": 78
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 32,
+              "y": 24
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 46,
+              "y": 50
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 32,
+              "y": 76
+            },
+            {
+              "id": "sv",
+              "type": "playerB",
+              "label": "Sv",
+              "x": 170,
+              "y": 50
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 166,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 164,
+                "y": 50
+              },
+              "to": {
+                "x": 48,
+                "y": 50
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Pass High to Zone 3 & Wing Transition",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 80,
+              "y": 50
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 64,
+              "y": 18
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 64,
+              "y": 82
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 34,
+              "y": 28
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 46,
+              "y": 50
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 34,
+              "y": 72
+            },
+            {
+              "id": "sv",
+              "type": "playerB",
+              "label": "D",
+              "x": 142,
+              "y": 50
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 78,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 48,
+                "y": 50
+              },
+              "to": {
+                "x": 78,
+                "y": 50
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 50
+              },
+              "to": {
+                "x": 78,
+                "y": 20
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 18
+              },
+              "to": {
+                "x": 78,
+                "y": 20
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-perimeter-defense",
+    "title": "Perimeter Defense vs. Outside Attack (Zone 4)",
+    "category": "defense",
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "description": "Double block seals the line at Zone 2 while off-blocker drops to 3m tip pocket and backcourt holds the deep perimeter.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. Base Defensive Positions",
+          "tokens": [
+            {
+              "id": "b4",
+              "type": "playerA",
+              "label": "OH",
+              "x": 84,
+              "y": 24
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 84,
+              "y": 50
+            },
+            {
+              "id": "b2",
+              "type": "playerA",
+              "label": "OP",
+              "x": 84,
+              "y": 76
+            },
+            {
+              "id": "d5",
+              "type": "playerA",
+              "label": "L",
+              "x": 40,
+              "y": 26
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 28,
+              "y": 50
+            },
+            {
+              "id": "d1",
+              "type": "playerA",
+              "label": "D1",
+              "x": 40,
+              "y": 74
+            },
+            {
+              "id": "s",
+              "type": "playerB",
+              "label": "S",
+              "x": 104,
+              "y": 44
+            },
+            {
+              "id": "att",
+              "type": "playerB",
+              "label": "OH",
+              "x": 112,
+              "y": 80
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 104,
+              "y": 44
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 104,
+                "y": 46
+              },
+              "to": {
+                "x": 100,
+                "y": 78
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 52
+              },
+              "to": {
+                "x": 84,
+                "y": 70
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 24
+              },
+              "to": {
+                "x": 66,
+                "y": 36
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Perimeter Set & Funnel Dig",
+          "tokens": [
+            {
+              "id": "b4",
+              "type": "playerA",
+              "label": "OH",
+              "x": 66,
+              "y": 36
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 84,
+              "y": 70
+            },
+            {
+              "id": "b2",
+              "type": "playerA",
+              "label": "OP",
+              "x": 84,
+              "y": 78
+            },
+            {
+              "id": "d5",
+              "type": "playerA",
+              "label": "L",
+              "x": 42,
+              "y": 26
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 26,
+              "y": 56
+            },
+            {
+              "id": "d1",
+              "type": "playerA",
+              "label": "D1",
+              "x": 46,
+              "y": 78
+            },
+            {
+              "id": "s",
+              "type": "playerB",
+              "label": "S",
+              "x": 104,
+              "y": 44
+            },
+            {
+              "id": "att",
+              "type": "playerB",
+              "label": "OH",
+              "x": 100,
+              "y": 78
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 98,
+              "y": 78
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "attack",
+              "from": {
+                "x": 98,
+                "y": 78
+              },
+              "to": {
+                "x": 44,
+                "y": 26
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 44,
+                "y": 26
+              },
+              "to": {
+                "x": 74,
+                "y": 56
+              }
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "x": 56,
+              "y": 72,
+              "width": 26,
+              "height": 16,
+              "label": "Block Shadow",
+              "color": "rgba(100,116,139,0.28)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-rotational-defense",
+    "title": "Rotational Defense vs. Outside Attack (Tip-Heavy Teams)",
+    "category": "defense",
+    "recommendedSections": [
+      "or"
+    ],
+    "description": "Line defender pushes up behind the block for tips, Zone 6 rotates down the line, and opposite wing takes deep cross-court.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. Base Position",
+          "tokens": [
+            {
+              "id": "b4",
+              "type": "playerA",
+              "label": "OH",
+              "x": 84,
+              "y": 24
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 84,
+              "y": 50
+            },
+            {
+              "id": "b2",
+              "type": "playerA",
+              "label": "OP",
+              "x": 84,
+              "y": 76
+            },
+            {
+              "id": "d5",
+              "type": "playerA",
+              "label": "L",
+              "x": 40,
+              "y": 26
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 28,
+              "y": 50
+            },
+            {
+              "id": "d1",
+              "type": "playerA",
+              "label": "D1",
+              "x": 40,
+              "y": 74
+            },
+            {
+              "id": "att",
+              "type": "playerB",
+              "label": "OH",
+              "x": 100,
+              "y": 78
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 102,
+              "y": 48
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 40,
+                "y": 74
+              },
+              "to": {
+                "x": 62,
+                "y": 74
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 28,
+                "y": 50
+              },
+              "to": {
+                "x": 26,
+                "y": 74
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 40,
+                "y": 26
+              },
+              "to": {
+                "x": 30,
+                "y": 38
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 24
+              },
+              "to": {
+                "x": 64,
+                "y": 34
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Rotated Alignment",
+          "tokens": [
+            {
+              "id": "b4",
+              "type": "playerA",
+              "label": "OH",
+              "x": 64,
+              "y": 34
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 84,
+              "y": 70
+            },
+            {
+              "id": "b2",
+              "type": "playerA",
+              "label": "OP",
+              "x": 84,
+              "y": 78
+            },
+            {
+              "id": "d5",
+              "type": "playerA",
+              "label": "L",
+              "x": 30,
+              "y": 38
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 26,
+              "y": 74
+            },
+            {
+              "id": "d1",
+              "type": "playerA",
+              "label": "D1",
+              "x": 62,
+              "y": 74
+            },
+            {
+              "id": "att",
+              "type": "playerB",
+              "label": "OH",
+              "x": 100,
+              "y": 78
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 98,
+              "y": 78
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 98,
+                "y": 78
+              },
+              "to": {
+                "x": 66,
+                "y": 72
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "attack",
+              "from": {
+                "x": 98,
+                "y": 78
+              },
+              "to": {
+                "x": 32,
+                "y": 38
+              }
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "x": 54,
+              "y": 64,
+              "width": 22,
+              "height": 20,
+              "label": "Tip Coverage",
+              "color": "rgba(245,158,11,0.22)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-freeball-transition",
+    "title": "Free-Ball Defensive Transition -> 3-Option Attack",
+    "category": "transition",
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "description": "Visualizes the instant release of front-row blockers to the 3m line while backcourt drops into a 3-passer receive formation.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. 'FREE BALL!' Call",
+          "tokens": [
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 84,
+              "y": 24
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 84,
+              "y": 50
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 84,
+              "y": 76
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 40,
+              "y": 26
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 28,
+              "y": 50
+            },
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 42,
+              "y": 74
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 130,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 24
+              },
+              "to": {
+                "x": 58,
+                "y": 16
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 50
+              },
+              "to": {
+                "x": 64,
+                "y": 48
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 84,
+                "y": 76
+              },
+              "to": {
+                "x": 60,
+                "y": 82
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 42,
+                "y": 74
+              },
+              "to": {
+                "x": 78,
+                "y": 60
+              }
+            },
+            {
+              "id": "a5",
+              "kind": "ball",
+              "from": {
+                "x": 130,
+                "y": 50
+              },
+              "to": {
+                "x": 32,
+                "y": 50
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Ready for 3-Option Attack",
+          "tokens": [
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 58,
+              "y": 16
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 64,
+              "y": 48
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 60,
+              "y": 82
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 34,
+              "y": 28
+            },
+            {
+              "id": "d6",
+              "type": "playerA",
+              "label": "D6",
+              "x": 32,
+              "y": 50
+            },
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 78,
+              "y": 60
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 76,
+              "y": 58
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 32,
+                "y": 50
+              },
+              "to": {
+                "x": 76,
+                "y": 58
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 58
+              },
+              "to": {
+                "x": 80,
+                "y": 18
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 58
+              },
+              "to": {
+                "x": 80,
+                "y": 48
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 58
+              },
+              "to": {
+                "x": 80,
+                "y": 80
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-butterfly-drill",
+    "title": "Butterfly Warmup Flow (12 Players)",
+    "category": "drill",
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "description": "Shows exact server -> passer -> target movement paths on both halves so 12 players run nonstop without collisions.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. Serve & Pass",
+          "tokens": [
+            {
+              "id": "sv1",
+              "type": "playerB",
+              "label": "Sv1",
+              "x": 170,
+              "y": 26
+            },
+            {
+              "id": "sv2",
+              "type": "playerB",
+              "label": "Sv2",
+              "x": 170,
+              "y": 74
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "P1",
+              "x": 34,
+              "y": 28
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "P2",
+              "x": 34,
+              "y": 72
+            },
+            {
+              "id": "t1",
+              "type": "playerA",
+              "label": "T1",
+              "x": 76,
+              "y": 36
+            },
+            {
+              "id": "t2",
+              "type": "playerA",
+              "label": "T2",
+              "x": 76,
+              "y": 64
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 166,
+              "y": 26
+            },
+            {
+              "id": "b2",
+              "type": "ball",
+              "label": "",
+              "x": 166,
+              "y": 74
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 164,
+                "y": 26
+              },
+              "to": {
+                "x": 36,
+                "y": 28
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 36,
+                "y": 28
+              },
+              "to": {
+                "x": 74,
+                "y": 36
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 164,
+                "y": 74
+              },
+              "to": {
+                "x": 36,
+                "y": 72
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "ball",
+              "from": {
+                "x": 36,
+                "y": 72
+              },
+              "to": {
+                "x": 74,
+                "y": 64
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Rotate Stations",
+          "tokens": [
+            {
+              "id": "sv1",
+              "type": "playerB",
+              "label": "Sv1",
+              "x": 110,
+              "y": 26
+            },
+            {
+              "id": "sv2",
+              "type": "playerB",
+              "label": "Sv2",
+              "x": 110,
+              "y": 74
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "P1",
+              "x": 76,
+              "y": 36
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "P2",
+              "x": 76,
+              "y": 64
+            },
+            {
+              "id": "t1",
+              "type": "playerA",
+              "label": "T1",
+              "x": 150,
+              "y": 16
+            },
+            {
+              "id": "t2",
+              "type": "playerA",
+              "label": "T2",
+              "x": 150,
+              "y": 84
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 76,
+              "y": 36
+            },
+            {
+              "id": "b2",
+              "type": "ball",
+              "label": "",
+              "x": 76,
+              "y": 64
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 34,
+                "y": 28
+              },
+              "to": {
+                "x": 74,
+                "y": 36
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 78,
+                "y": 36
+              },
+              "to": {
+                "x": 168,
+                "y": 26
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 34,
+                "y": 72
+              },
+              "to": {
+                "x": 74,
+                "y": 64
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 78,
+                "y": 64
+              },
+              "to": {
+                "x": 168,
+                "y": 74
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-double-block-coverage",
+    "title": "Double Block & 3-2 Hitter Coverage",
+    "category": "offense",
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "description": "Illustrates concentric 3-close / 2-deep coverage arcs behind an outside attacker facing a closed double block.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Attack & Concentric Coverage Arcs",
+          "tokens": [
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 80,
+              "y": 18
+            },
+            {
+              "id": "c1",
+              "type": "playerA",
+              "label": "MB",
+              "x": 70,
+              "y": 32
+            },
+            {
+              "id": "c2",
+              "type": "playerA",
+              "label": "S",
+              "x": 64,
+              "y": 44
+            },
+            {
+              "id": "c3",
+              "type": "playerA",
+              "label": "L",
+              "x": 54,
+              "y": 24
+            },
+            {
+              "id": "d1",
+              "type": "playerA",
+              "label": "P6",
+              "x": 40,
+              "y": 44
+            },
+            {
+              "id": "d2",
+              "type": "playerA",
+              "label": "OP",
+              "x": 48,
+              "y": 66
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "B1",
+              "x": 96,
+              "y": 18
+            },
+            {
+              "id": "b2",
+              "type": "playerB",
+              "label": "B2",
+              "x": 96,
+              "y": 26
+            },
+            {
+              "id": "ball",
+              "type": "ball",
+              "label": "",
+              "x": 84,
+              "y": 18
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "attack",
+              "from": {
+                "x": 84,
+                "y": 18
+              },
+              "to": {
+                "x": 94,
+                "y": 20
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 94,
+                "y": 20
+              },
+              "to": {
+                "x": 64,
+                "y": 34
+              }
+            }
+          ],
+          "zones": [
+            {
+              "id": "z1",
+              "x": 50,
+              "y": 14,
+              "width": 26,
+              "height": 34,
+              "label": "Close Cover",
+              "color": "rgba(245,158,11,0.22)"
+            },
+            {
+              "id": "z2",
+              "x": 34,
+              "y": 36,
+              "width": 24,
+              "height": 36,
+              "label": "Deep Cover",
+              "color": "rgba(37,99,235,0.16)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scene-3player-pepper",
+    "title": "3-Player Rotating Pepper Triangle",
+    "category": "drill",
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "description": "Classic 3-person continuous dig -> set -> controlled downball triangle with instant role rotation.",
+    "scene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "1. Downball -> Dig -> Set",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "Hit",
+              "x": 74,
+              "y": 50
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "Dig",
+              "x": 32,
+              "y": 30
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "Set",
+              "x": 44,
+              "y": 72
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 70,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "attack",
+              "from": {
+                "x": 70,
+                "y": 50
+              },
+              "to": {
+                "x": 34,
+                "y": 30
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 34,
+                "y": 30
+              },
+              "to": {
+                "x": 44,
+                "y": 70
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 44,
+                "y": 70
+              },
+              "to": {
+                "x": 72,
+                "y": 50
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "2. Rotate Clockwise After Contact",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "Dig",
+              "x": 32,
+              "y": 30
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "Set",
+              "x": 44,
+              "y": 72
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "Hit",
+              "x": 74,
+              "y": 50
+            },
+            {
+              "id": "b",
+              "type": "ball",
+              "label": "",
+              "x": 70,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 72,
+                "y": 48
+              },
+              "to": {
+                "x": 36,
+                "y": 32
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 34,
+                "y": 34
+              },
+              "to": {
+                "x": 42,
+                "y": 68
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 48,
+                "y": 70
+              },
+              "to": {
+                "x": 72,
+                "y": 52
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    }
+  }
+]

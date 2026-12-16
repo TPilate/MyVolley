@@ -1,0 +1,648 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (MyVolley — Coaches-Only Volleyball App)
+// ===============================================================
+// Collection: coaches/{uid} (PII-free coach profile & RBAC permissions)
+//   - uid: string (required, immutable, == doc id)
+//   - displayName: string (required, 1..100)
+//   - photoURL: string (required, 0..2048)
+//   - role: string ('superadmin' | 'coach')
+//   - status: string ('pending' | 'active' | 'disabled')
+//   - permissions: map { players, sessions, trainings, exercises }
+//   - createdAt: string (required, immutable, <= 40)
+//   - updatedAt: string (required, <= 40)
+//
+// Collection: coaches_private/{uid} (Private PII: verified Google email)
+//   - uid: string (required, immutable, == doc id)
+//   - email: string (required, == request.auth.token.email with email_verified == true, <= 320)
+//   - updatedAt: string (required, <= 40)
+//
+// Collection: players/{playerId}
+//   - firstName, lastName: string (required, 1..80)
+//   - defaultSection: 'bronze' | 'silver' | 'or'
+//   - preferredPosition: string (<= 30)
+//   - stats: map { spike, pass, serve, set, block, defense } (0..100 numbers)
+//   - overallGrade: number (1..99), coachGradeOverride: number|null
+//   - focusAreas: list of valid skills (<= 6), lastPlayedAt: string|null, lastSectionPlayed: section|null
+//   - attendanceCount: number (0..10000), coachSummaryNote: string (<= 500)
+//   - createdBy: string (immutable), createdAt: string (immutable), updatedAt: string
+//
+// Subcollection: players/{playerId}/statHistory/{snapId}
+//   - Requires parent players/{playerId} to exist; recordedByUid == auth.uid on create
+//
+// Collection: sessions/{sessionId}
+//   - date, startTime, endTime, durationMinutes (15..300), maxPlayers (1..36), status
+//   - sections: map { bronze, silver, or } each <= 12 unique players AND cross-section disjoint (total <= 36)
+//   - createdBy (immutable), createdAt (immutable), updatedAt
+//
+// Collection: exercises/{exerciseId}
+//   - Complete drill metadata with bounded strings/lists, typed variations map, bounded courtScene map
+//
+// Collection: trainings/{trainingId}
+//   - title, section, sessionId, date, coachUid (immutable), coachName (immutable), blocks (<= 30)
+//
+// Subcollection: trainings/{trainingId}/coachEvaluations/{coachUid}
+//   - Shared coach evaluation visible to active coaches; writable only by coachUid (parent must exist)
+//
+// Subcollection: trainings/{trainingId}/personalNotes/{coachUid}
+//   - Strictly private personal reflection; get/write ONLY by coachUid (allow list: false, parent must exist)
+//
+// Collections: knowledgeArticles/{id}, courtScenes/{id}, trainingTemplates/{id}
+//   - Readable by active coaches; strictly validated types, enums & size limits
+//
+// ===============================================================
+// Access Matrix
+// ===============================================================
+// coaches:
+//   get:    owner OR active coach
+//   list:   active coach
+//   create: owner (bootstrap superadmin -> superadmin/active; others -> coach/pending/all-false)
+//   update: superadmin (except uid/createdAt) OR non-disabled owner (displayName/photoURL/updatedAt only)
+//   delete: superadmin only (cannot delete self)
+// coaches_private:
+//   get:    owner OR superadmin
+//   list:   superadmin only
+//   create/update: owner with email_verified == true && email == token.email (uid immutable)
+//   delete: superadmin only (cannot delete self)
+// players / statHistory:
+//   read:   active coach
+//   create: players.create OR superadmin
+//   update: superadmin OR (players.edit && players.editStats) OR players.edit (profile fields only)
+//           OR players.editStats (stats fields only) OR sessions.edit (attendance fields only)
+//   delete: players.delete OR superadmin
+// sessions:
+//   read:   active coach
+//   create: sessions.create OR superadmin
+//   update: sessions.edit OR superadmin OR sessions.manageAttendance (playerIds-only across sections)
+//   delete: sessions.delete OR superadmin
+// exercises:
+//   read:   active coach
+//   create/update/delete: matching exercises.* permission OR superadmin (createdBy immutable)
+// trainings:
+//   read:   active coach
+//   create/update/delete: matching trainings.* permission OR superadmin (coachUid, coachName, createdAt immutable)
+// coachEvaluations:
+//   read:   active coach
+//   create/update/delete: active coach where coachUid == request.auth.uid (delete also superadmin)
+// personalNotes:
+//   get/create/update/delete: active coach where coachUid == request.auth.uid ONLY; list: false
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isBootstrapSuperAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'peroron.tm@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function coachDocExists() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/coaches/$(request.auth.uid));
+    }
+
+    function currentCoach() {
+      return get(/databases/$(database)/documents/coaches/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapSuperAdmin()
+        || (coachDocExists()
+            && currentCoach().role == 'superadmin'
+            && currentCoach().status == 'active');
+    }
+
+    function isActiveCoach() {
+      return isBootstrapSuperAdmin()
+        || (coachDocExists() && currentCoach().status == 'active');
+    }
+
+    function hasPerm(mod, act) {
+      return isSuperAdmin()
+        || (isActiveCoach()
+            && currentCoach().permissions[mod][act] == true);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidSection(s) {
+      return s == 'bronze' || s == 'silver' || s == 'or';
+    }
+
+    function isValidSkillList(items) {
+      return items is list
+        && items.size() <= 6
+        && items.hasOnly(['spike', 'pass', 'serve', 'set', 'block', 'defense']);
+    }
+
+    function isValidSectionList(items) {
+      return items is list
+        && items.size() <= 3
+        && items.hasOnly(['bronze', 'silver', 'or']);
+    }
+
+    function isValidStatVal(v) {
+      return v is number && v >= 0 && v <= 100;
+    }
+
+    function isValidStatsMap(m) {
+      return m is map
+        && m.keys().hasAll(['spike', 'pass', 'serve', 'set', 'block', 'defense'])
+        && m.keys().hasOnly(['spike', 'pass', 'serve', 'set', 'block', 'defense'])
+        && isValidStatVal(m.spike)
+        && isValidStatVal(m.pass)
+        && isValidStatVal(m.serve)
+        && isValidStatVal(m.set)
+        && isValidStatVal(m.block)
+        && isValidStatVal(m.defense);
+    }
+
+    function isValidVariationsMap(v) {
+      return v is map
+        && v.keys().hasAll(['easierForBronze', 'harderForOr'])
+        && v.keys().hasOnly(['easierForBronze', 'harderForOr'])
+        && v.easierForBronze is string && v.easierForBronze.size() <= 600
+        && v.harderForOr is string && v.harderForOr.size() <= 600;
+    }
+
+    function isValidCourtSceneMap(s) {
+      return s is map
+        && s.keys().hasAll(['viewMode', 'showZones', 'frames'])
+        && s.keys().hasOnly(['viewMode', 'showZones', 'frames'])
+        && (s.viewMode == 'full' || s.viewMode == 'half')
+        && s.showZones is bool
+        && s.frames is list && s.frames.size() >= 1 && s.frames.size() <= 30;
+    }
+
+    function isValidPermissionsMap(p) {
+      return p is map
+        && p.keys().hasAll(['players', 'sessions', 'trainings', 'exercises'])
+        && p.keys().hasOnly(['players', 'sessions', 'trainings', 'exercises'])
+        && p.players is map
+        && p.players.keys().hasAll(['create', 'edit', 'delete', 'editStats'])
+        && p.players.keys().hasOnly(['create', 'edit', 'delete', 'editStats'])
+        && p.players.create is bool && p.players.edit is bool
+        && p.players.delete is bool && p.players.editStats is bool
+        && p.sessions is map
+        && p.sessions.keys().hasAll(['create', 'edit', 'delete', 'manageAttendance'])
+        && p.sessions.keys().hasOnly(['create', 'edit', 'delete', 'manageAttendance'])
+        && p.sessions.create is bool && p.sessions.edit is bool
+        && p.sessions.delete is bool && p.sessions.manageAttendance is bool
+        && p.trainings is map
+        && p.trainings.keys().hasAll(['create', 'edit', 'delete'])
+        && p.trainings.keys().hasOnly(['create', 'edit', 'delete'])
+        && p.trainings.create is bool && p.trainings.edit is bool && p.trainings.delete is bool
+        && p.exercises is map
+        && p.exercises.keys().hasAll(['create', 'edit', 'delete'])
+        && p.exercises.keys().hasOnly(['create', 'edit', 'delete'])
+        && p.exercises.create is bool && p.exercises.edit is bool && p.exercises.delete is bool;
+    }
+
+    function isAllFalsePermissions(p) {
+      return p.players.create == false && p.players.edit == false
+        && p.players.delete == false && p.players.editStats == false
+        && p.sessions.create == false && p.sessions.edit == false
+        && p.sessions.delete == false && p.sessions.manageAttendance == false
+        && p.trainings.create == false && p.trainings.edit == false && p.trainings.delete == false
+        && p.exercises.create == false && p.exercises.edit == false && p.exercises.delete == false;
+    }
+
+    function isValidCoach(d, uid) {
+      return d.keys().hasAll(['uid', 'displayName', 'photoURL', 'role', 'status', 'permissions', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['uid', 'displayName', 'photoURL', 'role', 'status', 'permissions', 'createdAt', 'updatedAt'])
+        && d.uid is string && d.uid == uid
+        && d.displayName is string && d.displayName.size() >= 1 && d.displayName.size() <= 100
+        && d.photoURL is string && d.photoURL.size() <= 2048
+        && (d.role == 'coach' || d.role == 'superadmin')
+        && (d.status == 'pending' || d.status == 'active' || d.status == 'disabled')
+        && isValidPermissionsMap(d.permissions)
+        && d.createdAt is string && d.createdAt.size() <= 40
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidCoachPrivate(d, uid) {
+      return d.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && d.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && d.uid is string && d.uid == uid
+        && d.email is string && d.email.size() <= 320
+        && request.auth.token.email_verified == true
+        && d.email == request.auth.token.email
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidPlayer(d) {
+      return d.keys().hasAll([
+          'firstName', 'lastName', 'defaultSection', 'preferredPosition',
+          'stats', 'overallGrade', 'coachGradeOverride', 'focusAreas',
+          'lastPlayedAt', 'lastSectionPlayed', 'attendanceCount',
+          'coachSummaryNote', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'firstName', 'lastName', 'defaultSection', 'preferredPosition',
+          'stats', 'overallGrade', 'coachGradeOverride', 'focusAreas',
+          'lastPlayedAt', 'lastSectionPlayed', 'attendanceCount',
+          'coachSummaryNote', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && d.firstName is string && d.firstName.size() >= 1 && d.firstName.size() <= 80
+        && d.lastName is string && d.lastName.size() >= 1 && d.lastName.size() <= 80
+        && isValidSection(d.defaultSection)
+        && d.preferredPosition is string && d.preferredPosition.size() <= 30
+        && isValidStatsMap(d.stats)
+        && d.overallGrade is number && d.overallGrade >= 1 && d.overallGrade <= 99
+        && (d.coachGradeOverride == null || (d.coachGradeOverride is number && d.coachGradeOverride >= 1 && d.coachGradeOverride <= 99))
+        && isValidSkillList(d.focusAreas)
+        && (d.lastPlayedAt == null || (d.lastPlayedAt is string && d.lastPlayedAt.size() <= 40))
+        && (d.lastSectionPlayed == null || isValidSection(d.lastSectionPlayed))
+        && d.attendanceCount is number && d.attendanceCount >= 0 && d.attendanceCount <= 10000
+        && d.coachSummaryNote is string && d.coachSummaryNote.size() <= 500
+        && d.createdBy is string && d.createdBy.size() <= 128
+        && d.createdAt is string && d.createdAt.size() <= 40
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidStatSnapshot(d) {
+      return d.keys().hasAll(['date', 'stats', 'overallGrade', 'recordedByUid', 'recordedByName', 'note'])
+        && d.keys().hasOnly(['date', 'stats', 'overallGrade', 'recordedByUid', 'recordedByName', 'note'])
+        && d.date is string && d.date.size() <= 40
+        && isValidStatsMap(d.stats)
+        && d.overallGrade is number && d.overallGrade >= 1 && d.overallGrade <= 99
+        && d.recordedByUid is string && d.recordedByUid.size() <= 128
+        && d.recordedByName is string && d.recordedByName.size() <= 100
+        && d.note is string && d.note.size() <= 300;
+    }
+
+    function isValidSectionSlot(s) {
+      return s is map
+        && s.keys().hasAll(['coachUid', 'coachName', 'maxPlayers', 'playerIds', 'trainingId'])
+        && s.keys().hasOnly(['coachUid', 'coachName', 'maxPlayers', 'playerIds', 'trainingId'])
+        && s.coachUid is string && s.coachUid.size() <= 128
+        && s.coachName is string && s.coachName.size() <= 100
+        && s.maxPlayers is number && s.maxPlayers >= 1 && s.maxPlayers <= 12
+        && s.playerIds is list && s.playerIds.size() <= 12
+        && s.playerIds.toSet().size() == s.playerIds.size()
+        && (s.trainingId == null || (s.trainingId is string && s.trainingId.size() <= 128));
+    }
+
+    function isSectionRosterOnlyChange(nextSlot, prevSlot) {
+      return nextSlot.coachUid == prevSlot.coachUid
+        && nextSlot.coachName == prevSlot.coachName
+        && nextSlot.maxPlayers == prevSlot.maxPlayers
+        && nextSlot.trainingId == prevSlot.trainingId;
+    }
+
+    function isAttendanceOnlySessionUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sections', 'updatedAt'])
+        && isSectionRosterOnlyChange(request.resource.data.sections.bronze, resource.data.sections.bronze)
+        && isSectionRosterOnlyChange(request.resource.data.sections.silver, resource.data.sections.silver)
+        && isSectionRosterOnlyChange(request.resource.data.sections.or, resource.data.sections.or);
+    }
+
+    function isValidSession(d) {
+      return d.keys().hasAll([
+          'date', 'startTime', 'endTime', 'durationMinutes', 'maxPlayers',
+          'status', 'sections', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'date', 'startTime', 'endTime', 'durationMinutes', 'maxPlayers',
+          'status', 'notes', 'sections', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && d.date is string && d.date.size() <= 20
+        && d.startTime is string && d.startTime.size() <= 10
+        && d.endTime is string && d.endTime.size() <= 10
+        && d.durationMinutes is number && d.durationMinutes >= 15 && d.durationMinutes <= 300
+        && d.maxPlayers is number && d.maxPlayers >= 1 && d.maxPlayers <= 36
+        && (d.status == 'planned' || d.status == 'in_progress' || d.status == 'completed')
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 1000))
+        && d.sections is map
+        && d.sections.keys().hasAll(['bronze', 'silver', 'or'])
+        && d.sections.keys().hasOnly(['bronze', 'silver', 'or'])
+        && isValidSectionSlot(d.sections.bronze)
+        && isValidSectionSlot(d.sections.silver)
+        && isValidSectionSlot(d.sections.or)
+        && (d.sections.bronze.playerIds.size() + d.sections.silver.playerIds.size() + d.sections.or.playerIds.size()) <= 36
+        && d.sections.bronze.playerIds.toSet()
+            .union(d.sections.silver.playerIds.toSet())
+            .union(d.sections.or.playerIds.toSet()).size()
+          == (d.sections.bronze.playerIds.size() + d.sections.silver.playerIds.size() + d.sections.or.playerIds.size())
+        && d.createdBy is string && d.createdBy.size() <= 128
+        && d.createdAt is string && d.createdAt.size() <= 40
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidExercise(d) {
+      return d.keys().hasAll([
+          'title', 'summary', 'instructions', 'phase', 'targetSkills',
+          'recommendedSections', 'durationMinutes', 'playersMin', 'playersOptimal',
+          'playersMax', 'coachesNeeded', 'equipment', 'coachingCues',
+          'commonMistakes', 'variations', 'courtScene', 'createdBy', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'id', 'title', 'summary', 'instructions', 'phase', 'targetSkills',
+          'recommendedSections', 'durationMinutes', 'playersMin', 'playersOptimal',
+          'playersMax', 'coachesNeeded', 'equipment', 'coachingCues',
+          'commonMistakes', 'variations', 'courtScene', 'sourceBook', 'sourceChapter',
+          'createdBy', 'updatedAt'
+        ])
+        && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+        && (!('sourceBook' in d) || (d.sourceBook is string && d.sourceBook.size() <= 200))
+        && (!('sourceChapter' in d) || (d.sourceChapter is string && d.sourceChapter.size() <= 200))
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 160
+        && d.summary is string && d.summary.size() <= 500
+        && d.instructions is string && d.instructions.size() <= 4000
+        && (d.phase == 'warmup' || d.phase == 'technical' || d.phase == 'tactical' || d.phase == 'game' || d.phase == 'cooldown')
+        && isValidSkillList(d.targetSkills) && d.targetSkills.size() >= 1
+        && isValidSectionList(d.recommendedSections) && d.recommendedSections.size() >= 1
+        && d.durationMinutes is number && d.durationMinutes >= 1 && d.durationMinutes <= 120
+        && d.playersMin is number && d.playersMin >= 1 && d.playersMin <= 36
+        && d.playersOptimal is number && d.playersOptimal >= 1 && d.playersOptimal <= 36
+        && d.playersMax is number && d.playersMax >= 1 && d.playersMax <= 36
+        && d.coachesNeeded is number && d.coachesNeeded >= 0 && d.coachesNeeded <= 10
+        && d.equipment is list && d.equipment.size() <= 20
+        && d.coachingCues is list && d.coachingCues.size() <= 20
+        && d.commonMistakes is list && d.commonMistakes.size() <= 20
+        && isValidVariationsMap(d.variations)
+        && isValidCourtSceneMap(d.courtScene)
+        && d.createdBy is string && d.createdBy.size() <= 128
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidTraining(d) {
+      return d.keys().hasAll([
+          'title', 'section', 'sessionId', 'date', 'coachUid', 'coachName',
+          'targetDurationMinutes', 'focusSkills', 'blocks', 'isTemplate',
+          'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'title', 'section', 'sessionId', 'date', 'coachUid', 'coachName',
+          'targetDurationMinutes', 'focusSkills', 'blocks', 'isTemplate',
+          'summary', 'sharedSummaryRating', 'createdAt', 'updatedAt'
+        ])
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 160
+        && isValidSection(d.section)
+        && (d.sessionId == null || (d.sessionId is string && d.sessionId.size() <= 128))
+        && d.date is string && d.date.size() <= 20
+        && d.coachUid is string && d.coachUid.size() <= 128
+        && d.coachName is string && d.coachName.size() <= 100
+        && d.targetDurationMinutes is number && d.targetDurationMinutes >= 15 && d.targetDurationMinutes <= 240
+        && isValidSkillList(d.focusSkills)
+        && d.blocks is list && d.blocks.size() <= 30
+        && d.isTemplate is bool
+        && (!('summary' in d) || (d.summary is string && d.summary.size() <= 500))
+        && (!('sharedSummaryRating' in d) || d.sharedSummaryRating == null || (d.sharedSummaryRating is number && d.sharedSummaryRating >= 1 && d.sharedSummaryRating <= 5))
+        && d.createdAt is string && d.createdAt.size() <= 40
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidCoachEvaluation(d, coachUid) {
+      return d.keys().hasAll(['coachUid', 'coachName', 'rating', 'subScores', 'coachNote', 'nextWeekRecommendations', 'updatedAt'])
+        && d.keys().hasOnly(['coachUid', 'coachName', 'rating', 'subScores', 'coachNote', 'nextWeekRecommendations', 'updatedAt'])
+        && d.coachUid is string && d.coachUid == coachUid
+        && d.coachName is string && d.coachName.size() <= 100
+        && d.rating is number && d.rating >= 1 && d.rating <= 5
+        && d.subScores is map
+        && d.subScores.keys().hasAll(['intensity', 'engagement', 'progression'])
+        && d.subScores.keys().hasOnly(['intensity', 'engagement', 'progression'])
+        && d.subScores.intensity is number && d.subScores.intensity >= 1 && d.subScores.intensity <= 5
+        && d.subScores.engagement is number && d.subScores.engagement >= 1 && d.subScores.engagement <= 5
+        && d.subScores.progression is number && d.subScores.progression >= 1 && d.subScores.progression <= 5
+        && d.coachNote is string && d.coachNote.size() <= 2000
+        && d.nextWeekRecommendations is string && d.nextWeekRecommendations.size() <= 1000
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidPersonalNote(d, coachUid) {
+      return d.keys().hasAll(['coachUid', 'personalRating', 'personalNote', 'updatedAt'])
+        && d.keys().hasOnly(['coachUid', 'personalRating', 'personalNote', 'updatedAt'])
+        && d.coachUid is string && d.coachUid == coachUid
+        && d.personalRating is number && d.personalRating >= 1 && d.personalRating <= 5
+        && d.personalNote is string && d.personalNote.size() <= 4000
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidCourtScenePreset(d) {
+      return d.keys().hasAll(['title', 'category', 'recommendedSections', 'description', 'scene', 'createdBy', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'title', 'category', 'recommendedSections', 'description', 'scene', 'createdBy', 'updatedAt'])
+        && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 140
+        && d.category is string && d.category.size() <= 40
+        && isValidSectionList(d.recommendedSections)
+        && d.description is string && d.description.size() <= 1000
+        && isValidCourtSceneMap(d.scene)
+        && d.createdBy is string && d.createdBy.size() <= 128
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidKnowledgeArticle(d) {
+      return d.keys().hasAll([
+          'title', 'category', 'relatedSkills', 'targetSections', 'summary',
+          'keyPrinciples', 'coachingCues', 'commonErrorsAndFixes', 'safetyNotes',
+          'sourceBook', 'sourceChapter', 'tags', 'updatedAt'
+        ])
+        && d.keys().hasOnly([
+          'id', 'title', 'category', 'relatedSkills', 'targetSections', 'summary',
+          'keyPrinciples', 'coachingCues', 'commonErrorsAndFixes', 'safetyNotes',
+          'sourceBook', 'sourceChapter', 'tags', 'updatedAt'
+        ])
+        && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 200
+        && (d.category == 'technical_skill' || d.category == 'tactical_system' || d.category == 'practice_design' || d.category == 'sports_medicine' || d.category == 'rules_glossary')
+        && isValidSkillList(d.relatedSkills)
+        && isValidSectionList(d.targetSections)
+        && d.summary is string && d.summary.size() <= 1000
+        && d.keyPrinciples is list && d.keyPrinciples.size() <= 30
+        && d.coachingCues is list && d.coachingCues.size() <= 20
+        && d.commonErrorsAndFixes is list && d.commonErrorsAndFixes.size() <= 20
+        && d.safetyNotes is list && d.safetyNotes.size() <= 20
+        && d.sourceBook is string && d.sourceBook.size() <= 250
+        && d.sourceChapter is string && d.sourceChapter.size() <= 250
+        && d.tags is list && d.tags.size() <= 20
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    function isValidTrainingTemplate(d) {
+      return d.keys().hasAll(['title', 'section', 'targetDurationMinutes', 'focusSkills', 'summary', 'blocks', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'title', 'section', 'targetDurationMinutes', 'focusSkills', 'summary', 'blocks', 'updatedAt'])
+        && (!('id' in d) || (d.id is string && d.id.size() <= 128))
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 160
+        && isValidSection(d.section)
+        && d.targetDurationMinutes is number && d.targetDurationMinutes >= 15 && d.targetDurationMinutes <= 240
+        && isValidSkillList(d.focusSkills)
+        && d.summary is string && d.summary.size() <= 1000
+        && d.blocks is list && d.blocks.size() <= 30
+        && d.updatedAt is string && d.updatedAt.size() <= 40;
+    }
+
+    // 1. Coaches (PII-free directory + RBAC rights)
+    match /coaches/{uid} {
+      allow get: if isOwner(uid) || isActiveCoach();
+      allow list: if isActiveCoach();
+      allow create: if isOwner(uid)
+        && isValidCoach(request.resource.data, uid)
+        && (
+          (isBootstrapSuperAdmin() && request.resource.data.role == 'superadmin' && request.resource.data.status == 'active')
+          || (request.resource.data.role == 'coach'
+              && request.resource.data.status == 'pending'
+              && isAllFalsePermissions(request.resource.data.permissions))
+        );
+      allow update: if isValidCoach(request.resource.data, uid)
+        && areImmutableFieldsUnchanged(['uid', 'createdAt'])
+        && (
+          isSuperAdmin()
+          || (isOwner(uid)
+              && resource.data.status != 'disabled'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']))
+        );
+      allow delete: if isSuperAdmin() && request.auth.uid != uid;
+    }
+
+    // 2. Coaches Private PII (verified email visible only to owner & superadmin)
+    match /coaches_private/{uid} {
+      allow get: if isOwner(uid) || isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create: if isOwner(uid) && isValidCoachPrivate(request.resource.data, uid);
+      allow update: if isOwner(uid)
+        && isValidCoachPrivate(request.resource.data, uid)
+        && areImmutableFieldsUnchanged(['uid']);
+      allow delete: if isSuperAdmin() && request.auth.uid != uid;
+    }
+
+    // 3. Players & Stat History
+    match /players/{playerId} {
+      allow get, list: if isActiveCoach();
+      allow create: if hasPerm('players', 'create')
+        && isValidPlayer(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isValidPlayer(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy', 'createdAt'])
+        && (
+          (hasPerm('players', 'edit') && hasPerm('players', 'editStats'))
+          || (hasPerm('players', 'edit')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'firstName', 'lastName', 'defaultSection', 'preferredPosition', 'coachSummaryNote', 'updatedAt'
+              ]))
+          || (hasPerm('players', 'editStats')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'stats', 'overallGrade', 'coachGradeOverride', 'focusAreas', 'coachSummaryNote', 'updatedAt'
+              ]))
+          || (hasPerm('sessions', 'edit')
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'lastPlayedAt', 'lastSectionPlayed', 'attendanceCount', 'updatedAt'
+              ]))
+        );
+      allow delete: if hasPerm('players', 'delete');
+
+      match /statHistory/{snapId} {
+        allow get, list: if isActiveCoach();
+        allow create: if (hasPerm('players', 'editStats') || hasPerm('players', 'create'))
+          && exists(/databases/$(database)/documents/players/$(playerId))
+          && isValidStatSnapshot(request.resource.data)
+          && request.resource.data.recordedByUid == request.auth.uid;
+        allow update: if false;
+        allow delete: if hasPerm('players', 'delete');
+      }
+    }
+
+    // 4. Evening Sessions (19:00-20:45, 36 max, 3x12 Bronze/Silver/Or)
+    match /sessions/{sessionId} {
+      allow get, list: if isActiveCoach();
+      allow create: if hasPerm('sessions', 'create')
+        && isValidSession(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isValidSession(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy', 'createdAt'])
+        && (
+          hasPerm('sessions', 'edit')
+          || (hasPerm('sessions', 'manageAttendance') && isAttendanceOnlySessionUpdate())
+        );
+      allow delete: if hasPerm('sessions', 'delete');
+    }
+
+    // 5. Exercise Catalogue
+    match /exercises/{exerciseId} {
+      allow get, list: if isActiveCoach();
+      allow create: if hasPerm('exercises', 'create')
+        && isValidExercise(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if hasPerm('exercises', 'edit')
+        && isValidExercise(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy']);
+      allow delete: if hasPerm('exercises', 'delete');
+    }
+
+    // 6. Trainings + Shared Coach Evaluations + Strictly Private Personal Notes
+    match /trainings/{trainingId} {
+      allow get, list: if isActiveCoach();
+      allow create: if hasPerm('trainings', 'create')
+        && isValidTraining(request.resource.data)
+        && request.resource.data.coachUid == request.auth.uid;
+      allow update: if hasPerm('trainings', 'edit')
+        && isValidTraining(request.resource.data)
+        && areImmutableFieldsUnchanged(['coachUid', 'coachName', 'createdAt']);
+      allow delete: if hasPerm('trainings', 'delete');
+
+      match /coachEvaluations/{coachUid} {
+        allow get, list: if isActiveCoach();
+        allow create: if isActiveCoach()
+          && isOwner(coachUid)
+          && exists(/databases/$(database)/documents/trainings/$(trainingId))
+          && isValidCoachEvaluation(request.resource.data, coachUid);
+        allow update: if isActiveCoach()
+          && isOwner(coachUid)
+          && isValidCoachEvaluation(request.resource.data, coachUid)
+          && areImmutableFieldsUnchanged(['coachUid']);
+        allow delete: if (isActiveCoach() && isOwner(coachUid)) || isSuperAdmin();
+      }
+
+      match /personalNotes/{coachUid} {
+        allow get: if isActiveCoach() && isOwner(coachUid);
+        allow list: if false;
+        allow create: if isActiveCoach()
+          && isOwner(coachUid)
+          && exists(/databases/$(database)/documents/trainings/$(trainingId))
+          && isValidPersonalNote(request.resource.data, coachUid);
+        allow update: if isActiveCoach()
+          && isOwner(coachUid)
+          && isValidPersonalNote(request.resource.data, coachUid)
+          && areImmutableFieldsUnchanged(['coachUid']);
+        allow delete: if isActiveCoach() && isOwner(coachUid);
+      }
+    }
+
+    // 7. Standalone Tactical Court Presets
+    match /courtScenes/{sceneId} {
+      allow get, list: if isActiveCoach();
+      allow create: if (hasPerm('exercises', 'create') || hasPerm('trainings', 'create'))
+        && isValidCourtScenePreset(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if (hasPerm('exercises', 'edit') || hasPerm('trainings', 'edit'))
+        && isValidCourtScenePreset(request.resource.data)
+        && areImmutableFieldsUnchanged(['createdBy']);
+      allow delete: if hasPerm('exercises', 'delete');
+    }
+
+    // 8. Seeded Coaching Knowledge Base & 105-min Templates
+    match /knowledgeArticles/{articleId} {
+      allow get, list: if isActiveCoach();
+      allow create, update: if isSuperAdmin() && isValidKnowledgeArticle(request.resource.data);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /trainingTemplates/{templateId} {
+      allow get, list: if isActiveCoach();
+      allow create, update: if isSuperAdmin() && isValidTrainingTemplate(request.resource.data);
+      allow delete: if isSuperAdmin();
+    }
+  }
+}
