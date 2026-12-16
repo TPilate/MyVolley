@@ -41,16 +41,16 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      {/* En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            Welcome back, {coach?.displayName?.split(' ')[0]}
+            Bonjour, {coach?.displayName?.split(' ')[0]}
           </h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            Evening sessions run <strong className="text-gray-700">19:00–20:45</strong> · Max{' '}
-            <strong className="text-gray-700">36 players</strong> across Bronze, Silver & Or (12
-            each).
+            Séances du soir de <strong className="text-gray-700">19h00 à 20h45</strong> · Max{' '}
+            <strong className="text-gray-700">36 joueurs</strong> répartis en Bronze, Silver et Or
+            (12 par section).
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -60,7 +60,7 @@ export function DashboardPage() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors"
             >
               <Plus className="w-4 h-4" />
-              Manage Sessions
+              Gérer les séances
             </Link>
           )}
           <Link
@@ -68,26 +68,26 @@ export function DashboardPage() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors"
           >
             <ClipboardList className="w-4 h-4 text-blue-600" />
-            Build Training
+            Créer un entraînement
           </Link>
           <Link
             to="/court"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors"
           >
             <Compass className="w-4 h-4 text-amber-600" />
-            Court Simulator
+            Simulateur terrain
           </Link>
         </div>
       </div>
 
-      {/* KPI Strip (Mobbin Hevy + Plane 4-card summary) */}
+      {/* Bandeau KPI */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           to="/players"
           className="bg-white border border-gray-200 rounded-2xl p-4 hover:border-blue-300 transition-colors"
         >
           <div className="flex items-center justify-between text-gray-400">
-            <span className="text-xs font-medium text-gray-500">Registered Players</span>
+            <span className="text-xs font-medium text-gray-500">Joueurs enregistrés</span>
             <Users className="w-4 h-4 text-blue-600" />
           </div>
           <div className="mt-2 font-display-num text-3xl font-bold text-gray-900">
@@ -105,7 +105,7 @@ export function DashboardPage() {
           className="bg-white border border-gray-200 rounded-2xl p-4 hover:border-blue-300 transition-colors"
         >
           <div className="flex items-center justify-between text-gray-400">
-            <span className="text-xs font-medium text-gray-500">Scheduled Sessions</span>
+            <span className="text-xs font-medium text-gray-500">Séances planifiées</span>
             <CalendarClock className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="mt-2 font-display-num text-3xl font-bold text-gray-900">
@@ -113,8 +113,8 @@ export function DashboardPage() {
           </div>
           <div className="mt-1 text-[11px] text-gray-500">
             {upcomingSession
-              ? `Next: ${upcomingSession.date} (${getSessionTotalPlayers(upcomingSession)}/${MAX_PLAYERS_PER_SESSION})`
-              : 'No session scheduled yet'}
+              ? `Prochaine : ${upcomingSession.date} (${getSessionTotalPlayers(upcomingSession)}/${MAX_PLAYERS_PER_SESSION})`
+              : 'Aucune séance planifiée'}
           </div>
         </Link>
 
@@ -123,14 +123,14 @@ export function DashboardPage() {
           className="bg-white border border-gray-200 rounded-2xl p-4 hover:border-blue-300 transition-colors"
         >
           <div className="flex items-center justify-between text-gray-400">
-            <span className="text-xs font-medium text-gray-500">Exercise Catalogue</span>
+            <span className="text-xs font-medium text-gray-500">Catalogue d’exercices</span>
             <Dumbbell className="w-4 h-4 text-indigo-600" />
           </div>
           <div className="mt-2 font-display-num text-3xl font-bold text-gray-900">
             {exercises.length}
           </div>
           <div className="mt-1 text-[11px] text-gray-500">
-            Complete drills with court placement
+            Fiches complètes avec schémas terrain
           </div>
         </Link>
 
@@ -139,36 +139,37 @@ export function DashboardPage() {
           className="bg-white border border-gray-200 rounded-2xl p-4 hover:border-blue-300 transition-colors"
         >
           <div className="flex items-center justify-between text-gray-400">
-            <span className="text-xs font-medium text-gray-500">Coaching Knowledge</span>
+            <span className="text-xs font-medium text-gray-500">Base de connaissances</span>
             <BookOpen className="w-4 h-4 text-amber-600" />
           </div>
           <div className="mt-2 font-display-num text-3xl font-bold text-gray-900">
             {knowledgeArticles.length}
           </div>
           <div className="mt-1 text-[11px] text-gray-500">
-            Seeded from 10 volleyball books
+            Extraits de vos 10 livres de volley
           </div>
         </Link>
       </div>
 
-      {/* Next / Active Evening Session Overview */}
+      {/* Aperçu de la prochaine séance */}
       <div className="bg-white border border-gray-200 rounded-2xl p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-base font-bold text-gray-900">
               {upcomingSession
-                ? `Featured Evening Session · ${upcomingSession.date} (${upcomingSession.startTime}–${upcomingSession.endTime})`
-                : 'Next Evening Session (19:00–20:45)'}
+                ? `Séance à la une · ${upcomingSession.date} (${upcomingSession.startTime}–${upcomingSession.endTime})`
+                : 'Prochaine séance du soir (19h00–20h45)'}
             </h2>
             <p className="text-xs text-gray-500">
-              Coach assignments and live 12-player section fill rates across Bronze, Silver, and Or.
+              Répartition des coachs et remplissage en direct sur les 3 sections (12 joueurs max par
+              section).
             </p>
           </div>
           <Link
             to="/sessions"
             className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
           >
-            <span>Open Session Board</span>
+            <span>Ouvrir le tableau des séances</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -207,15 +208,15 @@ export function DashboardPage() {
                       />
                     </div>
                     <div className="mt-3 text-xs text-gray-600">
-                      Coach:{' '}
+                      Coach :{' '}
                       <strong className="text-gray-900">
-                        {slot.coachName || 'Unassigned'}
+                        {slot.coachName || 'Non assigné'}
                       </strong>
                     </div>
                     <div className="mt-1 text-xs text-gray-500 truncate">
-                      Training:{' '}
+                      Entraînement :{' '}
                       <span className="text-gray-800 font-medium">
-                        {linkedTraining ? linkedTraining.title : 'Not linked yet'}
+                        {linkedTraining ? linkedTraining.title : 'Aucun plan lié'}
                       </span>
                     </div>
                   </div>
@@ -226,38 +227,37 @@ export function DashboardPage() {
         ) : (
           <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center">
             <p className="text-sm text-gray-600">
-              No 19:00–20:45 sessions yet. Create your first evening session to assign players to
-              Bronze, Silver, and Or.
+              Aucune séance 19h00–20h45 pour l’instant. Créez votre première séance pour répartir
+              les joueurs en Bronze, Silver et Or.
             </p>
             <Link
               to="/sessions"
               className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700"
             >
               <Plus className="w-4 h-4" />
-              Create First Session
+              Créer la première séance
             </Link>
           </div>
         )}
       </div>
 
-      {/* Bottom 2-Column Grid: Coach Rotation Handoff + Top Graded Players */}
+      {/* Grille inférieure : Relais entre coachs + Meilleurs joueurs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Coach Rotation Handoff */}
         <div className="bg-white border border-gray-200 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-bold text-gray-900">
-                Previous Training Handoff (By Section)
+                Dernier entraînement par section (Relais coachs)
               </h2>
               <p className="text-xs text-gray-500">
-                Switching sections this week? See what each group last worked on.
+                Vous changez de section cette semaine ? Consultez ce que chaque groupe a travaillé.
               </p>
             </div>
             <Link
               to="/trainings"
               className="text-xs font-semibold text-blue-600 hover:underline"
             >
-              All Trainings
+              Tous les plans
             </Link>
           </div>
 
@@ -276,7 +276,9 @@ export function DashboardPage() {
                       {meta.label}
                     </span>
                     <span className="text-[11px] text-gray-500">
-                      {training ? `${training.date} · Coach ${training.coachName}` : 'No training logged yet'}
+                      {training
+                        ? `${training.date} · Coach ${training.coachName}`
+                        : 'Aucun entraînement enregistré'}
                     </span>
                   </div>
                   {training ? (
@@ -295,7 +297,7 @@ export function DashboardPage() {
                     </div>
                   ) : (
                     <div className="mt-2 text-xs text-gray-400">
-                      Build a training for {meta.label} using our 105-min templates.
+                      Préparez un entraînement {meta.label} à partir des modèles de 105 min.
                     </div>
                   )}
                 </div>
@@ -304,32 +306,31 @@ export function DashboardPage() {
           </div>
         </div>
 
-        {/* Top Rated Players */}
         <div className="bg-white border border-gray-200 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-bold text-gray-900">Top Rated Players</h2>
+              <h2 className="text-base font-bold text-gray-900">Joueurs les mieux notés</h2>
               <p className="text-xs text-gray-500">
-                Sorted by Overall Grade (OVR) with automatic focus-area detection.
+                Classés par note globale avec détection automatique des axes de progression.
               </p>
             </div>
             <Link to="/players" className="text-xs font-semibold text-blue-600 hover:underline">
-              View All Players
+              Voir tous les joueurs
             </Link>
           </div>
 
           {topPlayers.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center">
               <p className="text-sm text-gray-500">
-                No players registered yet. Add your players to unlock FIFA-style stat cards and
-                session rosters.
+                Aucun joueur enregistré. Ajoutez vos joueurs pour générer leurs cartes de
+                statistiques et les affecter aux séances.
               </p>
               <Link
                 to="/players"
                 className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-900 text-white text-xs font-semibold hover:bg-gray-800"
               >
                 <Plus className="w-3.5 h-3.5" />
-                Add Players
+                Ajouter des joueurs
               </Link>
             </div>
           ) : (
@@ -351,8 +352,10 @@ export function DashboardPage() {
                           {p.firstName} {p.lastName}
                         </div>
                         <div className="text-[11px] text-gray-500">
-                          Last played: {formatRelativeDate(p.lastPlayedAt)}
-                          {p.lastSectionPlayed ? ` (${SECTION_META[p.lastSectionPlayed].label})` : ''}
+                          Dernière séance : {formatRelativeDate(p.lastPlayedAt)}
+                          {p.lastSectionPlayed
+                            ? ` (${SECTION_META[p.lastSectionPlayed].label})`
+                            : ''}
                         </div>
                       </div>
                     </div>
@@ -364,7 +367,7 @@ export function DashboardPage() {
                       </span>
                       {p.focusAreas[0] && (
                         <span className="hidden sm:inline px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
-                          Focus: {SKILL_META[p.focusAreas[0]].label}
+                          Focus : {SKILL_META[p.focusAreas[0]].label}
                         </span>
                       )}
                     </div>

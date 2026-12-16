@@ -9,6 +9,7 @@ import {
 import { Calendar, Target, TrendingUp } from 'lucide-react';
 import {
   formatRelativeDate,
+  POSITION_LABELS,
   SECTION_META,
   SKILL_KEYS,
   SKILL_META,
@@ -40,13 +41,12 @@ export function PlayerCard({ player, onClick, compact = false }: PlayerCardProps
         onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lg' : ''
       } ${compact ? 'p-4' : 'p-5'}`}
     >
-      {/* Subtle Metallic Glow */}
       <div
         className="pointer-events-none absolute -top-16 -right-16 w-44 h-44 rounded-full blur-3xl opacity-25"
         style={{ backgroundColor: tierMeta.accentHex }}
       />
 
-      {/* Top Row: OVR + Identity + Section Badge */}
+      {/* Ligne supérieure : Note globale + Identité + Section */}
       <div className="relative z-10 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm shrink-0">
@@ -54,7 +54,7 @@ export function PlayerCard({ player, onClick, compact = false }: PlayerCardProps
               {player.overallGrade}
             </span>
             <span className="text-[9px] font-semibold uppercase tracking-widest text-white/60 mt-0.5">
-              OVR
+              NOTE
             </span>
           </div>
           <div className="min-w-0">
@@ -72,8 +72,8 @@ export function PlayerCard({ player, onClick, compact = false }: PlayerCardProps
               >
                 {tierMeta.label}
               </span>
-              <span className="text-[11px] text-slate-300 capitalize">
-                {player.preferredPosition}
+              <span className="text-[11px] text-slate-300">
+                {POSITION_LABELS[player.preferredPosition] || player.preferredPosition}
               </span>
             </div>
           </div>
@@ -81,16 +81,16 @@ export function PlayerCard({ player, onClick, compact = false }: PlayerCardProps
 
         {tierMismatch && (
           <div
-            title={`OVR ${player.overallGrade} suggests ${SECTION_META[suggestedTier].label}`}
+            title={`La note ${player.overallGrade} correspond plutôt au niveau ${SECTION_META[suggestedTier].label}`}
             className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-semibold inline-flex items-center gap-1 shrink-0"
           >
             <TrendingUp className="w-3 h-3" />
-            <span>{SECTION_META[suggestedTier].label}?</span>
+            <span>{SECTION_META[suggestedTier].label} ?</span>
           </div>
         )}
       </div>
 
-      {/* Middle: Radar Chart + 6-Stat Video-Game Grid */}
+      {/* Milieu : Radar + Grille 6 stats jeu vidéo */}
       <div className="relative z-10 mt-3 grid grid-cols-12 items-center gap-2">
         <div className="col-span-6 h-36">
           <ResponsiveContainer width="100%" height="100%">
@@ -140,12 +140,12 @@ export function PlayerCard({ player, onClick, compact = false }: PlayerCardProps
         </div>
       </div>
 
-      {/* Footer: Focus Areas + Last Played */}
+      {/* Pied de carte : Axes à travailler + Dernière séance */}
       <div className="relative z-10 mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-300">
         <div className="flex items-center gap-1.5 min-w-0 truncate">
           <Target className="w-3.5 h-3.5 text-amber-400 shrink-0" />
           <span className="truncate">
-            Focus:{' '}
+            À travailler :{' '}
             <strong className="text-amber-200">
               {player.focusAreas.map((f) => SKILL_META[f].label).join(', ')}
             </strong>

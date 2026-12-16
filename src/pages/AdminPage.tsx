@@ -23,6 +23,7 @@ import type {
   AllowedCoachPreset,
   CoachPermissions,
   CoachProfile,
+  CoachStatus,
 } from '../types/models';
 
 const PERM_GROUPS: Array<{
@@ -32,48 +33,54 @@ const PERM_GROUPS: Array<{
 }> = [
   {
     module: 'players',
-    label: 'Players',
+    label: 'Joueurs',
     actions: [
-      { key: 'create', label: 'Add' },
-      { key: 'edit', label: 'Edit' },
-      { key: 'editStats', label: 'Grade/Stats' },
-      { key: 'delete', label: 'Delete' },
+      { key: 'create', label: 'Ajouter' },
+      { key: 'edit', label: 'Modifier' },
+      { key: 'editStats', label: 'Noter / Stats' },
+      { key: 'delete', label: 'Supprimer' },
     ],
   },
   {
     module: 'sessions',
-    label: 'Sessions',
+    label: 'Séances',
     actions: [
-      { key: 'create', label: 'Create' },
-      { key: 'edit', label: 'Edit' },
-      { key: 'manageAttendance', label: 'Rosters' },
-      { key: 'delete', label: 'Delete' },
+      { key: 'create', label: 'Créer' },
+      { key: 'edit', label: 'Modifier' },
+      { key: 'manageAttendance', label: 'Effectifs' },
+      { key: 'delete', label: 'Supprimer' },
     ],
   },
   {
     module: 'trainings',
-    label: 'Trainings',
+    label: 'Entraînements',
     actions: [
-      { key: 'create', label: 'Create' },
-      { key: 'edit', label: 'Edit' },
-      { key: 'delete', label: 'Delete' },
+      { key: 'create', label: 'Créer' },
+      { key: 'edit', label: 'Modifier' },
+      { key: 'delete', label: 'Supprimer' },
     ],
   },
   {
     module: 'exercises',
-    label: 'Exercises',
+    label: 'Exercices',
     actions: [
-      { key: 'create', label: 'Create' },
-      { key: 'edit', label: 'Edit' },
-      { key: 'delete', label: 'Delete' },
+      { key: 'create', label: 'Créer' },
+      { key: 'edit', label: 'Modifier' },
+      { key: 'delete', label: 'Supprimer' },
     ],
   },
 ];
 
 const PRESET_LABEL: Record<AllowedCoachPreset, string> = {
-  head: 'Head Coach (Full CRUD)',
-  assistant: 'Assistant Coach (No Delete)',
-  observer: 'View Only / Notes Only',
+  head: 'Coach principal (Tout)',
+  assistant: 'Coach adjoint (Sans suppression)',
+  observer: 'Lecture seule / Notes',
+};
+
+const STATUS_LABEL: Record<CoachStatus, string> = {
+  active: 'Actif',
+  pending: 'En attente',
+  disabled: 'Désactivé',
 };
 
 export function AdminPage() {
@@ -95,7 +102,6 @@ export function AdminPage() {
   const [savingUid, setSavingUid] = useState<string | null>(null);
   const [seedSuccess, setSeedSuccess] = useState<string | null>(null);
 
-  // Email Allowlist Form State
   const [newEmail, setNewEmail] = useState('');
   const [newNote, setNewNote] = useState('');
   const [newPreset, setNewPreset] = useState<AllowedCoachPreset>('assistant');
@@ -106,9 +112,9 @@ export function AdminPage() {
     return (
       <div className="bg-white border border-gray-200 rounded-2xl p-8 text-center">
         <ShieldCheck className="w-10 h-10 text-gray-400 mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-gray-900">Superadmin Access Required</h2>
+        <h2 className="text-lg font-bold text-gray-900">Accès Superadmin requis</h2>
         <p className="text-sm text-gray-500 mt-1">
-          Only a Superadmin can manage allowed coach emails and configure edit/delete permissions.
+          Seul un Superadmin peut gérer les emails autorisés et configurer les droits des coachs.
         </p>
       </div>
     );
@@ -118,11 +124,11 @@ export function AdminPage() {
     e.preventDefault();
     const cleaned = newEmail.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
-      setAllowError('Please enter a valid Google email address.');
+      setAllowError('Veuillez saisir une adresse email Google valide.');
       return;
     }
     if (cleaned === SUPERADMIN_EMAIL.toLowerCase()) {
-      setAllowError('The primary Superadmin email is always allowed.');
+      setAllowError('L’email du Superadmin principal est toujours autorisé.');
       return;
     }
     setAllowBusy(true);
@@ -133,7 +139,7 @@ export function AdminPage() {
       setNewNote('');
       setNewPreset('assistant');
     } catch (err) {
-      setAllowError(err instanceof Error ? err.message : 'Failed to add email.');
+      setAllowError(err instanceof Error ? err.message : 'Erreur lors de l’ajout de l’email.');
     } finally {
       setAllowBusy(false);
     }
@@ -142,7 +148,7 @@ export function AdminPage() {
   const handleRevokeEmail = async (email: string) => {
     if (
       !window.confirm(
-        `Revoke login access for ${email}? They will be immediately blocked from accessing MyVolley.`
+        `Révoquer l’accès de ${email} ? Cette personne sera immédiatement bloquée sur MyVolley.`
       )
     ) {
       return;
@@ -203,7 +209,7 @@ export function AdminPage() {
     setSeedSuccess(null);
     await seedDatabase();
     setSeedSuccess(
-      `Synced ${SEED_COUNTS.exercises} exercises, ${SEED_COUNTS.knowledgeArticles} knowledge guides, ${SEED_COUNTS.courtScenes} court presets, and ${SEED_COUNTS.trainingTemplates} 105-min templates into Firestore.`
+      `${SEED_COUNTS.exercises} exercices, ${SEED_COUNTS.knowledgeArticles} guides, ${SEED_COUNTS.courtScenes} schémas terrain et ${SEED_COUNTS.trainingTemplates} modèles de 105 min synchronisés en français dans Firestore.`
     );
   };
 
@@ -216,14 +222,14 @@ export function AdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Superadmin — Access & Coach Rights</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Superadmin — Accès & Droits Coachs</h1>
         <p className="text-sm text-gray-500 mt-0.5">
-          Control exactly which Google emails are allowed to sign in, configure per-coach CRUD
-          permissions (enforced in Firestore rules), and sync the seeded volleyball DB.
+          Contrôlez exactement quels emails Google peuvent se connecter, réglez les permissions de
+          chaque coach (vérifiées côté Firestore) et synchronisez la base de connaissances.
         </p>
       </div>
 
-      {/* 1. Strict Email Allowlist Panel */}
+      {/* 1. Liste blanche stricte d'emails */}
       <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -231,11 +237,12 @@ export function AdminPage() {
           </div>
           <div>
             <h2 className="font-bold text-gray-900 text-sm">
-              Allowed Coach Emails (Strict Login Allowlist)
+              Emails autorisés (Liste blanche de connexion)
             </h2>
             <p className="text-xs text-gray-500 mt-0.5">
-              <strong>Only</strong> emails on this list can sign in to MyVolley. Any unlisted Google
-              account is rejected at the Firestore rule level and signed out automatically.
+              <strong>Seuls</strong> les emails présents ci-dessous peuvent se connecter à MyVolley.
+              Tout autre compte Google est rejeté par les règles Firestore et déconnecté
+              immédiatement.
             </p>
           </div>
         </div>
@@ -246,14 +253,14 @@ export function AdminPage() {
             required
             value={newEmail}
             onChange={(e) => setNewEmail(e.target.value)}
-            placeholder="coach.name@gmail.com"
+            placeholder="coach.nom@gmail.com"
             className="md:col-span-4 rounded-xl border border-gray-200 px-3 py-2 text-sm"
           />
           <input
             value={newNote}
             onChange={(e) => setNewNote(e.target.value)}
             maxLength={100}
-            placeholder="Coach name / note (optional)"
+            placeholder="Nom du coach / note (optionnel)"
             className="md:col-span-3 rounded-xl border border-gray-200 px-3 py-2 text-sm"
           />
           <select
@@ -261,9 +268,9 @@ export function AdminPage() {
             onChange={(e) => setNewPreset(e.target.value as AllowedCoachPreset)}
             className="md:col-span-3 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-gray-700"
           >
-            <option value="assistant">Assistant Coach (No Delete)</option>
-            <option value="head">Head Coach (Full CRUD)</option>
-            <option value="observer">View Only / Notes Only</option>
+            <option value="assistant">Coach adjoint (Sans suppression)</option>
+            <option value="head">Coach principal (Tous droits)</option>
+            <option value="observer">Lecture seule / Notes</option>
           </select>
           <button
             type="submit"
@@ -271,7 +278,7 @@ export function AdminPage() {
             className="md:col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            Allow Email
+            Autoriser
           </button>
         </form>
 
@@ -282,21 +289,20 @@ export function AdminPage() {
         )}
 
         <div className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden">
-          {/* Primary Superadmin always allowed */}
           <div className="px-4 py-2.5 bg-blue-50/40 flex items-center justify-between gap-3 text-xs">
             <div className="min-w-0">
               <span className="font-bold text-gray-900">{SUPERADMIN_EMAIL}</span>
-              <span className="ml-2 text-gray-500">Primary Superadmin</span>
+              <span className="ml-2 text-gray-500">Superadmin principal</span>
             </div>
             <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase shrink-0">
-              Always Allowed
+              Toujours autorisé
             </span>
           </div>
 
           {allowedCoaches.length === 0 ? (
             <div className="px-4 py-4 text-xs text-gray-400 text-center bg-gray-50/40">
-              No additional coach emails added yet — only you ({SUPERADMIN_EMAIL}) can sign in right
-              now.
+              Aucun autre email ajouté pour l’instant — seul votre compte ({SUPERADMIN_EMAIL}) peut
+              se connecter.
             </div>
           ) : (
             allowedCoaches.map((ac) => {
@@ -317,11 +323,11 @@ export function AdminPage() {
                       </span>
                       {matchedCoach ? (
                         <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
-                          Signed In ({matchedCoach.displayName})
+                          Connecté ({matchedCoach.displayName})
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-semibold">
-                          Invited
+                          Invité
                         </span>
                       )}
                     </div>
@@ -332,7 +338,7 @@ export function AdminPage() {
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                    Revoke
+                    Révoquer
                   </button>
                 </div>
               );
@@ -341,7 +347,7 @@ export function AdminPage() {
         </div>
       </div>
 
-      {/* 2. Knowledge Base Seed Status Card */}
+      {/* 2. Base de connaissances volley */}
       <div className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
@@ -349,14 +355,14 @@ export function AdminPage() {
           </div>
           <div>
             <h2 className="font-semibold text-gray-900 text-sm">
-              Volleyball Knowledge DB (Extracted from{' '}
-              <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">docs/</code> PDFs)
+              Base de connaissances Volleyball (extraite des PDF de{' '}
+              <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">docs/</code>)
             </h2>
             <p className="text-xs text-gray-500 mt-1">
-              Live in Firestore: <strong>{exercises.length}</strong> exercises ·{' '}
-              <strong>{knowledgeArticles.length}</strong> coaching guides ·{' '}
-              <strong>{courtScenes.length}</strong> court simulator presets ·{' '}
-              <strong>{trainingTemplates.length}</strong> 105-min templates
+              Dans Firestore : <strong>{exercises.length}</strong> exercices ·{' '}
+              <strong>{knowledgeArticles.length}</strong> guides coaching ·{' '}
+              <strong>{courtScenes.length}</strong> schémas terrain ·{' '}
+              <strong>{trainingTemplates.length}</strong> modèles 105 min
             </p>
             {seedSuccess && (
               <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
@@ -373,15 +379,17 @@ export function AdminPage() {
         >
           <RefreshCw className={`w-4 h-4 ${seeding ? 'animate-spin' : ''}`} />
           <span>
-            {seeding ? 'Syncing to Firestore…' : `Seed / Sync ${SEED_COUNTS.total} Docs Records`}
+            {seeding
+              ? 'Synchronisation…'
+              : `Synchroniser les ${SEED_COUNTS.total} fiches (FR)`}
           </span>
         </button>
       </div>
 
-      {/* 3. Signed-in Coaches Granular Permissions Matrix */}
+      {/* 3. Matrice de droits par coach */}
       <div className="space-y-4">
         <div className="text-xs font-bold uppercase tracking-wider text-gray-400 px-1">
-          Registered Coaches & Granular Permissions ({sortedCoaches.length})
+          Coachs inscrits & droits détaillés ({sortedCoaches.length})
         </div>
         {sortedCoaches.map((c) => {
           const isSelf = c.uid === user?.uid;
@@ -415,7 +423,7 @@ export function AdminPage() {
                       </span>
                       {isSelf && (
                         <span className="px-2 py-0.5 text-[10px] font-semibold uppercase rounded-full bg-blue-50 text-blue-700">
-                          You
+                          Vous
                         </span>
                       )}
                       <span
@@ -427,10 +435,10 @@ export function AdminPage() {
                             : 'bg-red-50 text-red-700'
                         }`}
                       >
-                        {c.status}
+                        {STATUS_LABEL[c.status]}
                       </span>
                       <span className="px-2 py-0.5 text-[10px] font-semibold uppercase rounded-full bg-gray-100 text-gray-700">
-                        {c.role}
+                        {c.role === 'superadmin' ? 'Superadmin' : 'Coach'}
                       </span>
                     </div>
                     <div className="text-xs text-gray-500 mt-0.5">{c.email || c.uid}</div>
@@ -444,7 +452,7 @@ export function AdminPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                     >
                       <UserCheck className="w-3.5 h-3.5" />
-                      Re-Activate Coach
+                      Réactiver le coach
                     </button>
                   )}
                   {!isSelf && c.status === 'active' && (
@@ -453,19 +461,19 @@ export function AdminPage() {
                         onClick={() => applyPreset(c, 'head')}
                         className="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium cursor-pointer"
                       >
-                        Preset: Head Coach
+                        Profil : Principal
                       </button>
                       <button
                         onClick={() => applyPreset(c, 'assistant')}
                         className="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium cursor-pointer"
                       >
-                        Preset: Assistant
+                        Profil : Adjoint
                       </button>
                       <button
                         onClick={() => applyPreset(c, 'observer')}
                         className="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium cursor-pointer"
                       >
-                        Preset: View Only
+                        Profil : Lecture seule
                       </button>
                       <button
                         onClick={() =>
@@ -479,21 +487,20 @@ export function AdminPage() {
                         }
                         className="px-2.5 py-1.5 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 text-xs font-medium cursor-pointer"
                       >
-                        {c.role === 'superadmin' ? 'Demote to Coach' : 'Make Superadmin'}
+                        {c.role === 'superadmin' ? 'Passer en Coach' : 'Nommer Superadmin'}
                       </button>
                       <button
                         onClick={() => updateCoachAccess(c.uid, { status: 'disabled' })}
                         className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-medium cursor-pointer"
                       >
                         <UserX className="w-3.5 h-3.5" />
-                        Disable
+                        Désactiver
                       </button>
                     </>
                   )}
                 </div>
               </div>
 
-              {/* Granular Permission Matrix */}
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                 {PERM_GROUPS.map((group) => (
                   <div

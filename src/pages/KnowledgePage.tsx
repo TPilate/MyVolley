@@ -12,11 +12,11 @@ import { SECTION_META, SKILL_KEYS, SKILL_META } from '../lib/volleyball';
 import type { KnowledgeArticle, SkillKey } from '../types/models';
 
 const CATEGORY_LABELS: Record<KnowledgeArticle['category'], string> = {
-  technical_skill: 'Technical Skill & Grading Rubric',
-  tactical_system: 'Tactical System',
-  practice_design: 'Practice Design & Coaching',
-  sports_medicine: 'Sports Medicine & Injury Prevention',
-  rules_glossary: 'Rules & Court Reference',
+  technical_skill: 'Technique & Barème d’évaluation',
+  tactical_system: 'Systèmes tactiques',
+  practice_design: 'Construction de séance & Coaching',
+  sports_medicine: 'Préparation physique & Prévention blessures',
+  rules_glossary: 'Règles, Terrain & Glossaire',
 };
 
 export function KnowledgePage() {
@@ -49,15 +49,15 @@ export function KnowledgePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Volleyball Coaching Knowledge Hub</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Base de connaissances Volleyball</h1>
         <p className="text-sm text-gray-500 mt-0.5">
-          Structured technical checkpoints, error fixes, 0–100 grading rubrics, tactical systems,
-          and sports-medicine guidelines extracted from your 10 books in{' '}
+          Repères techniques, corrections d’erreurs, barèmes 0–100, systèmes tactiques et
+          prévention des blessures extraits de vos 10 ouvrages de{' '}
           <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">docs/</code>.
         </p>
       </div>
 
-      {/* Filters */}
+      {/* Filtres */}
       <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-7 relative">
@@ -65,7 +65,7 @@ export function KnowledgePage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search cues, fixes, 5-1 system, injury prevention, rules…"
+              placeholder="Rechercher repères, corrections, système 5-1, blessures, règles…"
               className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-sm"
             />
           </div>
@@ -75,7 +75,7 @@ export function KnowledgePage() {
               onChange={(e) => setCategory(e.target.value as 'all' | KnowledgeArticle['category'])}
               className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium"
             >
-              <option value="all">All Categories ({knowledgeArticles.length})</option>
+              <option value="all">Toutes catégories ({knowledgeArticles.length})</option>
               {(Object.keys(CATEGORY_LABELS) as KnowledgeArticle['category'][]).map((cat) => (
                 <option key={cat} value={cat}>
                   {CATEGORY_LABELS[cat]}
@@ -94,7 +94,7 @@ export function KnowledgePage() {
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
-            All Skills
+            Toutes compétences
           </button>
           {SKILL_KEYS.map((sk) => (
             <button
@@ -112,7 +112,7 @@ export function KnowledgePage() {
         </div>
       </div>
 
-      {/* Master-Detail Reader */}
+      {/* Lecteur maître-détail */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-4 space-y-2 max-h-[700px] overflow-y-auto pr-1">
           {filtered.map((art) => {
@@ -142,7 +142,7 @@ export function KnowledgePage() {
         <div className="lg:col-span-8">
           {!activeArticle ? (
             <div className="bg-white border border-gray-200 rounded-2xl p-10 text-center text-sm text-gray-400">
-              No matching knowledge articles.
+              Aucune fiche ne correspond à votre recherche.
             </div>
           ) : (
             <div className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5">
@@ -164,10 +164,9 @@ export function KnowledgePage() {
                 <p className="mt-1.5 text-sm text-gray-600">{activeArticle.summary}</p>
               </div>
 
-              {/* Key Principles */}
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                  Key Principles & Benchmarks
+                  Principes clés & repères de niveau
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-800 bg-gray-50 border border-gray-100 rounded-xl p-4 list-disc pl-6">
                   {activeArticle.keyPrinciples.map((kp, i) => (
@@ -178,12 +177,11 @@ export function KnowledgePage() {
                 </ul>
               </div>
 
-              {/* Coaching Cues */}
               {activeArticle.coachingCues.length > 0 && (
                 <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
                   <h3 className="text-xs font-bold text-emerald-900 flex items-center gap-1.5 mb-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    Short Courtside Cues
+                    Mots-clés courts sur le terrain
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {activeArticle.coachingCues.map((cue, i) => (
@@ -191,19 +189,18 @@ export function KnowledgePage() {
                         key={i}
                         className="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-900"
                       >
-                        “{cue}”
+                        « {cue} »
                       </span>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Common Errors & Fixes Table */}
               {activeArticle.commonErrorsAndFixes.length > 0 && (
                 <div className="space-y-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                    Common Mistakes & Coaching Corrections
+                    Erreurs fréquentes & corrections
                   </h3>
                   <div className="space-y-2">
                     {activeArticle.commonErrorsAndFixes.map((item, idx) => (
@@ -211,12 +208,12 @@ export function KnowledgePage() {
                         key={idx}
                         className="rounded-xl border border-gray-200 p-3.5 text-xs space-y-1"
                       >
-                        <div className="font-bold text-red-700">Error: {item.error}</div>
+                        <div className="font-bold text-red-700">Erreur : {item.error}</div>
                         <div className="text-gray-600">
-                          <strong>Cause:</strong> {item.cause}
+                          <strong>Cause :</strong> {item.cause}
                         </div>
                         <div className="text-emerald-800 font-medium">
-                          <strong>Fix:</strong> {item.correction}
+                          <strong>Correction :</strong> {item.correction}
                         </div>
                       </div>
                     ))}
@@ -224,12 +221,11 @@ export function KnowledgePage() {
                 </div>
               )}
 
-              {/* Safety Notes */}
               {activeArticle.safetyNotes.length > 0 && (
                 <div className="rounded-xl bg-red-50/70 border border-red-200 p-4 text-xs text-red-900 space-y-1">
                   <div className="font-bold flex items-center gap-1.5">
                     <ShieldAlert className="w-4 h-4 text-red-600" />
-                    Safety & Injury Prevention
+                    Sécurité & prévention des blessures
                   </div>
                   {activeArticle.safetyNotes.map((sn, i) => (
                     <p key={i}>{sn}</p>

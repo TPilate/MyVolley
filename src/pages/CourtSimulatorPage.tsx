@@ -1,22 +1,27 @@
 import React, { useState } from 'react';
-import { Compass, Plus, Save, Trash2 } from 'lucide-react';
+import { Compass, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
 import { CourtSimulator, createEmptyCourtScene } from '../components/CourtSimulator';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
 import { SECTION_META, SECTION_TIERS } from '../lib/volleyball';
 import type { CourtScene, CourtScenePreset, SectionTier } from '../types/models';
 
+function deepCloneScene(s: CourtScene): CourtScene {
+  return JSON.parse(JSON.stringify(s));
+}
+
 export function CourtSimulatorPage() {
   const { user, can } = useAuth();
   const { courtScenes, saveCourtScene, deleteCourtScene } = useData();
 
   const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
-  const [title, setTitle] = useState('Custom Tactical Play');
+  const [title, setTitle] = useState('Schéma tactique personnalisé');
   const [description, setDescription] = useState(
-    'Drag players, draw pass/movement/attack arrows, add keyframes, and press Play to simulate rotations or drills.'
+    'Déplacez les joueurs, tracez les passes/courses/attaques, ajoutez des étapes et cliquez sur Lire pour animer la situation.'
   );
   const [sections, setSections] = useState<SectionTier[]>(['silver', 'or']);
-  const [scene, setScene] = useState<CourtScene>(() => createEmptyCourtScene());
+  const [initialScene, setInitialScene] = useState<CourtScene>(() => createEmptyCourtScene());
+  const [scene, setScene] = useState<CourtScene>(() => deepCloneScene(initialScene));
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -26,21 +31,31 @@ export function CourtSimulatorPage() {
   const canDeletePreset = can('exercises', 'delete');
 
   const loadPreset = (preset: CourtScenePreset) => {
+    const snap = deepCloneScene(preset.scene);
     setSelectedPresetId(preset.id);
     setTitle(preset.title);
     setDescription(preset.description);
     setSections(preset.recommendedSections || ['bronze', 'silver', 'or']);
-    setScene(JSON.parse(JSON.stringify(preset.scene)));
+    setInitialScene(snap);
+    setScene(deepCloneScene(snap));
     setFeedback(null);
   };
 
   const startFresh = () => {
+    const fresh = createEmptyCourtScene();
     setSelectedPresetId(null);
-    setTitle('New Tactical Play');
+    setTitle('Nouveau schéma tactique');
     setDescription('');
     setSections(['bronze', 'silver', 'or']);
-    setScene(createEmptyCourtScene());
+    setInitialScene(fresh);
+    setScene(deepCloneScene(fresh));
     setFeedback(null);
+  };
+
+  const handleResetToOrigin = () => {
+    setScene(deepCloneScene(initialScene));
+    setFeedback('Positions réinitialisées au placement d’origine.');
+    setTimeout(() => setFeedback(null), 2500);
   };
 
   const handleSave = async () => {
@@ -62,7 +77,8 @@ export function CourtSimulatorPage() {
         createdBy: existing?.createdBy || user.uid,
       });
       setSelectedPresetId(id);
-      setFeedback('Saved tactical scene to Firestore!');
+      setInitialScene(deepCloneScene(scene));
+      setFeedback('Schéma tactique enregistré dans Firestore !');
     } finally {
       setSaving(false);
     }
@@ -70,7 +86,7 @@ export function CourtSimulatorPage() {
 
   const handleDelete = async (id: string) => {
     if (!canDeletePreset) return;
-    if (!window.confirm('Delete this saved tactical preset?')) return;
+    if (!window.confirm('Supprimer ce schéma tactique enregistré ?')) return;
     await deleteCourtScene(id);
     if (selectedPresetId === id) startFresh();
   };
@@ -86,30 +102,39 @@ export function CourtSimulatorPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            Interactive Volleyball Court Simulator
+            Simulateur de Terrain Volleyball
           </h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            Play with formations, animate rotations & drills step-by-step, or load seeded tactical
-            systems from your coaching library.
+            Testez vos placements, animez les rotations et exercices étape par étape, et revenez à
+            la position initiale en un clic.
           </p>
         </div>
-        <button
-          onClick={startFresh}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 text-xs font-semibold cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          Blank 6-Player Court
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={handleResetToOrigin}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-semibold cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Réinitialiser les positions
+          </button>
+          <button
+            onClick={startFresh}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-gray-800 text-xs font-semibold cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Terrain vierge (6 joueurs)
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        {/* Left: Interactive Court Workbench */}
+        {/* Atelier terrain interactif */}
         <div className="xl:col-span-8 space-y-4">
           <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <div className="sm:col-span-7">
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">
-                  Play / Drill Title
+                  Titre du schéma / exercice
                 </label>
                 <input
                   value={title}
@@ -142,7 +167,7 @@ export function CourtSimulatorPage() {
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
-                    {saving ? 'Saving…' : 'Save Preset'}
+                    {saving ? 'Enregistrement…' : 'Enregistrer'}
                   </button>
                 )}
               </div>
@@ -151,7 +176,7 @@ export function CourtSimulatorPage() {
             <input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Short coaching note explaining this rotation or movement..."
+              placeholder="Note courte expliquant cette rotation ou ce déplacement…"
               className="w-full rounded-xl border border-gray-200 px-3 py-1.5 text-xs text-gray-600"
             />
 
@@ -161,41 +186,46 @@ export function CourtSimulatorPage() {
               </div>
             )}
 
-            <CourtSimulator scene={scene} onChange={setScene} />
+            <CourtSimulator
+              scene={scene}
+              initialScene={initialScene}
+              onChange={setScene}
+              onReset={handleResetToOrigin}
+            />
 
-            {/* Legend */}
+            {/* Légende */}
             <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-gray-500">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-blue-600 inline-block" /> Team A
+                <span className="w-3 h-3 rounded-full bg-blue-600 inline-block" /> Équipe A
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-600 inline-block" /> Team B
+                <span className="w-3 h-3 rounded-full bg-red-600 inline-block" /> Équipe B
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-slate-900 border border-amber-400 inline-block" />{' '}
                 Coach
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-0.5 bg-yellow-400 inline-block" /> Ball Pass
+                <span className="w-4 h-0.5 bg-yellow-400 inline-block" /> Trajectoire balle
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-4 h-0.5 border-t-2 border-dashed border-gray-500 inline-block" />{' '}
-                Player Run
+                Déplacement joueur
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 h-0.5 bg-red-500 inline-block" /> Attack / Serve
+                <span className="w-4 h-0.5 bg-red-500 inline-block" /> Attaque / Service
               </span>
             </div>
           </div>
         </div>
 
-        {/* Right: Saved & Seeded Tactical Presets */}
+        {/* Schémas tactiques enregistrés */}
         <div className="xl:col-span-4 space-y-3">
           <div className="bg-white border border-gray-200 rounded-2xl p-4">
             <div className="flex items-center gap-2 mb-3">
               <Compass className="w-4 h-4 text-blue-600" />
               <h2 className="text-sm font-bold text-gray-900">
-                Tactical Presets ({courtScenes.length})
+                Schémas tactiques ({courtScenes.length})
               </h2>
             </div>
 
@@ -244,7 +274,7 @@ export function CourtSimulatorPage() {
                         ))}
                       </div>
                       <span className="text-[10px] font-semibold text-blue-600">
-                        {preset.scene?.frames?.length || 1} step
+                        {preset.scene?.frames?.length || 1} étape
                         {(preset.scene?.frames?.length || 1) > 1 ? 's' : ''}
                       </span>
                     </div>

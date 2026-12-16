@@ -17,7 +17,6 @@ export function LoginPage() {
     standaloneUrl.hostname = 'localhost';
   }
 
-  // Signed in with Google, waiting for Superadmin approval or disabled
   if (user && coach && coach.status !== 'active') {
     const isDisabled = coach.status === 'disabled';
     return (
@@ -31,19 +30,19 @@ export function LoginPage() {
             {isDisabled ? <ShieldAlert className="w-7 h-7" /> : <Clock className="w-7 h-7" />}
           </div>
           <h1 className="text-xl font-bold text-gray-900">
-            {isDisabled ? 'Coach Access Disabled' : 'Waiting for Superadmin Approval'}
+            {isDisabled ? 'Accès coach désactivé' : 'En attente de validation Superadmin'}
           </h1>
           <p className="mt-2 text-sm text-gray-600 leading-relaxed">
             {isDisabled
-              ? 'Your coach account is currently disabled. Contact your club Superadmin to restore access.'
-              : `Signed in as ${user.email}. MyVolley is restricted to approved coaches only. Ask your Superadmin to approve your account and assign your permissions in the Admin tab.`}
+              ? 'Votre compte coach est actuellement désactivé. Contactez le Superadmin du club pour rétablir votre accès.'
+              : `Connecté en tant que ${user.email}. MyVolley est strictement réservé aux coachs validés par le Superadmin.`}
           </p>
           <div className="mt-6 pt-5 border-t border-gray-100 flex justify-center">
             <button
               onClick={signOut}
               className="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
-              Sign out & switch account
+              Se déconnecter et changer de compte
             </button>
           </div>
         </div>
@@ -53,7 +52,7 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] flex flex-col lg:flex-row">
-      {/* Left Hero Panel (Any Distance dark obsidian metallic aesthetic) */}
+      {/* Panneau gauche sombre */}
       <div className="lg:w-1/2 bg-gradient-to-br from-[#0A0F1E] via-[#111827] to-[#1E293B] text-white p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
@@ -64,60 +63,60 @@ export function LoginPage() {
           </div>
           <div>
             <div className="font-bold text-lg tracking-tight">MyVolley</div>
-            <div className="text-xs text-slate-400">Coaches-Only Management Platform</div>
+            <div className="text-xs text-slate-400">Plateforme réservée aux coachs</div>
           </div>
         </div>
 
         <div className="relative z-10 my-10 lg:my-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-medium text-blue-200 mb-5">
             <Lock className="w-3.5 h-3.5" />
-            <span>Bronze · Silver · Or · 19:00–20:45</span>
+            <span>Bronze · Silver · Or · 19h00–20h45</span>
           </div>
           <h1 className="text-3xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Coach Smarter.
+            Coachez mieux.
             <br />
-            <span className="text-blue-400">Every Rotation, Every Week.</span>
+            <span className="text-blue-400">Chaque semaine, chaque section.</span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm lg:text-base max-w-md leading-relaxed">
-            Manage 36-player evening sessions across Bronze, Silver, and Or, grade athletes with
-            video-game stat cards, hand off training history across rotating coaches, and animate
-            drills on a simulated volleyball court.
+            Gérez vos séances du soir (36 joueurs max répartis en Bronze, Silver et Or), évaluez
+            chaque joueur avec sa carte de statistiques façon jeu vidéo, suivez le relais entre
+            coachs et animez vos exercices sur un terrain interactif.
           </p>
 
           <div className="mt-8 grid grid-cols-3 gap-3 max-w-md">
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
               <div className="font-display-num text-2xl font-bold text-amber-400">3×12</div>
               <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                Section Caps
+                Places / Section
               </div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-              <div className="font-display-num text-2xl font-bold text-blue-400">105m</div>
+              <div className="font-display-num text-2xl font-bold text-blue-400">1h45</div>
               <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                19:00–20:45
+                19h00–20h45
               </div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3">
               <div className="font-display-num text-2xl font-bold text-emerald-400">47+</div>
               <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                Seeded Drills
+                Exercices prêts
               </div>
             </div>
           </div>
         </div>
 
         <div className="relative z-10 text-xs text-slate-500">
-          Built with Firebase Auth & Cloud Firestore · Coaches Only
+          Propulsé par Firebase Auth & Cloud Firestore · Réservé aux coachs
         </div>
       </div>
 
-      {/* Right Sign-In Card */}
+      {/* Carte de connexion Google */}
       <div className="flex-1 flex items-center justify-center p-6 lg:p-14">
         <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
-          <h2 className="text-2xl font-bold text-gray-900">Coach Sign-In</h2>
+          <h2 className="text-2xl font-bold text-gray-900">Connexion Coach</h2>
           <p className="mt-1.5 text-sm text-gray-500">
-            Sign in with your Google account to access rosters, player cards, trainings, and the
-            tactical court simulator.
+            Connectez-vous avec votre compte Google pour accéder aux effectifs, cartes joueurs,
+            entraînements et simulateur de terrain.
           </p>
 
           {authError && (
@@ -151,14 +150,14 @@ export function LoginPage() {
                 d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.76-2.92c-1.08.72-2.45 1.16-4.17 1.16-2.86 0-5.29-1.93-6.16-4.53l-4.4 3.42C3.26 21.31 7.31 24 12 24z"
               />
             </svg>
-            <span>Continue with Google</span>
+            <span>Continuer avec Google</span>
           </button>
 
           {needsExternalBrowser && (
             <div className="mt-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
               <p className="mb-2">
-                Running inside an embedded preview or popup was blocked? Open in a full browser tab
-                to sign in cleanly:
+                La fenêtre de connexion a été bloquée ? Ouvrez l’application dans un onglet
+                navigateur complet :
               </p>
               <a
                 href={standaloneUrl.toString()}
@@ -166,15 +165,15 @@ export function LoginPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline"
               >
-                <span>Open in Browser to Sign In</span>
+                <span>Ouvrir dans le navigateur</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           )}
 
           <div className="mt-6 pt-5 border-t border-gray-100 text-xs text-gray-400">
-            Players do not use MyVolley. Only Google emails added to the club Superadmin’s Allowed
-            Coach list can sign in.
+            Les joueurs n’utilisent pas MyVolley. Seuls les emails Google ajoutés par le Superadmin
+            peuvent se connecter.
           </div>
         </div>
       </div>

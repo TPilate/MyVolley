@@ -1,7 +1,7 @@
 [
   {
     "id": "kb-skill-serve",
-    "title": "Serving — Technical Checkpoints, Fixes & Grading Rubric",
+    "title": "Service — Repères techniques, corrections & barème 0–100",
     "category": "technical_skill",
     "relatedSkills": [
       "serve"
@@ -11,52 +11,52 @@
       "silver",
       "or"
     ],
-    "summary": "Complete coaching blueprint for teaching overhand float, jump-float, and topspin serves — plus Bronze/Silver/Or 0–100 rating benchmarks.",
+    "summary": "Guide complet pour enseigner le service flottant, smashé flottant et lifté, avec barème d’évaluation Bronze / Silver / Or.",
     "keyPrinciples": [
-      "Pre-serve routine: consistent stance, 2 deep breaths, pick a specific zone or seam before tossing.",
-      "Toss precision governs 80% of serve consistency: low, non-spinning lift directly in front of the hitting shoulder.",
-      "Float serve: firm open palm contacts dead center with no wrist snap; follow through straight toward target.",
-      "Topspin / jump serve: higher toss slightly into court, explosive arm whip with full wrist snap over the ball.",
-      "0–100 Player Card Benchmark — Bronze (35–59): gets 60%+ in-bounds; Silver (60–79): 80%+ in-bounds & hits left/right halves on command; Or (80–99): aggressive float/topspin hitting seams & short/deep zones at 85%+."
+      "Routine pré-service : appuis stables, 2 respirations calmes, choix d’une zone ou d’un intervalle précis avant de lancer.",
+      "Le lancer détermine 80 % de la régularité : lancer bas, sans effet, pile devant l’épaule de frappe.",
+      "Service flottant : main ouverte et ferme frappant le centre du ballon sans casser le poignet ; accompagnement droit vers la cible.",
+      "Service lifté / smashé : lancer plus haut vers l’avant, fouetté rapide du bras avec cassure complète du poignet au-dessus du ballon.",
+      "Barème carte joueur (0–100) — Bronze (35–59) : passe 60 %+ des services dans le terrain ; Silver (60–79) : 80 %+ et vise droite/gauche sur demande ; Or (80–99) : flottant/lifté agressif ciblant les zones courtes, longues et intervalles à 85 %+."
     ],
     "coachingCues": [
-      "Bow-and-arrow draw: elbow high, palm open.",
-      "Lift the toss, don't throw it.",
-      "Step straight toward your target zone."
+      "Armé arc-et-flèche : coude haut, main ouverte.",
+      "Dépose le lancer, ne le jette pas.",
+      "Fais un pas droit vers ta cible."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Ball sails long or sideways out of bounds",
-        "cause": "Toss too high/off-line or swinging across body midline",
-        "correction": "Practice toss-and-drop drills so the ball lands 30 cm ahead of the lead foot every time."
+        "error": "Le ballon sort long ou sur les côtés",
+        "cause": "Lancer trop haut/désaxé ou bras qui traverse le corps",
+        "correction": "Faire des exercices « lancer-laisser tomber » pour que le ballon tombe 30 cm devant le pied avant à chaque fois."
       },
       {
-        "error": "Ball consistently hits the bottom of the net",
-        "cause": "Contact point too low or hitting elbow dropped",
-        "correction": "Cue 'reach high and punch through the center of the ball'; start 2m closer to the net and back up progressively."
+        "error": "Le ballon finit souvent dans le filet",
+        "cause": "Point de contact trop bas ou coude qui chute",
+        "correction": "Consigne « frappe haut au centre du ballon » ; commencer 2m dans le terrain puis reculer progressivement."
       },
       {
-        "error": "Inconsistent serve speed under match pressure",
-        "cause": "Decelerating arm swing when nervous",
-        "correction": "Run 24–24 Clutch Serving Pressure drills with a fixed 3-second breathing routine."
+        "error": "Baisse d’intensité en fin de set",
+        "cause": "Le bras ralentit par peur de la faute",
+        "correction": "Travailler le service sous pression (simulation 24–24) avec une routine fixe de 3 secondes."
       }
     ],
     "safetyNotes": [
-      "Warm up rotator cuffs and external rotators before full-power jump serves to prevent shoulder impingement."
+      "Toujours échauffer la coiffe des rotateurs avant les services smashés à pleine puissance."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Steps to Success (Schmidt), Kröger Volleyball Drills",
-    "sourceChapter": "Ch. 1 / Step 1 / Kapitel 1: Aufschlag",
+    "sourceChapter": "Ch. 1 / Étape 1 / Chapitre 1 : Service",
     "tags": [
-      "serve",
-      "float",
-      "topspin",
-      "rubric",
+      "service",
+      "flottant",
+      "lifté",
+      "barème",
       "technique"
     ]
   },
   {
     "id": "kb-skill-pass",
-    "title": "Passing & Serve-Receive — Technical Checkpoints, Fixes & Grading Rubric",
+    "title": "Réception & Manchette — Repères techniques, corrections & barème",
     "category": "technical_skill",
     "relatedSkills": [
       "pass"
@@ -66,52 +66,52 @@
       "silver",
       "or"
     ],
-    "summary": "Forearm passing mechanics, platform angling, seam communication, and the official 0–3 serve-receive quality scale.",
+    "summary": "Mécanique de la manchette, orientation du plateau, communication sur les intervalles et échelle officielle 0–3.",
     "keyPrinciples": [
-      "Ready stance: feet wider than shoulders, knees bent, weight on balls of feet, arms relaxed in front.",
-      "Early platform formation: thumbs parallel and pointed down to lock elbows straight and create a flat fleshy surface.",
-      "Angle beats swing: drop the inside shoulder toward the setter target box instead of swinging arms upward.",
-      "Seam rule: communicate 'MINE!' early; when unsure on a seam between two passers, the player taking the ball on their left/forehand side owns it.",
-      "0–100 Player Card Benchmark — Bronze (35–59): keeps easy serves playable; Silver (60–79): averages 1.8–2.1 on 0–3 scale against float serves; Or (80–99): averages 2.2+ under aggressive serves & manages seams/short serves cleanly."
+      "Posture d’attente : pieds plus larges que les épaules, genoux fléchis, poids sur l’avant-pied, bras détendus devant soi.",
+      "Plateau précoce : pouces parallèles pointés vers le sol pour verrouiller les coudes tendus et présenter une surface plane.",
+      "L’angle prime sur le balancier : abaisser l’épaule intérieure vers la cible passeur au lieu de lever les bras.",
+      "Règle d’intervalle : annoncer « J’AI ! » très tôt ; en cas de doute entre deux réceptionneurs, celui qui prend la balle sur sa gauche (ou le libéro) a la priorité.",
+      "Barème (0–100) — Bronze (35–59) : garde les services faciles jouables ; Silver (60–79) : moyenne 1,8–2,1 sur échelle 0–3 ; Or (80–99) : moyenne 2,2+ sous service agressif, gère courts et intervalles."
     ],
     "coachingCues": [
-      "Feet first, platform early, quiet shoulders.",
-      "Drop the inside shoulder toward the setter.",
-      "Watch the ball all the way onto your forearms."
+      "Les pieds d’abord, plateau tôt, épaules calmes.",
+      "Abaisse l’épaule intérieure vers le passeur.",
+      "Suis le ballon du regard jusqu’aux avant-bras."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Ball pops straight back over the net (overpass)",
-        "cause": "Swinging arms past shoulder height or standing upright at contact",
-        "correction": "Hold the follow-through below chest height; absorb serve pace by staying low in the legs."
+        "error": "Le ballon repart directement chez l’adversaire",
+        "cause": "Bras balancés au-dessus des épaules ou jambes tendues",
+        "correction": "Bloquer la fin de geste sous la poitrine ; amortir la vitesse du service avec les jambes fléchies."
       },
       {
-        "error": "Pass shanks sharply to the sideline",
-        "cause": "Uneven arms/elbows bent or swinging hips sideways",
-        "correction": "Lock thumbs down and practice slow-tempo partner midline angle passes."
+        "error": "Réceptions dévissées sur les côtés",
+        "cause": "Coudes pliés ou hanches qui tournent au contact",
+        "correction": "Verrouiller les pouces vers le bas et travailler des passes d’angle lentes en duo."
       },
       {
-        "error": "Aces dropping between two passers",
-        "cause": "Late seam communication and standing flat-footed",
-        "correction": "Assign explicit seam priority and drill 6-servers vs. 6-passers with mandatory loud calls."
+        "error": "Aces qui tombent entre deux joueurs",
+        "cause": "Manque d’annonce vocale et joueurs figés",
+        "correction": "Définir une priorité d’intervalle claire et enchaîner 6 serveurs contre 6 réceptionneurs."
       }
     ],
     "safetyNotes": [
-      "Keep knees bent and hips low rather than bending purely at the lower back."
+      "Fléchir les jambes et descendre les hanches plutôt que de courber uniquement le bas du dos."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Steps to Success, Coaching Volleyball Technical & Tactical Skills",
-    "sourceChapter": "Ch. 2 / Step 2 / Ch. 4: Serve Reception",
+    "sourceChapter": "Ch. 2 / Étape 2 / Ch. 4 : Réception de service",
     "tags": [
-      "pass",
-      "serve-receive",
-      "platform",
-      "seams",
-      "rubric"
+      "réception",
+      "manchette",
+      "plateau",
+      "intervalles",
+      "barème"
     ]
   },
   {
     "id": "kb-skill-set",
-    "title": "Setting — Technical Checkpoints, Fixes & Grading Rubric",
+    "title": "Passe haute — Repères techniques, corrections & barème",
     "category": "technical_skill",
     "relatedSkills": [
       "set"
@@ -121,52 +121,52 @@
       "silver",
       "or"
     ],
-    "summary": "Overhead hand shape, footwork square-up, neutral posture for front/back deception, and tempo control across Bronze, Silver, and Or.",
+    "summary": "Forme des mains, placement sous le ballon, posture neutre pour masquer passe avant/arrière et maîtrise des temps d’attaque.",
     "keyPrinciples": [
-      "Beat the ball to the spot: sprint to position, plant right foot slightly forward, square hips/shoulders to Zone 4.",
-      "Hand window: thumbs and index fingers form a ball-shaped triangle above the forehead — contact with all 10 finger pads, never palms.",
-      "Full-body transfer: smooth leg-to-arm extension finishing with wrists neutral and palms facing the target.",
-      "Tactical neutral posture: set front, back, and quick tempo from the exact same contact point to freeze opposing blockers.",
-      "0–100 Player Card Benchmark — Bronze (35–59): clean high sets from good passes; Silver (60–79): consistent Zone 4/2 locations & out-of-system bump-sets; Or (80–99): jump-sets, runs 1-tempo middle & pipe, reads opponent MB consistently."
+      "Arriver avant le ballon : se déplacer vite, pied droit légèrement devant, épaules et hanches orientées vers la zone 4.",
+      "Fenêtre de contact : pouces et index forment un triangle au-dessus du front ; contact souple des 10 doigts, jamais les paumes.",
+      "Transfert complet jambes-bras en finissant paumes face à la cible.",
+      "Posture neutre : distribuer devant, derrière ou en fixe depuis exactement le même point de contact pour fixer le bloc adverse.",
+      "Barème (0–100) — Bronze (35–59) : passes hautes propres sur bonne réception ; Silver (60–79) : régularité zone 4/2 et passes de secours en manchette ; Or (80–99) : passe en suspension, fixe central, pipe et lecture du central adverse."
     ],
     "coachingCues": [
-      "Get under the ball early — forehead contact window.",
-      "Right foot forward, square to left antenna.",
-      "Soft hands absorb, legs and arms extend smoothly."
+      "Passe sous le ballon tôt — contact au-dessus du front.",
+      "Pied droit devant, épaules face à la mire gauche.",
+      "Mains souples qui absorbent puis poussent dans l’axe."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Double-contact spin or lift whistles",
-        "cause": "Hands arriving unevenly or dropping below chin height",
-        "correction": "Practice catch-and-push overhead drills keeping thumbs 2 cm apart above the forehead."
+        "error": "Fautes de double touche ou ballon porté",
+        "cause": "Mains qui arrivent en décalage ou contact trop bas au menton",
+        "correction": "Travailler attraper-pousser au-dessus du front avec pouces écartés de 2 cm."
       },
       {
-        "error": "Sets drifting too tight on top of the net",
-        "cause": "Facing the net instead of squaring parallel to the sideline",
-        "correction": "Place a target cone 1m off the net at Zone 4 and square shoulders strictly down the net line."
+        "error": "Passes qui partent dans le filet",
+        "cause": "Passeur orienté face au filet au lieu de parallèle au filet",
+        "correction": "Poser un plot à 1 m du filet en zone 4 et s’aligner strictement parallèle au filet."
       },
       {
-        "error": "Back sets falling short",
-        "cause": "Using only wrists without hip/leg lift",
-        "correction": "Cue 'hips up and forward' and finish arms straight up toward the ceiling."
+        "error": "Passes arrière trop courtes",
+        "cause": "Uniquement les poignets sans poussée de jambes",
+        "correction": "Pousser les hanches vers le haut/l’avant et finir bras tendus vers le plafond."
       }
     ],
     "safetyNotes": [
-      "Strengthen finger/wrist tolerance gradually; avoid jamming stiff fingers straight into hard driven balls."
+      "Renforcer progressivement la tolérance des doigts ; éviter d’opposer des doigts raides sur une balle smashée."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Steps to Success, Kröger Volleyball Drills",
-    "sourceChapter": "Ch. 3 / Step 3 / Kapitel 3: Zuspiel",
+    "sourceChapter": "Ch. 3 / Étape 3 / Chapitre 3 : Passe",
     "tags": [
-      "set",
-      "setter",
+      "passe",
+      "passeur",
       "tempo",
-      "footwork",
-      "rubric"
+      "placement",
+      "barème"
     ]
   },
   {
     "id": "kb-skill-spike",
-    "title": "Attacking / Spiking — Technical Checkpoints, Fixes & Grading Rubric",
+    "title": "Attaque / Smash — Élan, bras d’attaque, corrections & barème",
     "category": "technical_skill",
     "relatedSkills": [
       "spike"
@@ -176,52 +176,52 @@
       "silver",
       "or"
     ],
-    "summary": "Approach rhythm, vertical jump conversion, bow-and-arrow arm swing, high contact, and smart shot selection vs. the block.",
+    "summary": "Rythme d’élan en 3 appuis, transformation horizontale-verticale, armé haut, frappe devant l’épaule et gestion du bloc.",
     "keyPrinciples": [
-      "3-step rhythm (L–R–L for right-handers, R–L–R for left-handers): slow directional step, explosive closing two steps converting horizontal speed straight upward.",
-      "Double arm swing back on Step 2, violent upward lift on Step 3 to maximize vertical reach.",
-      "High elbow draw ('bow and arrow'), guide hand tracks ball, torque hips-chest-shoulder-arm in sequence, snap wrist over the ball for topspin.",
-      "Always keep the ball slightly in FRONT of your hitting shoulder so you see both the ball and the opposing block.",
-      "0–100 Player Card Benchmark — Bronze (35–59): consistent 3-step approach & clean topspin in-bounds; Silver (60–79): hits cross/line intentionally & transitions off pass; Or (80–99): high reach, reads block, tools hands, executes quick/pipe tempo."
+      "Élan 3 appuis (G–D–G pour droitier, D–G–D pour gaucher) : 1er pas lent d’orientation, 2 derniers pas explosifs qui bloquent l’élan vers le haut.",
+      "Double balancier des bras vers l’arrière sur l’avant-dernier appui puis montée explosive sur le dernier.",
+      "Coude haut (« armer l’arc »), main libre qui vise le ballon, rotation hanches-buste-épaule-bras et cassure du poignet pour le lift.",
+      "Toujours garder le ballon légèrement DEVANT l’épaule de frappe pour voir le bloc et le terrain adverse.",
+      "Barème (0–100) — Bronze (35–59) : élan 3 appuis régulier et frappe liftée dans le terrain ; Silver (60–79) : varie diagonale/ligne et enchaîne après réception ; Or (80–99) : haute portée, utilise les mains du bloc (block-out), fixe et pipe."
     ],
     "coachingCues": [
-      "Slow... FAST-FAST! Explode straight up.",
-      "Keep the ball in front of your shoulder.",
-      "High elbow, fast whip, snap over the top."
+      "Lent… VITE-VITE ! Explose vers le haut.",
+      "Garde le ballon devant ton épaule.",
+      "Coude haut, fouetté rapide, poignet qui recouvre."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Hitting straight into the net tape",
-        "cause": "Jumping underneath the ball (too early) or dropping hitting elbow",
-        "correction": "Delay Step 1 until the ball leaves the setter's hands; keep ball 30 cm in front of hitting shoulder."
+        "error": "Attaques fréquentes dans la bande du filet",
+        "cause": "Élan parti trop tôt (saut sous le ballon) ou coude bas",
+        "correction": "Attendre que le ballon quitte les mains du passeur avant le 1er pas ; frapper 30 cm devant l’épaule."
       },
       {
-        "error": "Broad-jumping into the net (net violation)",
-        "cause": "Last closing step doesn't plant heel-to-toe to brake forward momentum",
-        "correction": "Practice 'block-step' landings behind a floor tape line 1m off the net."
+        "error": "Fautes de filet à la réception du saut",
+        "cause": "Saut en longueur au lieu de bloquer le dernier appui talon-pointe",
+        "correction": "Travailler le freinage du dernier appui derrière une bande au sol à 1 m du filet."
       },
       {
-        "error": "Getting roofed repeatedly on tight/out-of-system sets",
-        "cause": "Swinging downward into a closed block",
-        "correction": "Drill high-hand wipes/tools off the blocker's outside hand and smart deep roll-shots."
+        "error": "Contres directs répétés sur balles hautes",
+        "cause": "Frappe vers le bas dans un double bloc fermé",
+        "correction": "Travailler le block-out haut sur la main extérieure et les balles placées en fond de terrain."
       }
     ],
     "safetyNotes": [
-      "Emphasize balanced two-foot soft landings (Reeser & Bahr Ch. 3 & 13) to protect ACLs and patellar tendons; monitor jump volume."
+      "Soigner les réceptions souples sur 2 pieds (genoux dans l’axe des orteils) pour protéger genoux et tendons rotuliens."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Steps to Success, Handbook of Sports Medicine",
-    "sourceChapter": "Ch. 4 / Step 4 / Ch. 3: Biomechanics of Jumping",
+    "sourceChapter": "Ch. 4 / Étape 4 / Ch. 3 : Biomécanique du saut",
     "tags": [
-      "spike",
-      "attack",
-      "approach",
-      "arm-swing",
-      "rubric"
+      "attaque",
+      "smash",
+      "élan",
+      "bras",
+      "barème"
     ]
   },
   {
     "id": "kb-skill-block",
-    "title": "Blocking — Eye Sequence, Footwork, Penetration & Grading Rubric",
+    "title": "Bloc / Contre — Séquence visuelle, déplacements & barème",
     "category": "technical_skill",
     "relatedSkills": [
       "block"
@@ -231,52 +231,52 @@
       "silver",
       "or"
     ],
-    "summary": "Read-blocking visual sequence, vertical penetration over the net, double-block seam sealing, and rapid transition off the net.",
+    "summary": "Lecture en 4 temps, pénétration au-dessus du filet, fermeture du double bloc sans trou et transition rapide.",
     "keyPrinciples": [
-      "4-part visual sequence: Ball (pass) -> Setter (location/posture) -> Ball (set arc) -> Hitter (approach angle & shoulder).",
-      "Start with hands already high at forehead height and elbows bent — never swing arms down before jumping.",
-      "Footwork: 2-step shuffle for short moves, explosive 3-step crossover (open–cross–plant) to close to the pins.",
-      "Penetrate hands OVER the net tape, spread fingers wide, seal seams between double blockers, and angle the outside hand inward.",
-      "0–100 Player Card Benchmark — Bronze (35–59): safe vertical jump without net faults; Silver (60–79): solid pin timing & basic double-block closing; Or (80–99): disciplined read-blocking, closes seams reliably, funnels hitters into team defense."
+      "Séquence visuelle : Ballon (réception) → Passeur (posture) → Ballon (trajectoire) → Attaquant (épaule et angle d’élan).",
+      "Mains déjà hautes au niveau du front au départ — ne jamais baisser les mains vers les hanches avant de sauter.",
+      "Déplacements : pas chassés pour les courtes distances, pas croisés en 3 appuis (ouvrir–croiser–bloquer) pour fermer aux ailes.",
+      "Pénétrer au-dessus de la bande avec doigts écartés et rigides, fermer l’espace entre les deux bloqueurs et rabattre la main extérieure vers l’intérieur.",
+      "Barème (0–100) — Bronze (35–59) : saut vertical propre sans toucher le filet ; Silver (60–79) : bon timing aux ailes et fermeture de base ; Or (80–99) : lecture disciplinée, ferme les trous, canalise l’attaque vers la défense."
     ],
     "coachingCues": [
-      "Ball -> Setter -> Ball -> Hitter.",
-      "Hands high at start, press OVER the tape.",
-      "Pin sets the lane, Middle closes the seam."
+      "Ballon → Passeur → Ballon → Attaquant.",
+      "Mains hautes au départ, pénètre AU-DESSUS du filet.",
+      "L’ailier fixe la ligne, le central vient coller."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Frequent net violations",
-        "cause": "Broad-jumping toward the net or swinging arms downward",
-        "correction": "Start an arm's length from the net, jump straight up, and land on the exact takeoff spot."
+        "error": "Touches de filet répétées",
+        "cause": "Saut vers l’avant ou balancier des bras vers le bas",
+        "correction": "Se placer à une longueur de bras du filet, sauter verticalement et retomber au même endroit."
       },
       {
-        "error": "Hitters blasting straight through the gap between two blockers",
-        "cause": "Middle blocker stopping half a step short or jumping while drifting",
-        "correction": "Drill 3-step crossover plant until inside shoulders touch before takeoff."
+        "error": "L’attaquant passe entre les deux bloqueurs",
+        "cause": "Central qui s’arrête trop loin ou saute en dérivant latéralement",
+        "correction": "Répéter les pas croisés jusqu’à venir coller épaule contre épaule avant l’impulsion."
       },
       {
-        "error": "Ball deflecting sharply out of bounds off outside hand",
-        "cause": "Outside hand facing parallel to sideline instead of turned in",
-        "correction": "Turn outside pinkie slightly toward the opponent's Zone 6 ('seal the antenna')."
+        "error": "Ballon dévié hors terrain sur la main extérieure",
+        "cause": "Main extérieure parallèle à la ligne de touche",
+        "correction": "Tourner légèrement le petit doigt extérieur vers la zone 6 adverse."
       }
     ],
     "safetyNotes": [
-      "Never drift under the centerline into the opposing hitter's landing zone — ankle sprains are the #1 acute volleyball injury (Reeser & Bahr Ch. 13)."
+      "Ne jamais franchir la ligne centrale sous les pieds de l’attaquant : l’entorse de cheville est la blessure n°1 au volley."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Steps to Success, Handbook of Sports Medicine",
-    "sourceChapter": "Ch. 5 / Step 5 / Ch. 13: Ankle & Knee Injury Prevention",
+    "sourceChapter": "Ch. 5 / Étape 5 / Ch. 13 : Prévention cheville et genou",
     "tags": [
-      "block",
-      "read-block",
-      "penetration",
-      "seams",
-      "rubric"
+      "bloc",
+      "contre",
+      "lecture",
+      "pénétration",
+      "barème"
     ]
   },
   {
     "id": "kb-skill-defense",
-    "title": "Digging & Floor Defense — Posture, Reading & Grading Rubric",
+    "title": "Défense & Plongeons — Posture, lecture & barème",
     "category": "technical_skill",
     "relatedSkills": [
       "defense"
@@ -286,52 +286,52 @@
       "silver",
       "or"
     ],
-    "summary": "Low defensive posture, split-step timing, reading hitter shoulders around the block, and safe emergency pursuit.",
+    "summary": "Posture basse, temps d’arrêt au moment de la frappe, lecture autour du bloc et techniques de défense au sol en sécurité.",
     "keyPrinciples": [
-      "Rhythm of defense: Base -> Read -> Move while ball is set -> STOP low before hitter contact -> Dig high to center court.",
-      "Posture: wide base, hips lower than knees on hard swings, weight slightly forward on balls of feet, forearms relaxed in front.",
-      "Look AROUND the block — if you cannot see the hitter's arm and ball clearly, you are hiding in the block's shadow.",
-      "Dig target: always high and toward the center of the court (~3m line) so any teammate can step in and set transition offense.",
-      "0–100 Player Card Benchmark — Bronze (35–59): chases free balls & holds basic posture; Silver (60–79): stops at contact, digs moderate attacks high; Or (80–99): anticipates tips/seams, absorbs hard swings cleanly, leads vocal defensive unit."
+      "Rythme défensif : Base → Lecture → Déplacement pendant la passe → ARRÊT bas à la frappe → Défense haute au centre.",
+      "Posture : appuis larges, hanches basses, poids sur l’avant-pied, avant-bras prêts devant soi.",
+      "Regarder AUTOUR du bloc : si vous ne voyez pas le bras de l’attaquant, vous êtes caché dans l’ombre du bloc.",
+      "Cible de défense : toujours haute et vers le milieu du terrain (~ligne des 3m) pour relancer une contre-attaque.",
+      "Barème (0–100) — Bronze (35–59) : va chercher les balles faciles ; Silver (60–79) : s’arrête à la frappe et défend haut ; Or (80–99) : anticipe feintes/diagonales, amortit les balles fortes et dirige la défense."
     ],
     "coachingCues": [
-      "Stopped and low when the hitter swings!",
-      "See the hitter's shoulder around the block.",
-      "Dig high to the middle — give your setter time."
+      "Arrêté et bas au moment où l’attaquant frappe !",
+      "Vois l’épaule de l’attaquant autour du bloc.",
+      "Défends haut au milieu — donne du temps au passeur."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Hard spikes bouncing wildly into the ceiling or stands",
-        "cause": "Swinging arms upward at a fast-moving ball",
-        "correction": "Cushion hard hits with quiet, slightly pulled-back platform and soft shoulders."
+        "error": "Balles smashées qui rebondissent au plafond",
+        "cause": "Mouvement actif des bras vers le haut sur une balle rapide",
+        "correction": "Amortir avec un plateau calme et des épaules relâchées."
       },
       {
-        "error": "Getting caught flat-footed on short tips",
-        "cause": "Heels planted heavy and off-blocker failing to release off the net",
-        "correction": "Bounce lightly onto balls of feet on split-step; assign off-blocker to own the 3m tip zone."
+        "error": "Pris de vitesse sur les feintes courtes",
+        "cause": "Talons collés au sol et non-bloqueur qui reste figé au filet",
+        "correction": "Effectuer un léger sursaut (split-step) ; le non-bloqueur recule aux 3m pour les feintes."
       },
       {
-        "error": "Bruised knees on floor dives",
-        "cause": "Dropping vertically onto knees instead of lunging low onto thigh/hip",
-        "correction": "Teach low step-lunge-roll mechanics progressively before live play."
+        "error": "Chocs douloureux sur les genoux en plongeon",
+        "cause": "Chute verticale sur les rotules",
+        "correction": "Descendre très bas en fente avant de glisser sur la cuisse/hanche puis rouler."
       }
     ],
     "safetyNotes": [
-      "Wear knee pads for floor-defense drills and progress from low lunge positions before full extensions."
+      "Genouillères recommandées ; toujours progresser depuis des positions basses avant les extensions complètes."
     ],
     "sourceBook": "Volleyball Skills & Drills (AVCA), Thinking Volleyball, Kröger Volleyball Drills",
-    "sourceChapter": "Ch. 6 & 8 / Ch. 5: Team Defense / Kapitel 6: Feldverteidigung",
+    "sourceChapter": "Ch. 6 & 8 / Ch. 5 : Défense collective",
     "tags": [
-      "defense",
-      "dig",
-      "libero",
+      "défense",
+      "libéro",
       "posture",
-      "rubric"
+      "lecture",
+      "barème"
     ]
   },
   {
     "id": "kb-tactic-offense-42-62-51",
-    "title": "Offensive Systems by Section: 4-2 (Bronze), 6-2 (Silver), 5-1 (Or)",
+    "title": "Systèmes offensifs par section : 4-2 (Bronze), 6-2 (Silver), 5-1 (Or)",
     "category": "tactical_system",
     "relatedSkills": [
       "set",
@@ -343,45 +343,45 @@
       "silver",
       "or"
     ],
-    "summary": "Clear progression of team offensive systems matched directly to Bronze, Silver, and Or sections so players grow seamlessly as they move up.",
+    "summary": "Progression logique des systèmes d’attaque alignée sur vos 3 sections pour faciliter la montée des joueurs.",
     "keyPrinciples": [
-      "Bronze — 4-2 System: Two setters positioned opposite each other; whichever setter is in the FRONT row always sets from Zone 3/2, leaving 2 front-row hitters. Simple, zero penetration confusion, maximizes clean 3-contact rallies.",
-      "Silver — 6-2 System (or Simple 5-1): Two setters opposite each other; the BACK-row setter penetrates from Zone 1/6/5 to set, giving 3 front-row attackers on every rotation while building setter-hitter versatility.",
-      "Or — 5-1 System: One specialized Setter runs the entire offense across all 6 rotations (3 front-row hitters in 3 rotations, 2 front-row hitters + back-row pipe/D-ball in 3 rotations). Maximizes offensive rhythm, quick middle tempo, and setter leadership.",
-      "Overlap Rule Reminder: Front-row players cannot cross back-row counterparts; adjacent left/right players cannot cross horizontally until the server contacts the ball."
+      "Bronze — Système 4-2 : deux passeurs en opposition ; celui qui est devant passe systématiquement en zone 3/2 avec 2 attaquants devant. Simple, sans pénétration complexe, favorise le jeu en 3 touches.",
+      "Silver — Système 6-2 (ou 5-1 simple) : le passeur arrière pénètre depuis la ligne arrière pour offrir 3 attaquants au filet sur chaque rotation.",
+      "Or — Système 5-1 : un seul passeur spécialisé anime les 6 rotations (3 attaquants devant sur 3 rotations, 2 devant + pipe arrière sur 3 rotations). Optimise le rythme, la fixe et le leadership.",
+      "Rappel fautes de position : chaque joueur avant doit rester devant son vis-à-vis arrière, et chaque joueur gauche/droite doit respecter son voisin jusqu’au contact du serveur."
     ],
     "coachingCues": [
-      "Bronze: Front-row setter owns Zone 3 — always build 3 contacts.",
-      "Silver: Back-row setter penetrates clean; front-row pin hitters open wide.",
-      "Or: Run middle quick + pipe to force opponent blockers into 1-on-1 choices."
+      "Bronze : le passeur avant dirige la zone 3 — toujours viser 3 touches.",
+      "Silver : pénétration propre du passeur arrière et écartement des ailiers.",
+      "Or : menacer en fixe + pipe pour isoler des duels 1 contre 1."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Players confused about who sets on broken plays",
-        "cause": "No designated backup setter rule",
-        "correction": "Universal club rule: if the Setter takes Ball 1, the Libero or Zone 6/back-right player immediately yells 'I'VE GOT SECOND!'"
+        "error": "Personne ne sait qui fait la 2e touche si le passeur défend",
+        "cause": "Absence de règle de passeur de secours",
+        "correction": "Règle club universelle : si le passeur prend la 1re balle, le libéro ou la zone 6 annonce aussitôt « J’AI LA DEUX ! »."
       },
       {
-        "error": "Overlap faults during 5-1 serve-receive",
-        "cause": "Setter leaving early before server contact",
-        "correction": "Practice Rotation 1, 6, and 5 stacks on the Interactive Court Simulator before stepping on court."
+        "error": "Fautes de placement en réception 5-1",
+        "cause": "Départ anticipé du passeur avant la frappe du service",
+        "correction": "Visualiser les rotations 1, 6 et 5 sur le Simulateur de terrain avant la séance."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP) & Thinking Volleyball",
-    "sourceChapter": "Ch. 5: Offensive Tactical Skills & Ch. 6: Blueprint for Offense",
+    "sourceChapter": "Ch. 5 : Tactique offensive (4-2, 6-2, 5-1)",
     "tags": [
-      "tactics",
+      "tactique",
       "4-2",
       "6-2",
       "5-1",
-      "offense",
+      "attaque",
       "rotations"
     ]
   },
   {
     "id": "kb-tactic-serve-receive",
-    "title": "Serve-Receive Formations: W-Formation (Bronze) vs. 3-Passer (Silver/Or)",
+    "title": "Formations de réception : W (Bronze) vs. 3 réceptionneurs (Silver / Or)",
     "category": "tactical_system",
     "relatedSkills": [
       "pass"
@@ -391,38 +391,38 @@
       "silver",
       "or"
     ],
-    "summary": "Spatial guidelines for hiding weak passers, owning seams, handling short serves, and transitioning front-row passers into attack.",
+    "summary": "Organisation spatiale pour couvrir les intervalles, gérer les services courts et enchaîner réception-attaque.",
     "keyPrinciples": [
-      "W-Formation (5 Passers — Bronze): Covers maximum court with small zones per player; prevents easy aces while players develop passing range.",
-      "3-Passer Formation (Silver / Or): Libero + 2 Outside Hitters form a wide flat arc across Zones 5, 6, and 1, freeing the Setter, Middle Blocker, and Opposite to focus on rapid attack transition.",
-      "Seam Ownership: Assign explicit left-shoulder priority (or Libero priority) before every match so zero serves drop untouched between passers.",
-      "Short-Serve Defense: Front-row passers or setter-side players stay alert for drop serves; passing short serves forward into Zone 2/3 keeps the quick middle alive."
+      "Formation en W (5 réceptionneurs — Bronze) : réduit la zone de chacun et limite les séries d’aces pendant l’apprentissage.",
+      "Formation à 3 réceptionneurs (Silver / Or) : libéro + 2 R4 couvrent un large arc en zones 5, 6 et 1, libérant passeur, central et pointu pour l’attaque.",
+      "Priorité sur les intervalles : définir à l’avance qui prend le milieu entre deux réceptionneurs pour éviter toute hésitation.",
+      "Services courts : les joueurs avant restent vigilants pour avancer sur les balles courtes tombant près des 3m."
     ],
     "coachingCues": [
-      "Check your neighbors before the whistle — no empty gaps.",
-      "Loud early call: 'MINE!' or 'SHORT!'",
-      "Front-row passer: pass cleanly first, THEN peel back to approach."
+      "Vérifiez vos espaces avec vos voisins avant le coup de sifflet.",
+      "Annonce forte et précoce : « J’AI ! » ou « COURT ! »",
+      "Réceptionne d’abord proprement, PUIS sors prendre ton élan."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Middle Blocker getting targeted on serve-receive",
-        "cause": "MB lingering in passing lanes instead of tucking safely near the net/sideline",
-        "correction": "Tuck MB near the net line out of the primary passing arc while staying legal on overlap."
+        "error": "Le central se fait cibler au service",
+        "cause": "Central resté dans le couloir de réception",
+        "correction": "Ranger le central près du filet/ligne tout en respectant l’ordre de rotation."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP) & Coaching Youth Volleyball",
-    "sourceChapter": "Ch. 5 & Unit 8: Serve-Receive Alignments",
+    "sourceChapter": "Ch. 5 & Unité 8 : Alignements de réception",
     "tags": [
-      "serve-receive",
-      "w-formation",
-      "3-passer",
-      "tactics"
+      "réception",
+      "formation-w",
+      "3-réceptionneurs",
+      "tactique"
     ]
   },
   {
     "id": "kb-tactic-team-defense",
-    "title": "Team Defense: Perimeter vs. Rotational Systems",
+    "title": "Défense collective : Périmétrique vs. Rotative",
     "category": "tactical_system",
     "relatedSkills": [
       "defense",
@@ -432,39 +432,39 @@
       "silver",
       "or"
     ],
-    "summary": "How to align the 4 non-blocking defenders around a 2-player pin block depending on opposing hitting power and tip frequency.",
+    "summary": "Comment organiser les 4 défenseurs autour d’un double bloc selon la puissance et le style de l’adversaire.",
     "keyPrinciples": [
-      "Perimeter Defense (Best default for Silver & Or): Backcourt defenders stay deep along the outer perimeter (Zones 5, 6, 1) while the off-blocker drops off the net to cover tips and sharp cross-court shots. Ideal against hard-hitting opponents.",
-      "Rotational Defense (Aggressive tip/line coverage — Or): Line defender (Zone 1 or 5) pushes up tight behind the block to swallow tips, Zone 6 rotates deep down the line, and the opposite wing takes deep cross-court.",
-      "Universal Rule: Blockers must commit cleanly to their lane (e.g., seal Line) so backcourt defenders never guess where the block will be.",
-      "Free-Ball Transition: The instant an opponent sends an easy free ball, front-row blockers peel off to the 3m line while backcourt shifts to 3-passer receive."
+      "Défense périmétrique (standard Silver / Or) : les 3 arrières tiennent le périmètre profond (zones 5, 6, 1) tandis que le non-bloqueur recule aux 3m pour les feintes et petites diagonales.",
+      "Défense rotative (équipes à feintes — Or) : le défenseur ligne monte court derrière le bloc, la zone 6 glisse fond de ligne et l’opposé prend la grande diagonale.",
+      "Règle d’or : le bloc doit fermer fidèlement son couloir convenu (ex. la ligne) pour que la défense puisse lui faire confiance.",
+      "Transition balle facile : dès l’annonce « BALLE FACILE ! », les bloqueurs décrochent aux 3m pour relancer une attaque à 3 options."
     ],
     "coachingCues": [
-      "Block sets the wall; defense wraps around the open lanes.",
-      "Off-blocker owns the 3m tip zone — never stand watching at the net!",
-      "Shout 'FREE!' early to pull blockers into attack transition."
+      "Le bloc ferme son couloir, la défense s’enroule autour.",
+      "Le non-bloqueur possède la zone des 3m — jamais planté au filet !",
+      "Criez « BALLE FACILE ! » tôt pour libérer l’attaque."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Opponent scoring endlessly with soft tips behind the block",
-        "cause": "Off-blocker not releasing off the net and perimeter defenders too deep",
-        "correction": "Move off-blocker 3m off the net into the middle-front tip pocket or switch temporarily to Rotational Defense."
+        "error": "Trop de points perdus sur des feintes derrière le bloc",
+        "cause": "Non-bloqueur statique au filet et arrières trop loin",
+        "correction": "Faire décrocher le non-bloqueur aux 3m ou basculer temporairement en défense rotative."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "Thinking Volleyball (Mike Hebert) & AVCA Volleyball Skills & Drills",
-    "sourceChapter": "Ch. 5: Thinking About Team Defense & Ch. 8: Playing Defense",
+    "sourceChapter": "Ch. 5 : Défense d’équipe & Ch. 8 : Jouer en défense",
     "tags": [
-      "defense",
-      "perimeter",
-      "rotational",
-      "blocking",
-      "tactics"
+      "défense",
+      "périmétrique",
+      "rotative",
+      "bloc",
+      "tactique"
     ]
   },
   {
     "id": "kb-tactic-hitter-coverage",
-    "title": "Hitter Coverage & Second-Chance Transition",
+    "title": "Couverture d’attaque & deuxième chance",
     "category": "tactical_system",
     "relatedSkills": [
       "defense",
@@ -475,37 +475,37 @@
       "silver",
       "or"
     ],
-    "summary": "Turning blocked attacks into second-chance points with disciplined 3-2 or 2-3 coverage arcs behind every hitter.",
+    "summary": "Transformer les ballons contrés en deuxièmes chances grâce à deux arcs de couverture disciplinés (3 proches / 2 profonds).",
     "keyPrinciples": [
-      "Every time a teammate attacks against a block, the other 5 players immediately move into two concentric coverage arcs (3 close players 2–3m behind the hitter for sharp blocks; 2 deeper players for high rebounds).",
-      "Low posture with hands ready — blocked balls come back fast and downward.",
-      "Setter always covers the inner middle pocket behind an outside/opposite swing unless covering a quick middle."
+      "Dès qu’un coéquipier saute pour attaquer, les 5 autres joueurs forment deux demi-cercles : 3 joueurs bas à 2–3 m (blocs secs) et 2 joueurs plus profonds (rebonds hauts).",
+      "Posture basse, mains prêtes : un ballon contré revient très vite vers le sol.",
+      "Le passeur couvre systématiquement la poche centrale proche derrière l’attaquant d’aile."
     ],
     "coachingCues": [
-      "Never be a spectator when your teammate jumps!",
-      "Get low inside 3 meters — expect the ball to come straight back.",
-      "Pop blocked balls high to center court for an immediate re-attack."
+      "Ne soyez jamais spectateur quand un coéquipier smash !",
+      "Descendez bas dans les 3m — attendez-vous au retour du bloc.",
+      "Remontez le ballon haut au centre pour ré-attaquer."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Team loses easy points on straight-down blocks",
-        "cause": "Teammates standing upright watching the spike",
-        "correction": "Run 'Receive Serve, Attack, and Cover' where coach tosses surprise block rebounds."
+        "error": "Points donnés sur chaque bloc adverse",
+        "cause": "Coéquipiers debout en train de regarder l’attaque",
+        "correction": "Travailler l’exercice Réception-Attaque-Couverture avec des ballons surprises lancés par le coach."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "Volleyball Skills & Drills (AVCA) & The Volleyball Coaching Bible Vol. II",
-    "sourceChapter": "Ch. 7 & Part Three: Team Offense & Coverage",
+    "sourceChapter": "Ch. 7 & Partie 3 : Attaque collective et couverture",
     "tags": [
-      "coverage",
+      "couverture",
       "transition",
-      "offense",
-      "defense"
+      "attaque",
+      "défense"
     ]
   },
   {
     "id": "kb-practice-105min-blueprint",
-    "title": "Designing High-Impact 105-Minute Sessions (19:00–20:45)",
+    "title": "Construire une séance efficace de 105 minutes (19h00–20h45)",
     "category": "practice_design",
     "relatedSkills": [
       "serve",
@@ -520,45 +520,45 @@
       "silver",
       "or"
     ],
-    "summary": "Structuring a 1h45 (105-minute) evening volleyball training for up to 12 players per section using the Games Approach & high-touch principles.",
+    "summary": "Découpage idéal d’un entraînement de 1h45 pour 12 joueurs max par section, basé sur l’approche par le jeu et un fort volume de touches.",
     "keyPrinciples": [
-      "Ideal 105-Minute Time Budget (19:00–20:45): 15 min Dynamic Warmup + Ball Control (19:00–19:15) -> 20 min Primary Technical Focus (19:15–19:35) -> 20 min Tactical / Situational Application (19:35–19:55) -> 20 min Competitive Small-Sided or Wash Game (19:55–20:15) -> 20 min Full 6v6 Themed Scrimmage (20:15–20:35) -> 10 min Cooldown & Debrief (20:35–20:45).",
-      "Maximize touches per player: avoid long single-file lines! With 12 players on one court, split into 2 halves, 4 triangles of 3, or 3 teams of 4 during technical blocks.",
-      "Whole–Part–Whole Pedagogy (ASEP): let players experience a game context, isolate the broken skill for 15 minutes, then immediately test it back in a game.",
-      "Water breaks: plan 2 quick 60-second hydration pauses (at ~19:35 and ~20:15) so transition energy stays sharp."
+      "Découpage type (19h00–20h45) : 15 min Échauffement dynamique + ballon (19h00–19h15) → 20 min Thème technique principal (19h15–19h35) → 20 min Application tactique (19h35–19h55) → 20 min Jeu dirigé / Wash (19h55–20h15) → 20 min Match 6c6 à bonus (20h15–20h35) → 10 min Retour au calme & bilan (20h35–20h45).",
+      "Maximiser les touches : éviter les longues files d’attente ! Avec 12 joueurs, privilégier 2 demi-terrains, 4 triangles de 3 ou 3 équipes de 4.",
+      "Approche Global–Analytique–Global (ASEP) : situer le problème en jeu, isoler le geste 15 min, puis valider immédiatement en situation de match.",
+      "Hydratation : prévoir 2 pauses eau rapides de 60 s (vers 19h35 et 20h15)."
     ],
     "coachingCues": [
-      "Explain every drill in under 45 seconds — demonstrate visually on the Court Simulator!",
-      "Keep at least 80% of the 105 minutes in active ball contact.",
-      "Match drill complexity to tonight's actual player count (e.g., 9 vs. 12 players)."
+      "Expliquez chaque exercice en moins de 45 s — montrez-le sur le Simulateur de terrain !",
+      "Gardez au moins 80 % des 105 minutes en action réelle avec ballon.",
+      "Adaptez les exercices à l’effectif exact présent ce soir (ex. 9 ou 12 joueurs)."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Running out of time before live 6v6 scrimmage",
-        "cause": "Over-explaining technical drills or letting warmup run 25 minutes",
-        "correction": "Use MyVolley's 105-min timeline clock with strict start/end timestamps per block."
+        "error": "Manque de temps pour le match 6c6 final",
+        "cause": "Consignes trop longues ou échauffement de 25 minutes",
+        "correction": "S’appuyer sur la frise horaire 19h00–20h45 de MyVolley pour tenir le timing."
       },
       {
-        "error": "Players standing cold waiting in line",
-        "cause": "One-ball single-line drills for 12 players",
-        "correction": "Use multi-ball butterfly/triangle setups or parallel narrow courts."
+        "error": "Joueurs qui refroidissent en attendant leur tour",
+        "cause": "Atelier en une seule colonne pour 12 joueurs",
+        "correction": "Passer en ateliers multi-ballons (Papillon, triangles, 2 terrains étroits 3c3)."
       }
     ],
     "safetyNotes": [
-      "Never jump straight into full-power spiking without at least 12–15 minutes of dynamic warmup and progressive hitting."
+      "Ne jamais lancer d’attaques à pleine puissance sans 12–15 min d’échauffement progressif."
     ],
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP) & AVCA Skills & Drills",
-    "sourceChapter": "Ch. 8: Practice Plans & Ch. 10: Practicing",
+    "sourceChapter": "Ch. 8 : Plans de séance & Ch. 10 : Diriger l’entraînement",
     "tags": [
-      "practice-plan",
+      "séance",
       "105-min",
-      "session-design",
-      "pedagogy"
+      "pédagogie",
+      "organisation"
     ]
   },
   {
     "id": "kb-practice-coach-handoff",
-    "title": "Multi-Coach Rotation & Weekly Section Continuity",
+    "title": "Rotation des coachs & continuité entre semaines",
     "category": "practice_design",
     "relatedSkills": [
       "pass",
@@ -571,37 +571,37 @@
       "silver",
       "or"
     ],
-    "summary": "Best practices for clubs where multiple coaches rotate weekly across Bronze, Silver, and Or sections — ensuring seamless progression without repeating drills.",
+    "summary": "Méthode de travail pour un staff où les coachs tournent chaque semaine entre Bronze, Silver et Or sans répéter les mêmes séances.",
     "keyPrinciples": [
-      "Check the Previous Training Handoff before planning: review the last 2 trainings for that specific section (skills worked on, drills run, and the previous coach's Shared Coach Note).",
-      "Build 2-week micro-themes per section (e.g., Week 1: Serve-Receive Mechanics -> Week 2: Serve-Receive into Outside Attack & Coverage) so players actually retain skills.",
-      "Separate Shared Coach Notes (objective group progress, specific rotation weaknesses, what to follow up on next week) from Personal Notes (your own coaching reflections, experimental ideas, or personal view of a drill).",
-      "Track player tier readiness objectively using the 6-stat Player Card so moving a player from Bronze -> Silver or Silver -> Or feels fair and transparent across all coaches."
+      "Consulter l’historique de la section avant de préparer : regarder les 2 derniers entraînements (thèmes travaillés, exercices faits et note partagée du coach précédent).",
+      "Construire des cycles de 2 semaines par section (ex. Semaine 1 : Réception → Semaine 2 : Réception + Attaque R4 et couverture).",
+      "Bien séparer la Note Coach partagée (constats objectifs et pistes pour la semaine suivante) de votre Note Personnelle privée (ressenti individuel, idées à tester).",
+      "Utiliser la carte joueur (0–100) comme repère objectif commun pour faire monter un joueur de Bronze → Silver ou Silver → Or."
     ],
     "coachingCues": [
-      "Log your Shared Coach Note within 15 minutes of 20:45 while observations are fresh.",
-      "Always leave 1 concrete 'Next Week Recommendation' for whichever coach takes this section next."
+      "Saisissez votre Note Coach partagée dès la fin de séance pendant que tout est frais.",
+      "Laissez toujours 1 piste concrète pour le prochain coach de la section."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Silver section accidentally does Serve-Receive 3 weeks in a row with 3 different coaches",
-        "cause": "Coaches planning in isolation without checking prior logs",
-        "correction": "Always inspect MyVolley's Previous Training Handoff panel before picking exercises."
+        "error": "La section Silver travaille la réception 3 semaines de suite avec 3 coachs différents",
+        "cause": "Préparation isolée sans regarder l’historique",
+        "correction": "Toujours ouvrir le panneau « Derniers plans » dans le constructeur d’entraînement."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "The Volleyball Coaching Bible Vol. II & Thinking Volleyball (Mike Hebert)",
-    "sourceChapter": "Part 1: Coaching Priorities & Ch. 2: Structuring the Program",
+    "sourceChapter": "Partie 1 : Priorités du coach & Ch. 2 : Structurer le programme",
     "tags": [
-      "coaching-staff",
-      "handoff",
-      "continuity",
-      "culture"
+      "staff",
+      "relais",
+      "continuité",
+      "organisation"
     ]
   },
   {
     "id": "kb-practice-feedback-culture",
-    "title": "Growth Mindset, Cueing & Positive Gym Culture",
+    "title": "Esprit de progression, consignes courtes & climat positif",
     "category": "practice_design",
     "relatedSkills": [
       "pass",
@@ -613,37 +613,37 @@
       "silver",
       "or"
     ],
-    "summary": "Evidence-based coaching communication: concise external cues, personal-best progression mindset, and high-trust team environments.",
+    "summary": "Communication efficace au bord du terrain : consignes positives courtes, suivi individuel et confiance collective.",
     "keyPrinciples": [
-      "Keep verbal corrections short (1 cue at a time) and positive ('Hit high off the top hand' instead of 'Don't hit into the block!').",
-      "Evaluate players primarily against their own previous baseline (stat history progression) rather than only ranking them against the strongest player.",
-      "Reward effort, loud communication, and brave mistakes during learning drills so players develop a growth mindset.",
-      "Use visual demonstrations (Interactive Court Simulator + quick live demo) — players absorb spatial placement 3x faster visually than verbally."
+      "Donner 1 seule consigne à la fois, formulée positivement (« Frappe haut sur la main extérieure » plutôt que « Ne tape pas dans le bloc »).",
+      "Évaluer chaque joueur d’abord par rapport à sa propre progression (historique de stats) plutôt que par comparaison brute.",
+      "Valoriser la communication vocale, l’engagement défensif et la prise d’initiative dans les ateliers d’apprentissage.",
+      "S’appuyer sur le visuel (Simulateur de terrain + démonstration rapide) : les joueurs comprennent 3× plus vite."
     ],
     "coachingCues": [
-      "Tell players what TO do, not what NOT to do.",
-      "Praise loud communication and hustle even on lost rallies."
+      "Dites aux joueurs quoi FAIRE, pas quoi éviter.",
+      "Encouragez la voix et l’effort même sur un point perdu."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Players freeze up and play timidly after a mistake",
-        "cause": "Over-coaching every single touch from the sideline",
-        "correction": "Let 2–3 reps play out naturally, then give one crisp, actionable cue during a brief pause."
+        "error": "Joueurs crispés après une faute",
+        "cause": "Trop d’interventions verbales après chaque balle",
+        "correction": "Laisser 2–3 répétitions se dérouler puis donner un repère court et concret."
       }
     ],
     "safetyNotes": [],
-    "sourceBook": "The Volleyball Coaching Bible Vol. II (Becky Schmidt / Jamie Morrison) & Thinking Volleyball",
-    "sourceChapter": "Ch. 3–4: Positive Team Culture & Growth Mindset; Ch. 7–8: Gym Culture & Trust",
+    "sourceBook": "The Volleyball Coaching Bible Vol. II & Thinking Volleyball",
+    "sourceChapter": "Ch. 3–4 : Culture positive & Esprit de progression",
     "tags": [
       "culture",
       "communication",
-      "growth-mindset",
+      "confiance",
       "feedback"
     ]
   },
   {
     "id": "kb-med-injury-prevention",
-    "title": "Volleyball Injury Prevention: Ankles, Jumper's Knee & Shoulders",
+    "title": "Prévention des blessures : chevilles, genoux & épaules",
     "category": "sports_medicine",
     "relatedSkills": [
       "spike",
@@ -655,43 +655,43 @@
       "silver",
       "or"
     ],
-    "summary": "Practical sports-medicine guidelines from FIVB/IOC research (Reeser & Bahr) to keep recreational and competitive players healthy all season.",
+    "summary": "Recommandations médico-sportives (FIVB / Reeser & Bahr) pour protéger vos joueurs toute la saison.",
     "keyPrinciples": [
-      "Ankle Sprains (#1 acute volleyball injury): Most occur landing on another player's foot under the net after blocking or attacking. Enforce strict centerline discipline and add single-leg balance/proprioception in warm-ups.",
-      "Patellar Tendinopathy ('Jumper's Knee'): Driven by sudden spikes in jump volume and stiff landings. Progress jump load gradually, coach soft two-foot hip-hinge landings, and avoid back-to-back 60-minute max-jump hitting blocks.",
-      "Shoulder Overuse (Spikers & Jump Servers): Caused by rotator cuff fatigue and scapular weakness. Always include 4 minutes of scapular/external-rotation activation before swinging.",
-      "Finger Sprains: Keep fingers firm and spread (not relaxed/pointing straight at the ball) when blocking."
+      "Entorse de cheville (blessure aiguë n°1) : survient surtout à la réception d’un bloc/smash sous le filet. Rappeler la discipline de ligne centrale et inclure de l’équilibre unipodal à l’échauffement.",
+      "Tendinite rotulienne (« genou du sauteur ») : liée aux pics de volume de sauts et réceptions raides. Alterner les ateliers de sauts avec du jeu au sol et coacher des réceptions souples sur 2 pieds.",
+      "Épaule du smasheur : fatigue de la coiffe des rotateurs. Toujours faire 4 minutes de mobilisation scapulaire et rotations externes avant de frapper.",
+      "Doigts : garder les doigts fermes et écartés au bloc."
     ],
     "coachingCues": [
-      "Soft two-foot landings — absorb shock with hips and ankles.",
-      "Respect the centerline on every block and approach.",
-      "Never hit 100% power until your shoulder is thoroughly warmed up."
+      "Atterrissage souple sur 2 pieds — amortis avec les hanches.",
+      "Respecte la ligne centrale au bloc et à l’attaque.",
+      "Jamais de smash à 100 % avant d’avoir bien chauffé l’épaule."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Players reporting knee soreness after evening sessions",
-        "cause": "Excessive consecutive hitting reps without soft-landing cues or cooldown",
-        "correction": "Alternate jumping drills (Block/Spike) with low-impact ball-control drills (Serve/Pass/Set) inside the 105-min plan."
+        "error": "Douleurs aux genoux en fin de séance",
+        "cause": "Enchaînement trop long d’ateliers de smash et bloc sans pause",
+        "correction": "Alterner les blocs sautés (Attaque/Bloc) avec du service, réception ou passe."
       }
     ],
     "safetyNotes": [
-      "Immediately stop any player with sharp joint pain, ankle swelling, or dizziness.",
-      "Ensure court floor is dry and wiped promptly after dives/sweat."
+      "Arrêter immédiatement un joueur en cas de douleur articulaire vive, gonflement ou vertige.",
+      "Essuyer immédiatement la sueur au sol après les défenses plongées."
     ],
     "sourceBook": "Handbook of Sports Medicine and Science: Volleyball (Reeser & Bahr)",
-    "sourceChapter": "Ch. 8–14: Injury Epidemiology, Prevention, Shoulder, Knee & Ankle",
+    "sourceChapter": "Ch. 8–14 : Épidémiologie, prévention, épaule, genou & cheville",
     "tags": [
-      "injury-prevention",
-      "warmup",
-      "shoulder",
-      "knee",
-      "ankle",
-      "safety"
+      "blessures",
+      "échauffement",
+      "épaule",
+      "genou",
+      "cheville",
+      "sécurité"
     ]
   },
   {
     "id": "kb-med-energy-hydration",
-    "title": "Energy Demands, Hydration & 19:00–20:45 Evening Pacing",
+    "title": "Filières énergétiques, hydratation & rythme 19h00–20h45",
     "category": "sports_medicine",
     "relatedSkills": [
       "defense",
@@ -703,39 +703,39 @@
       "silver",
       "or"
     ],
-    "summary": "Managing anaerobic work-to-rest ratios, fatigue drop-offs, and hydration during late-evening 105-minute indoor gym sessions.",
+    "summary": "Gérer l’intensité explosive, la concentration après la journée de travail et l’hydratation sur une séance du soir de 1h45.",
     "keyPrinciples": [
-      "Volleyball is an explosive alactic-anaerobic sport: average rallies last 6–9 seconds followed by 12–15 seconds of recovery.",
-      "Avoid long continuous jogging laps — condition players with short, explosive 10–30 second volleyball-specific rallies and sprints.",
-      "Evening 19:00–20:45 sessions follow a full workday/school day: mental focus peaks in the first 60 minutes, so place complex NEW technical learning early (19:15–19:45) and high-energy competitive games later (19:55–20:35).",
-      "Hydration: schedule two 60-second water breaks (around 19:35 and 20:15); even 2% dehydration degrades reaction time and vertical jump height."
+      "Le volley est un sport explosif alactique-anaérobie : échanges moyens de 6–9 s suivis de 12–15 s de récupération.",
+      "Privilégier des séquences courtes et explosives (10–30 s) plutôt que de longs footings lents.",
+      "Créneau 19h00–20h45 : la fraîcheur mentale est maximale durant la 1re heure — placer les nouveaux apprentissages techniques tôt (19h15–19h45) et les jeux compétitifs ensuite (19h55–20h35).",
+      "Hydratation : 2 pauses eau structurées (19h35 et 20h15) ; 2 % de déshydratation diminue déjà détente et temps de réaction."
     ],
     "coachingCues": [
-      "Teach new technical skills while minds and legs are fresh (19:15–19:45).",
-      "Short explosive bursts beat slow endurance slogs."
+      "Apprentissages techniques fins tant que les jambes et têtes sont fraîches (19h15–19h45).",
+      "Explosivité sur séquences courtes plutôt qu’endurance lente."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Sloppy errors and injuries spiking after 20:20",
-        "cause": "Dehydration and front-loaded fatigue from exhausting early conditioning",
-        "correction": "Keep warm-up energizing (not exhausting) and schedule structured water breaks."
+        "error": "Fautes directes et fatigue brutale après 20h20",
+        "cause": "Déshydratation et échauffement trop épuisant",
+        "correction": "Garder un échauffement dynamique sans épuisement et imposer 2 pauses boisson."
       }
     ],
     "safetyNotes": [
-      "Remind players to drink water before arriving at 19:00 and during planned breaks."
+      "Rappeler aux joueurs de boire avant d’arriver à 19h00 et pendant les pauses."
     ],
     "sourceBook": "Handbook of Sports Medicine and Science: Volleyball (Reeser & Bahr)",
-    "sourceChapter": "Ch. 2, 4 & 5: Energy Demands, Peak Conditioning & Hydration",
+    "sourceChapter": "Ch. 2, 4 & 5 : Filières énergétiques, conditionnement & hydratation",
     "tags": [
-      "conditioning",
-      "hydration",
-      "energy",
-      "evening-session"
+      "physique",
+      "hydratation",
+      "énergie",
+      "soirée"
     ]
   },
   {
     "id": "kb-rules-court-glossary",
-    "title": "Official Volleyball Court Dimensions, Zones, Rules & Glossary",
+    "title": "Dimensions du terrain, zones 1–6, règles officielles & glossaire",
     "category": "rules_glossary",
     "relatedSkills": [
       "serve",
@@ -750,34 +750,34 @@
       "silver",
       "or"
     ],
-    "summary": "Quick coaching reference for FIVB regulation court measurements, zone numbering (1–6), net heights, rotation/overlap rules, and key terminology.",
+    "summary": "Mémo rapide : dimensions FIVB, numérotation des zones, hauteurs de filet, sens de rotation et vocabulaire clé.",
     "keyPrinciples": [
-      "Regulation Court: 18m long × 9m wide, divided into two 9m × 9m halves by the centerline/net. Attack line (3m line) sits 3 meters from the centerline on each side.",
-      "Official Net Heights: Men 2.43 m | Women 2.24 m | Youth/Mixed recreational adjustable per club standard.",
-      "Zone Numbering (counter-clockwise from serving spot): Zone 1 (Back-Right / Server), Zone 2 (Front-Right), Zone 3 (Front-Center), Zone 4 (Front-Left), Zone 5 (Back-Left), Zone 6 (Back-Center). Players ROTATE CLOCKWISE when winning the serve!",
-      "Core Rules: Max 3 team contacts (block touch does NOT count as one of the 3); back-row players may attack only if taking off behind the 3m line; ball may touch the net on serves and rallies; Libero wears contrasting jersey and cannot attack above net height or overhand-set a front-zone attacker from inside the 3m line.",
-      "Quick Glossary: Ace (unreturned serve) · Side-out (receiving team wins rally & serve) · Pipe (Zone 6 back-row attack) · Pancake (flat-hand floor save) · Tool/Wipe (intentional deflection off blocker's hands) · Free ball (easy high ball returned without attack) · Overpass (serve-receive accidentally crossing the net)."
+      "Terrain réglementaire : 18 m × 9 m divisé en deux carrés de 9 m × 9 m ; ligne d’attaque tracée à 3 m de la ligne centrale de chaque côté.",
+      "Hauteurs officielles du filet : Hommes 2,43 m | Femmes 2,24 m | Mixte / Loisir adaptable selon les règles du club.",
+      "Numérotation des zones (sens anti-horaire depuis le serveur) : Zone 1 (Arrière-Droit), Zone 2 (Avant-Droit), Zone 3 (Avant-Centre), Zone 4 (Avant-Gauche), Zone 5 (Arrière-Gauche), Zone 6 (Arrière-Centre). Les joueurs TOURNENT DANS LE SENS HORAIRE lorsqu’ils récupèrent le service !",
+      "Règles clés : 3 touches max par équipe (le contre ne compte pas comme une touche) ; un joueur arrière doit impérativement prendre appel derrière la ligne des 3 m pour attaquer au-dessus du filet ; le libéro ne peut ni attaquer au-dessus du bord supérieur ni faire une passe haute dans la zone avant pour une attaque au-dessus du filet.",
+      "Glossaire express : Ace (service gagnant direct) · Side-out (point gagné en réception) · Pipe (attaque arrière zone 6) · Pancake (sauvetage main à plat au sol) · Block-out / Tool (déviation volontaire sur les mains du contre) · Balle facile (renvoi haut sans attaque)."
     ],
     "coachingCues": [
-      "Zones count counter-clockwise (1->2->3->4->5->6), teams rotate CLOCKWISE (2->1->6->5->4->3).",
-      "Block touch does not count as team touch #1."
+      "Les zones se comptent en sens anti-horaire (1→6), l’équipe tourne en sens HORAIRE (2→1→6→5→4→3).",
+      "Une touche au bloc ne compte pas dans les 3 touches d’équipe."
     ],
     "commonErrorsAndFixes": [
       {
-        "error": "Bronze players rotating counter-clockwise by mistake",
-        "cause": "Confusing zone numbers with rotation direction",
-        "correction": "Use the Court Simulator zone overlay to show clockwise rotation step-by-step."
+        "error": "Les joueurs Bronze tournent dans le mauvais sens",
+        "cause": "Confusion entre numéro des zones et sens de rotation",
+        "correction": "Utiliser le bouton « Rotation » du Simulateur de terrain pour le montrer en direct."
       }
     ],
     "safetyNotes": [],
     "sourceBook": "Volleyball (Tutorials Point) & Rookie Coaches Volleyball Guide",
-    "sourceChapter": "Sections 2–6 & Unit 6: Rules, Court & Officiating",
+    "sourceChapter": "Sections 2–6 & Unité 6 : Règles, terrain et arbitrage",
     "tags": [
-      "rules",
-      "court-dimensions",
+      "règles",
+      "dimensions",
       "zones",
-      "glossary",
-      "libero"
+      "glossaire",
+      "libéro"
     ]
   }
 ]

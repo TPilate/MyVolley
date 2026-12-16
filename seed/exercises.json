@@ -1,22 +1,22 @@
 [
   {
     "id": "ex-warmup-dynamic-prehab",
-    "title": "Volleyball Dynamic Mobility & Shoulder/Landing Prehab",
-    "summary": "Evidence-based dynamic warmup activating rotator cuffs, ankles, hips, and soft two-foot landing mechanics to prevent volleyball jumper's knee and shoulder impingement.",
-    "instructions": "1. Jogging + high knees, butt kicks, and lateral defensive shuffles along the sidelines (4 min).\n2. Scapular & rotator cuff activation: arm circles, external rotations, overhead reaches, and wall/partner light throws (4 min).\n3. Core & ankle stability: lunges with twist, single-leg balance reaches, and low athletic ready-position hops (3 min).\n4. Soft landing progressions: low vertical jumps focusing on quiet, balanced two-foot landings with knees aligned over toes (4 min).",
+    "title": "Mobilité dynamique & prévention épaules / réceptions de saut",
+    "summary": "Échauffement dynamique fondé sur la biomécanique activant la coiffe des rotateurs, les chevilles, les hanches et les réceptions douces sur deux pieds pour prévenir les tendinites rotuliennes et conflits d'épaule.",
+    "instructions": "1. Course légère + montées de genoux, talons-fesses et pas chassés défensifs le long des lignes de touche (4 min).\n2. Activation scapulaire et coiffe des rotateurs : cercles de bras, rotations externes, élévations au-dessus de la tête et lancers légers au mur ou en duo (4 min).\n3. Gainage et stabilité de cheville : fentes avec rotation du buste, équilibre unipodal et petits rebonds en posture athlétique basse (3 min).\n4. Progressions d'atterrissage : petits sauts verticaux en cherchant des réceptions silencieuses et équilibrées sur deux pieds, genoux alignés sur les orteils (4 min).",
     "coachingCues": [
-      "Land quietly like a cat — hips back, knees tracking over middle toes.",
-      "Keep shoulder blades pulled down and back during arm swings.",
-      "Stay low in athletic posture on every lateral shuffle."
+      "Atterris en silence comme un chat : hanches vers l'arrière, genoux alignés au-dessus des orteils.",
+      "Garde les omoplates abaissées et serrées lors des mouvements de bras.",
+      "Reste bas en posture athlétique sur chaque pas chassé."
     ],
     "commonMistakes": [
-      "Static stretching before the muscles are warm.",
-      "Knees collapsing inward (valgus) on landing.",
-      "Skipping shoulder activation before hitting or serving."
+      "Faire des étirements statiques avant que les muscles ne soient chauds.",
+      "Genoux qui rentrent vers l'intérieur (valgus) à la réception du saut.",
+      "Sauter l'activation des épaules avant d'attaquer ou de servir."
     ],
     "variations": {
-      "easierForBronze": "Keep jumps to small pogo hops and emphasize footwork posture over jump height.",
-      "harderForOr": "Add resistance-band shoulder external rotations and 3-step approach jump-landings with visual cue reactions."
+      "easierForBronze": "Limite les sauts à de petits rebonds sur place et privilégie la posture de déplacement plutôt que la hauteur de saut.",
+      "harderForOr": "Ajoute des rotations externes d'épaule avec élastique et des sauts d'élan 3 pas avec réactions visuelles."
     },
     "phase": "warmup",
     "targetSkills": [
@@ -35,8 +35,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "Optional mini-bands",
-      "4 cones"
+      "Mini-élastiques (optionnel)",
+      "4 plots"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -44,7 +44,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Sideline Dynamic Lanes",
+          "label": "Couloirs dynamiques sur la touche",
           "tokens": [
             {
               "id": "p1",
@@ -164,7 +164,7 @@
         },
         {
           "id": "f2",
-          "label": "Return Lateral Shuffles",
+          "label": "Retour en pas chassés",
           "tokens": [
             {
               "id": "p1",
@@ -261,26 +261,26 @@
       ]
     },
     "sourceBook": "Handbook of Sports Medicine and Science: Volleyball (Reeser & Bahr)",
-    "sourceChapter": "Ch. 10–13: Injury Prevention, Shoulder & Knee Biomechanics"
+    "sourceChapter": "Ch. 10–13 : Prévention des blessures, biomécanique épaule & genou"
   },
   {
     "id": "ex-warmup-butterflies",
-    "title": "Butterflies (Continuous Pass–Set–Cover Warmup)",
-    "summary": "Classic high-touch full-court volleyball warmup integrating serve/toss, serve-receive passing, setting/target catching, and continuous player rotation.",
-    "instructions": "1. Place two servers/tossers behind opposite endlines, two passers in backcourt zones 5/6, and two targets/setters at the net (zone 2/3).\n2. Server serves (or tosses for Bronze) across the net to the passer.\n3. Passer passes cleanly to the target at the net; target catches (or sets to a shag line) and hands the ball to the serving line.\n4. Follow your ball: Server -> Passer -> Target -> Server on the opposite side, keeping 2–3 balls moving smoothly without collisions.",
+    "title": "Papillon (échauffement continu service–réception–passe)",
+    "summary": "Grand classique d'échauffement collectif à haut volume de touches intégrant service/lancer, réception, passe vers cible et rotation continue des joueurs.",
+    "instructions": "1. Place deux serveurs/lanceurs derrière les lignes de fond opposées, deux réceptionneurs en zones 5/6 et deux cibles/passeurs au filet (zone 2/3).\n2. Le serveur sert (ou lance pour les Bronze) par-dessus le filet vers le réceptionneur.\n3. Le réceptionneur envoie une réception propre vers la cible au filet ; la cible attrape (ou passe vers la file) et rend le ballon à la file de service.\n4. Suis ton ballon : Serveur → Réceptionneur → Cible → Serveur du côté opposé, en gardant 2 à 3 ballons en mouvement fluide sans collision.",
     "coachingCues": [
-      "Call 'MINE!' early before every pass.",
-      "Face the server, angle your platform toward the target.",
-      "Sprint smoothly through rotations so the court stays active."
+      "Annonce « J'AI ! » tôt avant chaque réception.",
+      "Fais face au serveur et oriente ton plateau vers la cible.",
+      "Trottine activement lors des rotations pour garder le terrain vivant."
     ],
     "commonMistakes": [
-      "Walking lazily between stations and missing the next incoming serve.",
-      "Passing too low or flat across the net instead of high to the target.",
-      "Standing upright instead of split-stepping as the server contacts the ball."
+      "Marcher lentement entre les postes et rater le service suivant.",
+      "Réceptionner trop bas ou trop tendu par-dessus le filet au lieu de donner de la hauteur vers la cible.",
+      "Rester droit debout au lieu d'effectuer un split-step au contact du serveur."
     ],
     "variations": {
-      "easierForBronze": "Start with easy high two-hand tosses from the 3m line instead of full endline serves.",
-      "harderForOr": "Full jump-float serves, target sets to an outside attacker who hits a controlled downball, and track consecutive 3-point passes."
+      "easierForBronze": "Commence par des lancers hauts à deux mains depuis la ligne des 3 m au lieu de services de ligne de fond.",
+      "harderForOr": "Services smashés flottants, la cible passe à un attaquant aile qui frappe une balle contrôlée, et on compte les réceptions parfaites (3 pts) consécutives."
     },
     "phase": "warmup",
     "targetSkills": [
@@ -299,8 +299,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6–10 volleyballs",
-      "Ball cart"
+      "6–10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -308,7 +308,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Serve & Receive",
+          "label": "Service & réception",
           "tokens": [
             {
               "id": "s1",
@@ -428,7 +428,7 @@
         },
         {
           "id": "f2",
-          "label": "Follow Your Ball Rotation",
+          "label": "Rotation en suivant son ballon",
           "tokens": [
             {
               "id": "s1",
@@ -549,26 +549,26 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 10: Practicing"
+    "sourceChapter": "Ch. 10 : L'entraînement (Butterflies)"
   },
   {
     "id": "ex-warmup-partner-pepper",
-    "title": "Progressive Partner & 3-Player Pepper",
-    "summary": "High-repetition ball control warmup progressing from forearm passing and setting into controlled dig–set–downball rallies.",
-    "instructions": "1. Pair up (or form triangles of 3) across the court width, 5–6 meters apart.\n2. Stage 1 (3 min): Continuous forearm passes to partner's chest; focus on quiet feet and angled platform.\n3. Stage 2 (3 min): Overhead setting back and forth with high hands and full follow-through.\n4. Stage 3 (4 min): Classic pepper — controlled hit (downball) -> dig high to self/partner -> set -> controlled hit. In 3-player pepper, attacker moves to defense after hitting.",
+    "title": "Pepper progressif en duo et en trio",
+    "summary": "Échauffement de contrôle de balle à haute répétition progressant de la manchette et passe haute jusqu'aux échanges défense–passe–attaque contrôlée.",
+    "instructions": "1. Forme des duos (ou des triangles de 3) sur la largeur du terrain, espacés de 5 à 6 mètres.\n2. Phase 1 (3 min) : Manchettes continues vers la poitrine du partenaire ; pieds stables et plateau orienté.\n3. Phase 2 (3 min) : Passes hautes en aller-retour avec mains hautes et finition complète.\n4. Phase 3 (4 min) : Pepper classique — attaque contrôlée pieds au sol (downball) → défense haute → passe → attaque contrôlée. En trio, l'attaquant passe en défense après sa frappe.",
     "coachingCues": [
-      "Dig high and toward the middle so your partner has time to set.",
-      "Keep hands neutral and soft on the dig, don't swing the arms.",
-      "Hit controlled topspin downballs directly at your partner, not away."
+      "Défends haut et vers le milieu pour laisser au partenaire le temps de passer.",
+      "Garde les bras souples et neutres en défense, sans coup de fouet.",
+      "Frappe des balles liftées contrôlées directement sur ton partenaire, pas hors de portée."
     ],
     "commonMistakes": [
-      "Swinging wildly and ending the rally in two contacts.",
-      "Standing flat-footed instead of stopping in defensive base before contact.",
-      "Hitting too hard before shoulders are fully warm."
+      "Frapper trop fort et casser l'échange en deux touches.",
+      "Rester sur les talons au lieu de s'arrêter en posture défensive avant le contact.",
+      "Attaquer à pleine puissance avant que les épaules ne soient chaudes."
     ],
     "variations": {
-      "easierForBronze": "Allow a catch-and-toss on the set contact or keep it to pass-set-pass without hard hitting.",
-      "harderForOr": "Add a mandatory 1-arm emergency dig every 4th contact or run 4-person diamond pepper with movement after every touch."
+      "easierForBronze": "Autorise un attrapé-lancé sur la 2e touche ou reste sur manchette–passe–manchette sans frappe forte.",
+      "harderForOr": "Ajoute une défense d'urgence à un bras obligatoire toutes les 4 touches, ou passe au pepper en losange à 4 avec déplacement après chaque touche."
     },
     "phase": "warmup",
     "targetSkills": [
@@ -587,7 +587,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6 volleyballs (1 per pair)"
+      "6 ballons (1 par duo)"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -595,7 +595,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Partner Pepper Lanes",
+          "label": "Couloirs de pepper en duo",
           "tokens": [
             {
               "id": "p1",
@@ -751,25 +751,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 6 & 8: Digging & Playing Defense (Partner Series / Four-Person)"
+    "sourceChapter": "Ch. 6 & 8 : Défense basse & jeu défensif (série en duo / à 4)"
   },
   {
     "id": "ex-warmup-footwork-agility",
-    "title": "Harlan Cohen Footwork & Defensive Agility Series",
-    "summary": "Daily high-touch footwork warmup combining shuffle steps, crossover runs, split-steps, and quick setter/defender touches.",
-    "instructions": "1. Line players in 2–3 lines along the attack line facing a coach or partner near the net.\n2. Coach points or tosses left, right, short, or deep.\n3. Player performs split-step -> fast shuffle or crossover run -> gets feet set behind the ball -> passes or sets cleanly back -> backpedals to starting cone.\n4. Run 45-second high-energy rounds per player, rotating quickly.",
+    "title": "Série d'appuis & agilité défensive (Harlan Cohen)",
+    "summary": "Échauffement quotidien d'appuis à haute fréquence combinant pas chassés, courses croisées, split-steps et touches rapides de passeur/défenseur.",
+    "instructions": "1. Place les joueurs en 2 à 3 colonnes sur la ligne des 3 m face à un coach ou partenaire près du filet.\n2. Le coach indique une direction ou lance le ballon à gauche, à droite, court ou profond.\n3. Le joueur effectue un split-step → pas chassés ou course croisée rapide → stabilise ses appuis derrière le ballon → renvoie proprement en manchette ou passe haute → revient en reculant au plot.\n4. Séries intenses de 45 secondes par joueur avec rotation rapide.",
     "coachingCues": [
-      "Feet arrive BEFORE the ball arrives — stop and balance at contact.",
-      "Keep hips low and eyes on the coach's hands/shoulders.",
-      "Use crossover steps for balls more than two steps away."
+      "Les pieds arrivent AVANT le ballon : arrête-toi et équilibre-toi au contact.",
+      "Garde les hanches basses et les yeux sur les mains/épaules du coach.",
+      "Utilise des pas croisés dès que le ballon est à plus de deux pas."
     ],
     "commonMistakes": [
-      "Reaching out with arms while feet stay glued to the floor.",
-      "Standing tall between reps instead of holding athletic posture."
+      "Tendre les bras en laissant les pieds collés au sol.",
+      "Se redresser entre les répétitions au lieu de maintenir la posture athlétique."
     ],
     "variations": {
-      "easierForBronze": "Predictable left–right pattern with soft tosses and catch-pass rhythm.",
-      "harderForOr": "Unpredictable coach tips and driven downballs requiring sprawl/dive recovery and instant transition."
+      "easierForBronze": "Schéma gauche–droite prévisible avec lancers doux et rythme attrapé–manchette.",
+      "harderForOr": "Feintes courtes et balles frappées imprévisibles exigeant plongeon/glissade et relève immédiate."
     },
     "phase": "warmup",
     "targetSkills": [
@@ -788,9 +788,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6–10 volleyballs",
-      "6 cones",
-      "Ball cart"
+      "6–10 ballons",
+      "6 plots",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -798,7 +798,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Split-Step & React",
+          "label": "Split-step & réaction",
           "tokens": [
             {
               "id": "c1",
@@ -887,7 +887,7 @@
         },
         {
           "id": "f2",
-          "label": "Pass & Recover",
+          "label": "Touche & replacement",
           "tokens": [
             {
               "id": "c1",
@@ -977,25 +977,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 3 & 6: Setting & Digging Footwork"
+    "sourceChapter": "Ch. 3 & 6 : Appuis de passe et de défense"
   },
   {
     "id": "ex-warmup-3-player-2-ball",
-    "title": "Three Players, Two Balls Ball-Control Circuit",
-    "summary": "Fast-paced 3-player warmup maximizing touches, communication, and visual tracking while moving between contacts.",
-    "instructions": "1. Groups of 3: two tossers/feeders stand 3 meters apart facing one working passer 4 meters away.\n2. Feeder A tosses a ball -> worker passes back to Feeder A -> immediately shuffles to face Feeder B.\n3. Feeder B tosses a ball -> worker passes back to Feeder B -> shuffles back.\n4. Complete 10–15 quality contacts (or 30 seconds), then rotate worker.",
+    "title": "Circuit de contrôle à 3 joueurs / 2 ballons",
+    "summary": "Échauffement dynamique à 3 joueurs maximisant le nombre de touches, la communication et la prise d'information visuelle en mouvement.",
+    "instructions": "1. Groupes de 3 : deux lanceurs se placent à 3 mètres l'un de l'autre face à un réceptionneur actif situé à 4 mètres.\n2. Le lanceur A lance un ballon → le joueur renvoie proprement vers A → se déplace aussitôt en pas chassés face au lanceur B.\n3. Le lanceur B lance un ballon → le joueur renvoie vers B → repart vers A.\n4. Réalise 10 à 15 touches de qualité (ou 30 secondes), puis tourne le rôle actif.",
     "coachingCues": [
-      "Beat the ball to the spot and finish balanced toward the feeder.",
-      "Keep platform early and simple — absorb pace with the legs.",
-      "Feeder calls 'HERE!' just before tossing to cue visual focus."
+      "Devance le ballon sur la zone et finis équilibré face au lanceur.",
+      "Forme ton plateau tôt et simplement : amortis avec les jambes.",
+      "Le lanceur annonce « ICI ! » juste avant le lancer pour déclencher le regard."
     ],
     "commonMistakes": [
-      "Feeders tossing before the worker has finished the previous contact.",
-      "Swinging arms up above shoulder height on short passes."
+      "Lancer le ballon avant que le joueur ait terminé sa touche précédente.",
+      "Lever les bras au-dessus des épaules sur des passes courtes."
     ],
     "variations": {
-      "easierForBronze": "Slow tempo tosses straight to midline; alternate forearm pass only.",
-      "harderForOr": "Mix short tips and deep drives; require forearm pass on left and overhead set on right."
+      "easierForBronze": "Lancers lents droit dans l'axe ; uniquement en manchette.",
+      "harderForOr": "Alterne balles courtes et balles tendues ; impose manchette à gauche et passe haute à droite."
     },
     "phase": "warmup",
     "targetSkills": [
@@ -1014,7 +1014,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8 volleyballs (2 per group of 3)"
+      "8 ballons (2 par trio)"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1022,7 +1022,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Feed Left -> Pass -> Shuffle Right",
+          "label": "Lancer gauche → Manchette → Pas chassés droite",
           "tokens": [
             {
               "id": "p1",
@@ -1112,26 +1112,26 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 2: Receiving Serves (Three Players, Two Balls)"
+    "sourceChapter": "Ch. 2 : Réception de service (3 joueurs, 2 ballons)"
   },
   {
     "id": "ex-serve-zone-targets",
-    "title": "Serving at Zones & Targets (1–6 Precision)",
-    "summary": "Develops consistent float or topspin serving accuracy by aiming at numbered court zones and target mats with progressive scoring.",
-    "instructions": "1. Place target cones or mats in Zones 1, 5, 6, and short Zone 2/4 on both sides of the court.\n2. Split players into two serving groups behind opposite endlines (6 per side).\n3. Coach calls a target zone (e.g., 'Deep Zone 5' or 'Short Zone 2').\n4. Players serve 5 balls to that zone: 2 points for landing on/near target, 1 point for in-bounds in the zone, 0 for errors. Switch targets every 2 minutes.",
+    "title": "Service sur zones & cibles (précision zones 1 à 6)",
+    "summary": "Développe la précision du service flottant ou lifté en visant les zones numérotées du terrain et des tapis cibles avec score progressif.",
+    "instructions": "1. Place des plots ou tapis cibles en zones 1, 5, 6 et zones courtes 2/4 des deux côtés du terrain.\n2. Répartis les joueurs en deux groupes derrière les lignes de fond opposées (6 par côté).\n3. Le coach annonce une zone cible (ex. « Zone 5 longue » ou « Zone 2 courte »).\n4. Chaque joueur sert 5 ballons sur cette zone : 2 pts sur/près de la cible, 1 pt dans la bonne zone, 0 pour une faute. Change de cible toutes les 2 minutes.",
     "coachingCues": [
-      "Consistent low, non-spinning toss directly in front of the hitting shoulder.",
-      "Strike the center of the ball with a firm, open hand and punch straight toward the target.",
-      "Step directly toward your target zone on the follow-through."
+      "Lancer bas, constant et sans effet directement devant l'épaule de frappe.",
+      "Frappe le centre du ballon main ferme et ouverte en traversant vers la cible.",
+      "Fais un pas franc dans l'axe de la zone visée lors de la finition."
     ],
     "commonMistakes": [
-      "Tossing too high or across the body midline.",
-      "Dropping the hitting elbow below shoulder height.",
-      "Rushing the serve without a repeatable pre-serve routine."
+      "Lancer trop haut ou devant le mauvais côté du corps.",
+      "Laisser tomber le coude de frappe sous la hauteur de l'épaule.",
+      "Se précipiter sans routine pré-service reproductible."
     ],
     "variations": {
-      "easierForBronze": "Allow players to step 1–2 meters inside the endline until 7/10 serves cross cleanly, then back up to the line.",
-      "harderForOr": "Require 3 consecutive hits on a target zone under a 60-second clock; missed serves reset the streak (Serving Pressure)."
+      "easierForBronze": "Autorise d'avancer de 1 à 2 m dans le terrain jusqu'à réussir 7/10 services, puis recule vers la ligne.",
+      "harderForOr": "Exige 3 cibles touchées d'affilée en 60 secondes ; toute faute remet le compteur à zéro."
     },
     "phase": "technical",
     "targetSkills": [
@@ -1148,8 +1148,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "6 cones or target mats"
+      "12 ballons",
+      "6 plots ou tapis cibles"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1157,7 +1157,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Target Zone Serving",
+          "label": "Service sur zones cibles",
           "tokens": [
             {
               "id": "s1",
@@ -1292,25 +1292,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA) & Kröger Volleyball Drills",
-    "sourceChapter": "Ch. 1: Serving (Serving at Targets / 1.1–1.8 Aufschlag)"
+    "sourceChapter": "Ch. 1 : Le service (services sur cibles / 1.1–1.8)"
   },
   {
     "id": "ex-serve-topspin-mechanics",
-    "title": "Simplified Serve Toss & Contact Mechanics (Bronze)",
-    "summary": "Foundational drill isolating repeatable toss placement, high elbow draw, and clean palm contact before moving to full-court serving.",
-    "instructions": "1. Stage 1 (4 min): Partner stands on the attack line facing server across the net (6m distance). Practice toss-and-let-drop to verify the ball lands 30 cm in front of the lead foot every time.\n2. Stage 2 (5 min): Standing float/overhand contact over the net from the 3m–6m line: 'Elbow back -> Elbow forward -> Firm palm through the center.'\n3. Stage 3 (6 min): Step back 1 meter after every 3 consecutive successful serves until reaching the regulation 9m endline.",
+    "title": "Mécanique simplifiée du lancer & contact au service (Bronze)",
+    "summary": "Exercice fondamental isolant la régularité du lancer, l'armé coude haut et le contact paume ferme avant de servir fond de court.",
+    "instructions": "1. Phase 1 (4 min) : Un partenaire se place sur la ligne des 3 m face au serveur de l'autre côté du filet (6 m). Exercice lancer-laisser-tomber pour vérifier que le ballon tombe toujours 30 cm devant le pied avant.\n2. Phase 2 (5 min) : Service flottant/tennis debout depuis 3 m à 6 m : « Coude en arrière → Coude en avant → Paume ferme au centre du ballon ».\n3. Phase 3 (6 min) : Recule de 1 mètre après chaque série de 3 services réussis consécutifs jusqu'à atteindre la ligne des 9 m.",
     "coachingCues": [
-      "Bow-and-arrow setup: hitting elbow high, opposite hand holding the ball steady.",
-      "Toss to the exact height you will contact — no wasted arc.",
-      "Keep wrist stiff for float serve; snap over the top for topspin."
+      "Posture de l'archer : coude frappeur haut, main opposée stable tenant le ballon.",
+      "Lance exactement à la hauteur de frappe — pas de parabole inutile.",
+      "Poignet rigide pour le flottant ; cassé vers l'avant pour le lifté."
     ],
     "commonMistakes": [
-      "Swinging the arm sideways (roundhouse) instead of straight through the target.",
-      "Tossing behind the head or too far forward, forcing an off-balance lunge."
+      "Balayer le bras sur le côté au lieu de traverser droit vers la cible.",
+      "Lancer derrière la tête ou trop loin devant, déséquilibrant l'appui."
     ],
     "variations": {
-      "easierForBronze": "Start at 4m from the net with lighter volleyballs or lower net height if available.",
-      "harderForOr": "Transition into 3-step jump-float or jump-topspin approach serves using the 3m line as takeoff reference (Kröger 1.2)."
+      "easierForBronze": "Démarre à 4 m du filet avec des ballons plus légers ou un filet légèrement abaissé si disponible.",
+      "harderForOr": "Passe au service smashé flottant ou lifté avec élan 3 pas en utilisant la ligne des 3 m comme repère d'impulsion."
     },
     "phase": "technical",
     "targetSkills": [
@@ -1326,7 +1326,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6–12 volleyballs"
+      "6–12 ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1334,7 +1334,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Short-to-Long Serve Progression",
+          "label": "Progression de service court → long",
           "tokens": [
             {
               "id": "p1",
@@ -1462,25 +1462,25 @@
       ]
     },
     "sourceBook": "Volleyball Drills (Christian Kröger) & Volleyball: Steps to Success",
-    "sourceChapter": "Kapitel 1: Aufschlag (1.1–1.2) & Step 1: Serving"
+    "sourceChapter": "Chapitre 1 : Service (1.1–1.2) & Étape 1 : Service"
   },
   {
     "id": "ex-serve-pressure-clutch",
-    "title": "Clutch Serving Pressure (24–24 Simulation)",
-    "summary": "Competitive game-pressure serving drill simulating match-point focus while tracking team make-percentage.",
-    "instructions": "1. Divide into 2 teams of up to 6 players at opposite endlines.\n2. Every player must step to the line, run their full pre-serve breathing routine, and serve into the coach's called seam or deep zone.\n3. Team Goal: Make 10 consecutive clean serves into the target half (or 20 total in-bounds with tough pace) without a net/out error.\n4. Any error resets the streak (or triggers 5 quick jump-touches for the team) to simulate endgame stress.",
+    "title": "Service sous pression (simulation 24–24)",
+    "summary": "Exercice compétitif de service sous pression simulant une balle de set tout en mesurant le pourcentage de réussite collectif.",
+    "instructions": "1. Divise le groupe en 2 équipes jusqu'à 6 joueurs aux lignes de fond opposées.\n2. Chaque joueur s'avance, exécute sa routine complète de respiration et sert dans le couloir ou la zone longue annoncée par le coach.\n3. Objectif collectif : réussir 10 services propres d'affilée dans la moitié cible (ou 20 ballons tendus dans le terrain) sans faute filet/dehors.\n4. Toute faute remet la série à zéro (ou déclenche 5 sauts au filet) pour simuler la tension de fin de set.",
     "coachingCues": [
-      "Slow down your breathing before the whistle — control heart rate.",
-      "Pick a specific small target (e.g., seam between zone 5 and 6), never 'just get it over'.",
-      "Aggressive arm speed even under pressure."
+      "Ralentis ta respiration avant le coup de sifflet pour contrôler le rythme cardiaque.",
+      "Choisis une cible précise (ex. intervalle 5–6), jamais « juste la mettre dedans ».",
+      "Garde une vitesse de bras agressive même sous pression."
     ],
     "commonMistakes": [
-      "Decelerating the arm swing ('pushing' the ball) when nervous.",
-      "Rushing onto the line right after a teammate's error."
+      "Freiner le geste (« pousser » le ballon) par nervosité.",
+      "Se précipiter sur la ligne juste après la faute d'un coéquipier."
     ],
     "variations": {
-      "easierForBronze": "Target is anywhere inside the court; streak goal is 6 in a row.",
-      "harderForOr": "Place live passers on the receiving side — serve only counts if passers fail to record a 3-point pass."
+      "easierForBronze": "La cible est tout le terrain adverse ; objectif de 6 services consécutifs.",
+      "harderForOr": "Place des réceptionneurs en face : le service ne compte que si la réception n'est pas parfaite (pas de 3 pts)."
     },
     "phase": "game",
     "targetSkills": [
@@ -1496,9 +1496,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "Whistle"
+      "12 ballons",
+      "Chariot à ballons",
+      "Sifflet"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1506,7 +1506,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Match-Point Serve Queue",
+          "label": "File de service balle de set",
           "tokens": [
             {
               "id": "s1",
@@ -1594,24 +1594,24 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 1: Serving (Serving Pressure & Stat-ing Servers)"
+    "sourceChapter": "Ch. 1 : Le service (pression & statistiques)"
   },
   {
     "id": "ex-serve-pig-game",
-    "title": "Serve P-I-G / Zone Knockout (Fun Accuracy Game)",
-    "summary": "Fun, competitive serving game (like basketball H-O-R-S-E) that motivates Bronze and Silver players to call their spots and control serve trajectory.",
-    "instructions": "1. Pair players (or form two teams of 4–6) along the same endline.\n2. Player/Team A announces a target zone or serve type (e.g., 'Short Zone 4' or 'Deep Zone 1').\n3. If Player A hits the called zone, Player B must match the exact same zone; if Player B misses, they receive a letter (P–I–G).\n4. If Player A misses, control passes to Player B to call the next shot.",
+    "title": "Jeu P-I-G au service / élimination sur zones (ludique)",
+    "summary": "Jeu ludique et compétitif au service (façon H-O-R-S-E au basket) qui motive Bronze et Silver à annoncer leur cible et maîtriser la trajectoire.",
+    "instructions": "1. Forme des duos (ou deux équipes de 4 à 6) sur la même ligne de fond.\n2. Le joueur/équipe A annonce une zone cible ou un type de service (ex. « Zone 4 courte » ou « Zone 1 longue »).\n3. Si A touche la zone annoncée, B doit réussir exactement la même zone ; si B rate, il reçoit une lettre (P–I–G).\n4. Si A rate, la main passe à B pour annoncer la cible suivante.",
     "coachingCues": [
-      "Visualize the flight path before tossing.",
-      "Adjust contact force for short serves without changing your toss routine."
+      "Visualise la trajectoire du ballon avant même de lancer.",
+      "Adapte la force de frappe sur service court sans changer ta routine de lancer."
     ],
     "commonMistakes": [
-      "Calling impossible shots that result in constant errors.",
-      "Standing around cold while waiting — run 2–3 pairs simultaneously on both sides."
+      "Annoncer des zones impossibles qui multiplient les fautes.",
+      "Rester immobile et refroidir en attendant — fais tourner 2 à 3 duos en parallèle des deux côtés."
     ],
     "variations": {
-      "easierForBronze": "Use large half-court zones (left/right/short/deep) and allow stepping inside the line.",
-      "harderForOr": "Place cones inside zones; hitting a cone removes a letter."
+      "easierForBronze": "Utilise de grandes demi-zones (gauche/droite/court/long) et autorise d'avancer dans le terrain.",
+      "harderForOr": "Place des plots dans les zones ; toucher un plot efface une lettre."
     },
     "phase": "game",
     "targetSkills": [
@@ -1627,8 +1627,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8–12 volleyballs",
-      "Cones to divide zones"
+      "8–12 ballons",
+      "Plots pour délimiter les zones"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1636,7 +1636,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Called-Shot Serving",
+          "label": "Service sur zone annoncée",
           "tokens": [
             {
               "id": "p1",
@@ -1703,24 +1703,24 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 1: Serving (PIG)"
+    "sourceChapter": "Ch. 1 : Le service (PIG)"
   },
   {
     "id": "ex-serve-ladder-challenge",
-    "title": "Serve vs. Serve-Receive Ladder",
-    "summary": "Head-to-head challenge pairing servers against passers to score both serving toughness and reception quality simultaneously.",
-    "instructions": "1. Place 1–2 servers on Side A and 2–3 passers + 1 setter target on Side B.\n2. Play 10-serve rounds: Passers earn 3 points for a perfect pass to target, 2 points for playable pass inside 3m, 1 for high out-of-system pass, 0 for ace/overpass.\n3. Servers earn 2 points for an ace or 0-pass, 1 point for forcing a 1-pass, -1 for a missed serve.\n4. Track scores and rotate servers into passing every 10 serves.",
+    "title": "Duel échelle Service vs. Réception",
+    "summary": "Défi direct opposant serveurs et réceptionneurs pour noter simultanément la qualité du service et la précision de la réception.",
+    "instructions": "1. Place 1 à 2 serveurs côté A et 2 à 3 réceptionneurs + 1 passeur cible côté B.\n2. Séries de 10 services : les réceptionneurs marquent 3 pts pour une réception parfaite sur cible, 2 pts dans les 3 m, 1 pt pour une balle haute hors système, 0 pour un ace ou retour direct.\n3. Les serveurs marquent 2 pts pour un ace ou réception 0, 1 pt sur réception 1, et -1 pt sur faute de service.\n4. Compte les scores et inverse serveurs et réceptionneurs tous les 10 services.",
     "coachingCues": [
-      "Passers: beat the float movement with early footwork and quiet midline platform.",
-      "Servers: attack the passer's shoulders or force them to move forward/backward."
+      "Réceptionneurs : anticipe le flottement par un placement précoce et un plateau calme.",
+      "Serveurs : vise les épaules du réceptionneur ou oblige-le à avancer/reculer."
     ],
     "commonMistakes": [
-      "Passers swinging arms on tough float serves instead of holding a steady angle.",
-      "Not resetting cleanly between serves."
+      "Fouetter les bras sur service flottant au lieu de maintenir un angle stable.",
+      "Ne pas se replacer proprement entre deux services."
     ],
     "variations": {
-      "easierForBronze": "Use a simplified 0–2 passing scale and coach-fed easy serves.",
-      "harderForOr": "Require a live setter-to-hitter kill attempt off every 2- or 3-point pass."
+      "easierForBronze": "Barème simplifié 0–2 et services faciles envoyés par le coach.",
+      "harderForOr": "Enchaîne avec une attaque réelle passeur → attaquant sur chaque réception à 2 ou 3 pts."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -1737,9 +1737,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "Scoreboard / clipboards"
+      "12 ballons",
+      "Chariot à ballons",
+      "Tableau de score"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1747,7 +1747,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Serve vs. Receive Scoring",
+          "label": "Duel score Service vs. Réception",
           "tokens": [
             {
               "id": "s1",
@@ -1847,26 +1847,26 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 1 & 2: Serving & Receiving Serves (Serve-Receive Ladder)"
+    "sourceChapter": "Ch. 1 & 2 : Service & réception (Serve-Receive Ladder)"
   },
   {
     "id": "ex-pass-angle-drop-step",
-    "title": "Platform Angles & Lateral Drop-Step Passing",
-    "summary": "Teaches clean forearm platform formation, shoulder tilt ('drop the inside shoulder'), and passing balls outside the body midline.",
-    "instructions": "1. Work in groups of 3: Tosser at net (Zone 3), Target at Zone 2/3, Passer at Zone 5 or 6.\n2. Tosser feeds 6 balls alternating midline, 1 step left, and 1 step right.\n3. Passer forms platform early, drops the shoulder closest to the target to angle the ball into the setter zone, and holds the finish for 1 second.\n4. After 6 reps, rotate Passer -> Target -> Tosser.",
+    "title": "Angles de plateau & pas de dégagement latéral en réception",
+    "summary": "Enseigne la formation propre du plateau de manchette, l'inclinaison d'épaule (« abaisser l'épaule intérieure ») et la réception hors axe.",
+    "instructions": "1. Travail par groupes de 3 : Lanceur au filet (zone 3), Cible en zone 2/3, Réceptionneur en zone 5 ou 6.\n2. Le lanceur envoie 6 ballons en alternant axe, 1 pas à gauche et 1 pas à droite.\n3. Le réceptionneur forme son plateau tôt, abaisse l'épaule la plus proche de la cible pour orienter le ballon vers la zone passeur et maintient sa finition 1 seconde.\n4. Après 6 répétitions, rotation Réceptionneur → Cible → Lanceur.",
     "coachingCues": [
-      "Thumbs together and pointed down toward the floor to lock elbows straight.",
-      "Drop the inside shoulder — let the angle do the work, don't swing.",
-      "Keep head steady and watch the ball all the way onto the forearms."
+      "Pouces joints et pointés vers le sol pour verrouiller les coudes tendus.",
+      "Abaisse l'épaule intérieure : laisse l'angle travailler, ne balance pas les bras.",
+      "Garde la tête fixe et suis le ballon du regard jusqu'aux avant-bras."
     ],
     "commonMistakes": [
-      "Bending elbows or separating hands at contact.",
-      "Swinging arms upward past shoulder height, launching the ball over the net.",
-      "Turning hips completely away from the server instead of tilting shoulders."
+      "Plier les coudes ou séparer les mains au contact.",
+      "Monter les bras au-dessus des épaules et renvoyer le ballon chez l'adversaire.",
+      "Tourner totalement les hanches au lieu d'incliner les épaules."
     ],
     "variations": {
-      "easierForBronze": "Start with gentle underhand tosses directly to midline; target catches and gives immediate feedback.",
-      "harderForOr": "Feed driven standing serves from across the net; track 0–3 passing average."
+      "easierForBronze": "Démarre avec des lancers doux à la cuillère dans l'axe ; la cible attrape et donne un retour immédiat.",
+      "harderForOr": "Envoie des services tendus de l'autre côté du filet et calcule la moyenne de réception sur 3."
     },
     "phase": "technical",
     "targetSkills": [
@@ -1882,8 +1882,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8 volleyballs",
-      "4 cones"
+      "8 ballons",
+      "4 plots"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -1891,7 +1891,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Angled Platform to Target",
+          "label": "Plateau incliné vers la cible",
           "tokens": [
             {
               "id": "f1",
@@ -1991,25 +1991,25 @@
       ]
     },
     "sourceBook": "Volleyball: Steps to Success & Kröger Volleyball Drills",
-    "sourceChapter": "Step 2: Passing & Kapitel 2: Annahme (2.1–2.4)"
+    "sourceChapter": "Étape 2 : Réception & Chapitre 2 : Annahme (2.1–2.4)"
   },
   {
     "id": "ex-pass-serve-receive-points",
-    "title": "Receive Serve for Points (0–3 Quality Scoring)",
-    "summary": "Teaches passers to recognize and produce high-quality 3-point passes into the setter target zone under live serving.",
-    "instructions": "1. Place 3 passers in serve-receive (Zones 5, 6, 1) and 1 setter/target in Zone 2/3; remaining players serve from the opposite endline (and rotate in).\n2. Coach scores every pass out loud: 3 pts = setter takes 1 step or less inside target box; 2 pts = setter can set two attackers; 1 pt = high out-of-system ball; 0 pts = ace/unplayable.\n3. Passers aim to reach 21 points in 10 serves (2.1+ average), then rotate with servers.",
+    "title": "Réception notée aux points (barème qualité 0–3)",
+    "summary": "Apprend aux réceptionneurs à identifier et produire des réceptions parfaites à 3 points dans la zone passeur face à des services réels.",
+    "instructions": "1. Place 3 réceptionneurs en réception (zones 5, 6, 1) et 1 passeur/cible en zone 2/3 ; les autres joueurs servent depuis la ligne de fond opposée (et tournent).\n2. Le coach annonce la note à voix haute : 3 pts = le passeur fait 1 pas max dans la zone cible ; 2 pts = deux options d'attaque possibles ; 1 pt = balle haute hors système ; 0 pt = ace ou injouable.\n3. Objectif : atteindre 21 points en 10 services (moyenne ≥ 2,1), puis rotation avec les serveurs.",
     "coachingCues": [
-      "Communicate early on seams: 'MINE!' or 'YOU!' — passer with ball on their left takes the seam.",
-      "High arc gives your setter time to arrive cleanly.",
-      "Reset mentally immediately after a 0-point pass."
+      "Communique tôt dans les intervalles : « J'AI ! » ou « À TOI ! » — celui qui a le ballon sur sa gauche prend l'intervalle.",
+      "Une belle cloche donne le temps au passeur d'arriver équilibré.",
+      "Tourne immédiatement la page mentalement après une réception à 0 point."
     ],
     "commonMistakes": [
-      "Two passers hesitating on a ball down the seam between Zone 5 and Zone 6.",
-      "Passing tight on top of the net (unhittable overpass)."
+      "Deux réceptionneurs qui hésitent sur un ballon entre zone 5 et zone 6.",
+      "Réceptionner trop collé au filet (ballon gratuit pour le bloc adverse)."
     ],
     "variations": {
-      "easierForBronze": "Use a 4- or 5-player W-formation and coach-served float balls; goal is 15 points in 10 serves.",
-      "harderForOr": "Use 3-passer formation against aggressive jump-float and topspin servers; require 23 points in 10 serves."
+      "easierForBronze": "Formation en W à 4 ou 5 joueurs sur services flottants du coach ; objectif 15 pts en 10 services.",
+      "harderForOr": "Ligne à 3 réceptionneurs face à des services smashés flottants et liftés ; objectif 23 pts en 10 services."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -2027,9 +2027,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "2 cones marking target box"
+      "12 ballons",
+      "Chariot à ballons",
+      "2 plots pour la zone cible"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2037,7 +2037,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3-Passer Serve Receive",
+          "label": "Réception en ligne à 3",
           "tokens": [
             {
               "id": "p5",
@@ -2137,25 +2137,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 7: Playing Offense (Receive Serve for Points)"
+    "sourceChapter": "Ch. 7 : Jeu offensif (Receive Serve for Points)"
   },
   {
     "id": "ex-pass-six-vs-six-servers",
-    "title": "Six Servers vs. Six Passers (Seam & Short/Deep Control)",
-    "summary": "High-volume team serve-receive drill exposing all 6 players to rapid short, deep, and seam serves.",
-    "instructions": "1. Put 6 players on Side A in full serve-receive alignment and 6 servers on Side B with balls.\n2. Servers serve one after another every 4–5 seconds (mix short serves near 3m line and deep serves to corners).\n3. Receiving team passes to the setter target who catches/clears the ball; after 12 serves, teams switch roles.\n4. Track total playable passes (2+ and 3-point passes) per team.",
+    "title": "6 serveurs vs. 6 réceptionneurs (intervalles & court/long)",
+    "summary": "Exercice collectif de réception à gros volume exposant les 6 joueurs à un enchaînement rapide de services courts, longs et dans les intervalles.",
+    "instructions": "1. Place 6 joueurs côté A en dispositif complet de réception et 6 serveurs côté B avec ballons.\n2. Les serveurs enchaînent toutes les 4 à 5 secondes (en variant services courts ligne des 3 m et longs dans les coins).\n3. L'équipe en réception envoie sur le passeur cible qui attrape/dégage ; après 12 services, les équipes inversent les rôles.\n4. Compte le nombre total de réceptions jouables (notes 2 et 3) par équipe.",
     "coachingCues": [
-      "Call 'SHORT!' immediately if the serve drops off the net tape.",
-      "Front-row players stay ready to step back for short serves.",
-      "Keep eyes on the server's hand contact, not just the ball flight."
+      "Annonce « COURT ! » dès que le service frôle la bande du filet.",
+      "Les avants restent prêts à reculer d'un pas sur les services courts.",
+      "Garde les yeux sur la main du serveur à l'impact, pas seulement sur le ballon."
     ],
     "commonMistakes": [
-      "Passers standing too deep and letting short serves drop untouched.",
-      "Failing to call seams loudly in a noisy gym."
+      "Rester trop reculé et laisser tomber les services courts sans bouger.",
+      "Ne pas annoncer les intervalles assez fort dans un gymnase bruyant."
     ],
     "variations": {
-      "easierForBronze": "Slow the serve interval to 8 seconds and use W-formation.",
-      "harderForOr": "Play out the first attack live (Receive -> Set -> Attack into empty court targets)."
+      "easierForBronze": "Espace les services toutes les 8 secondes et utilise une formation en W.",
+      "harderForOr": "Joue la première attaque en réel (Réception → Passe → Attaque sur cibles côté vide)."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -2173,8 +2173,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2182,7 +2182,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "6 vs 6 Serve Receive Wave",
+          "label": "Vague de réception 6 contre 6",
           "tokens": [
             {
               "id": "p4",
@@ -2293,25 +2293,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 2: Receiving Serves (Six Servers Versus Six Passers)"
+    "sourceChapter": "Ch. 2 : Réception de service (6 serveurs vs. 6 réceptionneurs)"
   },
   {
     "id": "ex-pass-endurance-passing",
-    "title": "Endurance Movement Passing (Short–Deep–Lateral)",
-    "summary": "Builds passing consistency under mild fatigue while forcing dynamic forward, backward, and lateral footwork.",
-    "instructions": "1. One passer starts in Zone 6; two coaches/feeders stand at the net (one Zone 4, one Zone 2) with a target in Zone 2/3.\n2. Feeders alternate tossing 8–10 consecutive balls: deep corner -> short tip at 3m line -> opposite deep corner -> quick drive at chest.\n3. Passer must touch back to center cone between reps and deliver every pass high to target.\n4. Rotate passer after 8–10 quality passes (keep 2 courts/halves active for 12 players).",
+    "title": "Réception en endurance & déplacements (court–long–latéral)",
+    "summary": "Renforce la constance en réception sous légère fatigue tout en imposant des déplacements dynamiques avant, arrière et latéraux.",
+    "instructions": "1. Un réceptionneur démarre en zone 6 ; deux coachs/lanceurs au filet (zone 4 et zone 2) + une cible en zone 2/3.\n2. Les lanceurs alternent 8 à 10 ballons consécutifs : coin profond → balle courte aux 3 m → coin opposé → balle tendue à la poitrine.\n3. Le joueur revient toucher le plot central entre chaque balle et envoie chaque réception haute sur la cible.\n4. Change de réceptionneur après 8–10 réceptions propres (travaille sur 2 demi-terrains pour 12 joueurs).",
     "coachingCues": [
-      "Stay low through transitions — don't pop straight up when running forward.",
-      "Cushion short balls with soft legs; drive through deep balls.",
-      "Keep breathing and talk through fatigue."
+      "Reste bas pendant les transitions — ne te redresse pas en courant vers l'avant.",
+      "Amortis les balles courtes avec les jambes ; accompagne les balles profondes.",
+      "Continue de respirer et de parler malgré la fatigue."
     ],
     "commonMistakes": [
-      "Lunging off-balance on short tips instead of taking two quick steps.",
-      "Dropping focus on reps 7–10 when legs get heavy."
+      "Se jeter en déséquilibre sur les balles courtes au lieu de faire deux pas vifs.",
+      "Perdre sa concentration sur les répétitions 7 à 10 quand les jambes brûlent."
     ],
     "variations": {
-      "easierForBronze": "6 slower tosses with predictable short/deep pattern.",
-      "harderForOr": "12 rapid balls including driven downballs requiring emergency pancake/sprawl digs."
+      "easierForBronze": "6 lancers plus lents avec un rythme court/long prévisible.",
+      "harderForOr": "12 ballons rapides incluant des balles frappées nécessitant défense plongée/pancake."
     },
     "phase": "technical",
     "targetSkills": [
@@ -2328,9 +2328,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "2 center cones"
+      "12 ballons",
+      "Chariot à ballons",
+      "2 plots centraux"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2338,7 +2338,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Short & Deep Pursuit",
+          "label": "Poursuite courte & profonde",
           "tokens": [
             {
               "id": "p1",
@@ -2426,25 +2426,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 2: Receiving Serves (Endurance Passing)"
+    "sourceChapter": "Ch. 2 : Réception de service (Endurance Passing)"
   },
   {
     "id": "ex-pass-w-formation-bronze",
-    "title": "W-Formation Serve-Receive & Free-Ball Transition (Bronze)",
-    "summary": "Teaches Bronze-level players clear spatial responsibility in a 5-passer W-formation and smooth transition to pass-set-hit.",
-    "instructions": "1. Place Setter at Zone 3 near the net and 5 passers in a W shape (Front-left & Front-right near 3m line, Back-left/center/right deeper).\n2. Coach or server sends easy float serves or high free balls into different gaps of the W.\n3. Passers call 'MINE!', pass high to the Setter in Zone 3, and the two front-row wing players step back to attack/send a controlled ball over the net.\n4. Rotate clockwise every 5 serves so every player practices all positions.",
+    "title": "Réception en W & transition balle gratuite (Bronze)",
+    "summary": "Apprend aux joueurs Bronze une répartition claire des espaces en réception en W (5 réceptionneurs) et la construction fluide en 3 touches.",
+    "instructions": "1. Place le passeur en zone 3 près du filet et 5 réceptionneurs en W (avants gauche/droite près des 3 m, arrières gauche/centre/droite plus profonds).\n2. Le coach ou un serveur envoie des services flottants faciles ou balles gratuites hautes dans les différents espaces du W.\n3. Les réceptionneurs annoncent « J'AI ! », réceptionnent haut vers la zone 3 et les deux ailiers reculent pour attaquer ou renvoyer proprement en 3e touche.\n4. Rotation horaire tous les 5 services afin que chacun pratique tous les postes.",
     "coachingCues": [
-      "Hold your W spacing — look at your two neighbors so no gaps open.",
-      "Pass HIGH to Zone 3 so the setter never has to dive.",
-      "Always aim for 3 contacts: Pass -> Set -> Attack/Send."
+      "Conserve ton espacement en W : jette un œil à tes deux voisins pour ne laisser aucun trou.",
+      "Réceptionne HAUT en zone 3 pour que le passeur n'ait jamais à plonger.",
+      "Vise toujours 3 touches : Réception → Passe → Attaque/Renvoi."
     ],
     "commonMistakes": [
-      "Front-row players drifting too close to the net and leaving the middle wide open.",
-      "Sending the ball over on the 1st or 2nd contact instead of building 3 touches."
+      "Avants qui montent trop près du filet et laissent le centre grand ouvert.",
+      "Renvoyer le ballon dès la 1re ou 2e touche au lieu de construire en 3 temps."
     ],
     "variations": {
-      "easierForBronze": "Coach tosses free balls from across the net; setter catches and tosses a high set to the hitter.",
-      "harderForOr": "Transition into a 3-passer serve-receive with setter penetrating from back row (5-1)."
+      "easierForBronze": "Le coach lance des balles gratuites ; le passeur attrape puis relance une passe haute vers l'attaquant.",
+      "harderForOr": "Passe à une réception à 3 avec pénétration du passeur arrière (système 5–1)."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -2460,8 +2460,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8–12 volleyballs",
-      "5 floor markers/cones (optional)"
+      "8–12 ballons",
+      "5 repères au sol / plots (optionnel)"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2469,7 +2469,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "W-Formation Alignment",
+          "label": "Alignement en formation W",
           "tokens": [
             {
               "id": "s",
@@ -2571,25 +2571,25 @@
       ]
     },
     "sourceBook": "Coaching Youth Volleyball & Rookie Coaches Volleyball Guide",
-    "sourceChapter": "Unit 8: Team Alignments & Transitions"
+    "sourceChapter": "Unité 8 : Dispositifs collectifs & transitions"
   },
   {
     "id": "ex-pass-receive-attack-cover",
-    "title": "Receive Serve, Attack, and Hitter Coverage",
-    "summary": "Connects serve-receive directly to approach footwork, live attacking, and disciplined 3-player hitter coverage.",
-    "instructions": "1. Set up a full 6-player receive unit (Setter + 3 passers + 2 front-row attackers) vs. servers and 1–2 blockers on the opposite side.\n2. Server serves -> Passers deliver to Setter -> Setter sets Zone 4 or Zone 2 -> Attacker swings against the block.\n3. As the attacker jumps, all non-hitting teammates sprint into a tight coverage semicircle 2–3m behind the hitter.\n4. Coach occasionally tosses a blocked rebound ball immediately after the swing to test coverage awareness!",
+    "title": "Réception, attaque & soutien d'attaque collectif",
+    "summary": "Relie directement la réception de service à l'élan d'attaque, la frappe réelle et un soutien discipliné à 3 joueurs derrière l'attaquant.",
+    "instructions": "1. Dispositif complet à 6 en réception (Passeur + 3 réceptionneurs + 2 attaquants avant) face à des serveurs et 1–2 contreurs en face.\n2. Service → Réception sur passeur → Passe zone 4 ou zone 2 → Attaque face au contre.\n3. Dès que l'attaquant saute, tous les coéquipiers non-attaquants sprintent en demi-cercle de soutien serré à 2–3 m derrière lui.\n4. Le coach relance parfois immédiatement un ballon simulé « contré » pour tester la vigilance du soutien !",
     "coachingCues": [
-      "Passers: pass first, then immediately transition into your approach or coverage spot.",
-      "Coverage players: hips low, hands ready, eyes on the blocker's hands.",
-      "Call 'COVER!' as the ball leaves the setter's hands."
+      "Réceptionneurs : finis ta réception, puis enchaîne aussitôt vers ton élan ou ta place de soutien.",
+      "Joueurs au soutien : bassin bas, mains prêtes, yeux sur les mains du contreur.",
+      "Annonce « SOUTIEN ! » dès que le ballon quitte les mains du passeur."
     ],
     "commonMistakes": [
-      "Passers standing upright and watching their teammate spike without moving to cover.",
-      "Hitter approaching too early before seeing the pass height."
+      "Rester debout à regarder son coéquipier smasher sans venir au soutien.",
+      "Prendre son élan d'attaque trop tôt avant de lire la hauteur de réception."
     ],
     "variations": {
-      "easierForBronze": "No live blocker — coach stands on a box or holds a blocking pad so coverage is easy to visualize.",
-      "harderForOr": "Live double block + full 6v6 rally played to completion after the first contact."
+      "easierForBronze": "Pas de contreur réel — le coach tient un coussin de contre ou reste sur un bloc afin que le soutien soit facile à visualiser.",
+      "harderForOr": "Double contre réel + poursuite complète de l'échange en 6 contre 6 après la première attaque."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -2607,8 +2607,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2616,7 +2616,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Serve Receive -> Set Outside",
+          "label": "Réception → Passe à l'aile",
           "tokens": [
             {
               "id": "s",
@@ -2731,7 +2731,7 @@
         },
         {
           "id": "f2",
-          "label": "Attack & Tight Coverage Arc",
+          "label": "Attaque & arc de soutien serré",
           "tokens": [
             {
               "id": "s",
@@ -2857,26 +2857,26 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 7: Playing Offense (Receive Serve, Attack, and Cover)"
+    "sourceChapter": "Ch. 7 : Jeu offensif (Réception, attaque & soutien)"
   },
   {
     "id": "ex-set-triangle-hands",
-    "title": "High-Hands Triangle Setting & Square-Up",
-    "summary": "Develops clean hand shape, forehead contact point, right-foot-forward finish, and consistent high outside sets.",
-    "instructions": "1. Work in triangles of 3 on each court half: Tosser (Zone 6), Setter (Zone 2/3), Target/Catcher (Zone 4).\n2. Tosser sends a high arc pass to the Setter's target zone (vary slightly left/right/short).\n3. Setter sprints to get under the ball early, squares hips and shoulders toward Zone 4 (right foot slightly ahead), contacts above the forehead with big soft hands, and extends arms/legs smoothly to the target.\n4. Complete 8 sets then rotate roles.",
+    "title": "Passe haute en triangle & orientation face à la cible",
+    "summary": "Développe une forme de mains propre, un contact au-dessus du front, une finition pied droit devant et des passes hautes régulières en zone 4.",
+    "instructions": "1. Travail en triangles de 3 sur chaque demi-terrain : Lanceur (zone 6), Passeur (zone 2/3), Cible/Réceptionneur (zone 4).\n2. Le lanceur envoie une passe haute en cloche vers la zone du passeur (en variant légèrement gauche/droite/court).\n3. Le passeur se place vite sous le ballon, oriente hanches et épaules face à la zone 4 (pied droit légèrement avancé), touche au-dessus du front avec de grandes mains souples et pousse jambes/bras vers la cible.\n4. Effectue 8 passes puis fais tourner les rôles.",
     "coachingCues": [
-      "Beat the ball to the spot — set with your feet first, then your hands.",
-      "Shape your hands like the ball above your forehead; look through the window.",
-      "Right foot forward, square shoulders to the left antenna, finish like Superman."
+      "Arrive sur le point de chute avant le ballon : passe d'abord avec tes pieds, puis avec tes mains.",
+      "Forme le « bol » au-dessus du front et regarde à travers la fenêtre.",
+      "Pied droit devant, épaules alignées vers la mire gauche, finition complète."
     ],
     "commonMistakes": [
-      "Contacting the ball down at chest height (double-contact risk).",
-      "Drifting sideways while setting instead of planting feet.",
-      "Slapping the ball with flat palms instead of absorbing with all ten fingers."
+      "Prendre le ballon trop bas à hauteur de poitrine (risque de double touche).",
+      "Dériver latéralement pendant la passe au lieu de bloquer les appuis.",
+      "Claquer le ballon paumes plates au lieu d'amortir avec les dix doigts."
     ],
     "variations": {
-      "easierForBronze": "Start with catch-and-push overhead throws to feel the forehead contact window before live setting.",
-      "harderForOr": "Mix front sets (Zone 4), back sets (Zone 2), and quick 1-tempo middle sets called by coach hand signals."
+      "easierForBronze": "Démarre par des attrapés-poussés au-dessus du front pour sentir la fenêtre de contact avant la passe réelle.",
+      "harderForOr": "Alterne passes avant (zone 4), passes arrière (zone 2) et 1er temps centre sur signe de main du coach."
     },
     "phase": "technical",
     "targetSkills": [
@@ -2893,8 +2893,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8 volleyballs",
-      "2 target cones/hoops at Zone 4"
+      "8 ballons",
+      "2 plots/cerceaux cibles en zone 4"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -2902,7 +2902,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Pass -> Square Up -> Set Zone 4",
+          "label": "Réception → Orientation → Passe zone 4",
           "tokens": [
             {
               "id": "f1",
@@ -3002,25 +3002,25 @@
       ]
     },
     "sourceBook": "Volleyball: Steps to Success & Kröger Volleyball Drills",
-    "sourceChapter": "Step 3: Setting & Kapitel 3: Zuspiel (3.1–3.6)"
+    "sourceChapter": "Étape 3 : Passe & Chapitre 3 : Zuspiel (3.1–3.6)"
   },
   {
     "id": "ex-set-location-reps",
-    "title": "Setter Location Repetitions (Front, Back & Pipe)",
-    "summary": "High-volume precision setting drill targeting consistent tempo and distance off the net to Zone 4, Zone 2, and Zone 6 pipe.",
-    "instructions": "1. Setter starts at the net (Zone 2/3); passer/coach feeds passes from Zone 5/6; targets stand in Zone 4 (outside), Zone 2 (opposite), and Zone 6 (pipe).\n2. Setter delivers 5 consecutive sets to Zone 4 (0.8m off net, 1m inside antenna), then 5 back-sets to Zone 2, then 5 high-tempo balls to Zone 6.\n3. Targets grade each set ('Good' if catchable without reaching over the net or stepping back past 3m).\n4. Switch setters every 15 reps.",
+    "title": "Répétitions de précision de passe (avant, arrière & pipe)",
+    "summary": "Exercice de précision à haut volume visant un tempo et une distance au filet constants vers les zones 4, 2 et le pipe en zone 6.",
+    "instructions": "1. Le passeur démarre au filet (zone 2/3) ; un réceptionneur/coach alimente depuis les zones 5/6 ; des cibles se placent en zone 4, zone 2 et zone 6 (pipe).\n2. Le passeur délivre 5 passes consécutives en zone 4 (80 cm du filet, 1 m de la mire), puis 5 passes arrière en zone 2, puis 5 passes rapides en zone 6.\n3. Les cibles valident chaque passe (« Bonne » si attrapable sans frôler le filet ni reculer derrière les 3 m).\n4. Change de passeur toutes les 15 répétitions.",
     "coachingCues": [
-      "Keep neutral posture until contact so blockers cannot read front vs. back set.",
-      "Consistent distance off the net (~1m) lets hitters take a full swing.",
-      "Use leg drive on back sets — push hips up and forward."
+      "Garde une posture neutre jusqu'au contact pour masquer passe avant vs. passe arrière.",
+      "Une distance constante au filet (~1 m) permet à l'attaquant de frapper librement.",
+      "Utilise la poussée des jambes sur la passe arrière en projetant les hanches vers le haut."
     ],
     "commonMistakes": [
-      "Arching the back too early and telegraphing the back set.",
-      "Setting too tight into the net where hitters get roofed."
+      "Cambrer le dos trop tôt et télégraphier la passe arrière.",
+      "Passer trop collé au filet où l'attaquant se fait contrer net."
     ],
     "variations": {
-      "easierForBronze": "Focus exclusively on high Zone 4 outside sets from ideal passes.",
-      "harderForOr": "Feed imperfect passes (2m–4m off the net) and require jump-setting on ideal passes."
+      "easierForBronze": "Concentre-toi uniquement sur des passes hautes zone 4 à partir de réceptions idéales.",
+      "harderForOr": "Envoie des réceptions imparfaites (à 2–4 m du filet) et impose la passe sautée sur réception parfaite."
     },
     "phase": "technical",
     "targetSkills": [
@@ -3036,8 +3036,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3045,7 +3045,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Multi-Location Setting Targets",
+          "label": "Cibles de passe multi-zones",
           "tokens": [
             {
               "id": "c1",
@@ -3152,25 +3152,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 3: Setting (Location Repetitions)"
+    "sourceChapter": "Ch. 3 : La passe (Location Repetitions)"
   },
   {
     "id": "ex-set-3v3-backcourt",
-    "title": "3-vs-3 Backcourt Out-of-System Setting Game",
-    "summary": "Competitive small-sided game forcing non-setters and backcourt players to deliver high, hittable out-of-system sets from behind the 3m line.",
-    "instructions": "1. Play 3v3 on a full-length narrowed court (or full court with 6 players per side rotating 3-in/3-out).\n2. All attacks must be taken from behind the 3m attack line (or controlled downballs) — forcing constant digging and out-of-system second-ball setting.\n3. Rule: The second contact MUST be a high, hittable set inside the 3m zone (bonus point if the team scores off a clean 3-contact play).\n4. Play games to 15 points.",
+    "title": "Jeu 3 vs 3 arrière : passe hors système",
+    "summary": "Petit jeu compétitif obligeant les non-passeurs et joueurs arrière à délivrer des passes hautes et attaquables hors système depuis les 3 m.",
+    "instructions": "1. Joue en 3 vs 3 sur terrain rétréci sur toute la longueur (ou 6 par côté en rotation 3 sur le terrain / 3 hors terrain).\n2. Toutes les attaques doivent partir de derrière la ligne des 3 m (ou frappes pieds au sol contrôlées) — multipliant les défenses et passes hors système en 2e touche.\n3. Règle : la 2e touche DOIT être une passe haute attaquable dans la zone des 3 m (+1 pt bonus si le point est conclu en 3 touches propres).\n4. Matchs en 15 points.",
     "coachingCues": [
-      "When out of system, set high and 1.5–2 meters off the net — safety first!",
-      "Call 'HELP!' immediately if the setter takes the first ball.",
-      "Face your hitter before setting even when using a forearm bump-set."
+      "Hors système, passe haut et à 1,5–2 mètres du filet : sécurité d'abord !",
+      "Annonce « AIDE ! » dès que le passeur défend le premier ballon.",
+      "Oriente-toi face à ton attaquant même sur une passe en manchette."
     ],
     "commonMistakes": [
-      "Setting the ball across the net or too tight on out-of-system plays.",
-      "Everyone watching the ball when the setter digs the first contact."
+      "Envoyer la 2e touche chez l'adversaire ou trop collée au filet.",
+      "Rester spectateur quand le passeur prend la première touche."
     ],
     "variations": {
-      "easierForBronze": "Play 4v4 with free-ball tosses over the net and allow catch-pause if needed to build 3-contact habits.",
-      "harderForOr": "Require live back-row jump attacks from behind the 3m line; error on 2nd contact gives opponent 2 points."
+      "easierForBronze": "Joue en 4 vs 4 avec lancers gratuits et autorise un léger temps d'arrêt si besoin pour installer les 3 touches.",
+      "harderForOr": "Impose des attaques sautées ligne arrière ; toute faute en 2e touche donne 2 points à l'adversaire."
     },
     "phase": "game",
     "targetSkills": [
@@ -3189,8 +3189,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6 volleyballs",
-      "Scoreboard"
+      "6 ballons",
+      "Tableau de score"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3198,7 +3198,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3v3 Backcourt Setting Rally",
+          "label": "Échange 3 vs 3 passe hors système",
           "tokens": [
             {
               "id": "a1",
@@ -3293,25 +3293,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 3: Setting (Three-Versus-Three Backcourt)"
+    "sourceChapter": "Ch. 3 : La passe (3 contre 3 zone arrière)"
   },
   {
     "id": "ex-set-decision-making",
-    "title": "Setter Decision-Making vs. Live Middle Blocker",
-    "summary": "Trains Silver and Or setters to read the opponent's middle blocker in the last split-second and set against the grain to create 1-on-1 seams.",
-    "instructions": "1. Offense side: Setter + 3 attackers (Zone 4 OH, Zone 3 MB, Zone 2 OPP) + Passer.\n2. Defense side: 1 Middle Blocker (who commits early left, middle, or right on coach's silent cue) + 2 defenders.\n3. Coach feeds a pass -> Setter reads the MB's first step while moving to the ball -> sets the open 1-on-1 hitter.\n4. Score 2 points for a kill against a single/no block, 1 point for a kill vs. double block.",
+    "title": "Prise de décision du passeur face au central adverse",
+    "summary": "Entraîne les passeurs Silver et Or à lire le central adverse à la dernière fraction de seconde pour fixer et ouvrir un duel 1 contre 1.",
+    "instructions": "1. Côté attaque : Passeur + 3 attaquants (R4 zone 4, Central zone 3, Pointu zone 2) + Réceptionneur.\n2. Côté défense : 1 central contreur (qui s'engage tôt à gauche, au centre ou à droite sur signe discret du coach) + 2 défenseurs.\n3. Le coach envoie une réception → le passeur lit le premier pas du central pendant sa course → sert l'attaquant libre en 1 contre 1.\n4. Barème : 2 pts pour un point direct face à 0 ou 1 contreur, 1 pt face à un double contre.",
     "coachingCues": [
-      "Glance at the opposing MB before the pass arrives — then watch the ball cleanly.",
-      "Keep your quick middle threat alive on every 3-point pass to hold the blocker.",
-      "Make decisive choices; a clean high set beats a late hesitant trick set."
+      "Jette un coup d'œil au central adverse avant l'arrivée du ballon, puis fixe le ballon proprement.",
+      "Garde la menace du 1er temps centre vivante sur chaque réception à 3 pts pour fixer le contre.",
+      "Décide franchement : une passe haute assumée vaut mieux qu'une feinte hésitante."
     ],
     "commonMistakes": [
-      "Deciding where to set before seeing the pass quality or blocker shift.",
-      "Setting the middle when the pass pulls the setter past the 3m line."
+      "Choisir sa passe avant même d'avoir lu la qualité de réception ou le déplacement du contreur.",
+      "Forcer la passe au centre alors que la réception emmène le passeur derrière les 3 m."
     ],
     "variations": {
-      "easierForBronze": "Use 2 attackers (Zone 4 & Zone 2) and coach holds up left/right hand across the net so setter reads a simple visual cue.",
-      "harderForOr": "Full 3-blocker front row + live serve-receive entry."
+      "easierForBronze": "Utilise 2 attaquants (zones 4 & 2) et le coach lève la main gauche ou droite de l'autre côté pour une lecture visuelle simple.",
+      "harderForOr": "Ligne complète de 3 contreurs + entrée sur service réel."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -3329,8 +3329,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3338,7 +3338,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Read Opponent Blocker -> Set Open Pin",
+          "label": "Lire le central adverse → Servir l'aile ouverte",
           "tokens": [
             {
               "id": "s",
@@ -3464,25 +3464,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA) & Thinking Volleyball",
-    "sourceChapter": "Ch. 3: Offense Versus Defense & Ch. 6: Blueprint for Offense"
+    "sourceChapter": "Ch. 3 : Attaque vs. Défense & Ch. 6 : Plan offensif"
   },
   {
     "id": "ex-set-penetration-transition",
-    "title": "Back-Row Setter Penetration & Transition Footwork",
-    "summary": "Drills the setter's sprint from Zone 1/6/5 to the Zone 2/3 target box on serve-receive and rapid transition from defense to setting.",
-    "instructions": "1. Place Setter in Zone 1 (back-right) in Rotation 1 stack behind the Zone 2 front-row player.\n2. At the moment of server contact, Setter sprints smoothly to Zone 2/3 target box, squares up facing Zone 4, and sets an outside or middle hitter.\n3. Immediately after setting, Setter transitions to Zone 1 defense -> Coach slaps a ball -> Defender digs -> Setter sprints back in to set transition ball #2.\n4. Repeat 5 two-ball combos per setter.",
+    "title": "Pénétration du passeur arrière & transition défense → passe",
+    "summary": "Travaille le sprint de pénétration du passeur depuis la zone 1/6/5 vers la zone cible 2/3 en réception et sa transition rapide défense → passe.",
+    "instructions": "1. Place le passeur en zone 1 (arrière-droit) en rotation 1, caché derrière le joueur avant zone 2.\n2. À l'instant précis du contact du serveur, le passeur sprinte fluide vers la zone cible 2/3, s'oriente vers la zone 4 et sert l'ailier ou le central.\n3. Juste après sa passe, le passeur bascule en défense zone 1 → le coach frappe un ballon → un défenseur remonte → le passeur sprinte à nouveau pour passer le 2e ballon de transition.\n4. Enchaîne 5 combinaisons de deux ballons par passeur.",
     "coachingCues": [
-      "Stay legal on overlap until the server's hand contacts the ball, then explode.",
-      "Stop your momentum BEFORE the ball arrives — no drifting toward the sideline.",
-      "After setting, immediately cover your hitter, then release to base defense."
+      "Respecte la position légale jusqu'au contact du serveur, puis explose.",
+      "Stoppe ton élan AVANT l'arrivée du ballon : aucune dérive vers la touche.",
+      "Après ta passe, couvre aussitôt ton attaquant puis replace-toi en base défensive."
     ],
     "commonMistakes": [
-      "Leaving early and committing an overlap fault.",
-      "Running into the net while trying to chase a tight pass."
+      "Partir trop tôt et commettre une faute de position.",
+      "Rentrer dans le filet en poursuivant une réception trop collée."
     ],
     "variations": {
-      "easierForBronze": "Skip overlap stack; focus on starting at Zone 1 base and sprinting to target on a coach's toss.",
-      "harderForOr": "Run all 3 back-row setter rotations (Rotations 1, 6, and 5) against live servers."
+      "easierForBronze": "Supprime le recouvrement : démarre en base zone 1 et sprinte vers la cible sur lancer du coach.",
+      "harderForOr": "Enchaîne les 3 rotations passeur arrière (rotations 1, 6 et 5) sur services réels."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -3499,8 +3499,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "10 volleyballs",
-      "Ball cart"
+      "10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3508,7 +3508,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Rotation 1 Penetration",
+          "label": "Pénétration rotation 1",
           "tokens": [
             {
               "id": "s",
@@ -3590,7 +3590,7 @@
         },
         {
           "id": "f2",
-          "label": "Square & Set Outside",
+          "label": "Orientation & passe en zone 4",
           "tokens": [
             {
               "id": "s",
@@ -3673,26 +3673,26 @@
       ]
     },
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP)",
-    "sourceChapter": "Ch. 5: Offensive Tactical Skills (5-1 System)"
+    "sourceChapter": "Ch. 5 : Tactique offensive (système 5–1)"
   },
   {
     "id": "ex-spike-3step-approach",
-    "title": "3-Step Approach Footwork & Arm-Swing Mechanics (Bronze)",
-    "summary": "Teaches explosive 3-step spiking rhythm (Left–Right–Left for right-handers), upward arm drive, high elbow draw, and snapping over the ball.",
-    "instructions": "1. Stage 1 (5 min, no ball): Line players along the 3m line. Practice slow-to-fast 3-step approach: Step 1 (directional Left), Step 2 (big explosive Right + arms swing back), Step 3 (Left closes & blocks forward momentum upward). Land balanced on two feet.\n2. Stage 2 (5 min, You Go I Throw): Coach tosses a consistent high arc ball 1m off the net; player times their 3-step approach to catch the ball at peak reach with two hands, then progresses to open-hand topspin swings.\n3. Stage 3 (5 min): Hit cross-court into Zone 5/6 cones.",
+    "title": "Élan d'attaque 3 pas & mécanique de bras (Bronze)",
+    "summary": "Enseigne le rythme explosif d'élan 3 pas (Gauche–Droite–Gauche pour droitier), le balancier des bras, l'armé coude haut et le fouetté du poignet.",
+    "instructions": "1. Phase 1 (5 min, sans ballon) : Aligne les joueurs sur la ligne des 3 m. Travaille le rythme lent-rapide : Pas 1 (directionnel gauche), Pas 2 (grand pas explosif droit + bras en arrière), Pas 3 (gauche ferme et transforme l'élan vers le haut). Atterrissage équilibré sur deux pieds.\n2. Phase 2 (5 min, « Tu pars, je lance ») : Le coach lance une balle haute régulière à 1 m du filet ; le joueur synchronise son 3 pas pour attraper au sommet à deux mains, puis passe aux frappes liftées main ouverte.\n3. Phase 3 (5 min) : Attaques croisées vers des plots en zones 5/6.",
     "coachingCues": [
-      "Slow... FAST-FAST! Small first step, explosive last two steps.",
-      "Keep the ball slightly in FRONT of your hitting shoulder — never let it drift behind your head.",
-      "Draw hitting elbow high like pulling a bowstring, then snap wrist over the top."
+      "Lent… VITE-VITE ! Petit premier pas, deux derniers pas explosifs.",
+      "Garde le ballon légèrement DEVANT l'épaule frappeuse — jamais derrière la tête.",
+      "Tire le coude haut comme une corde d'arc, puis casse le poignet par-dessus le ballon."
     ],
     "commonMistakes": [
-      "Starting the approach too early and jumping underneath the ball.",
-      "Broad-jumping forward into the net instead of converting momentum vertically.",
-      "Dropping the non-hitting (guide) arm too late or swinging with a bent elbow."
+      "Partir trop tôt et sauter sous le ballon.",
+      "Sauter en longueur vers le filet au lieu de transformer la vitesse verticalement.",
+      "Baisser le bras libre trop tard ou frapper coude plié."
     ],
     "variations": {
-      "easierForBronze": "Start with standing topspin hits against a wall or coach-tossed high balls 1.5m off the net.",
-      "harderForOr": "Progress to 4-step approaches off live setter feeds targeting line vs. sharp cross-court cones."
+      "easierForBronze": "Démarre par des frappes liftées pieds au sol contre un mur ou sur lancers hauts du coach à 1,5 m du filet.",
+      "harderForOr": "Passe à l'élan 4 pas sur passes réelles en visant tour à tour ligne et petite diagonale."
     },
     "phase": "technical",
     "targetSkills": [
@@ -3708,9 +3708,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "2 target cones"
+      "12 ballons",
+      "Chariot à ballons",
+      "2 plots cibles"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3718,7 +3718,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3-Step Approach Timing (You Go, I Throw)",
+          "label": "Timing d'élan 3 pas (Tu pars, je lance)",
           "tokens": [
             {
               "id": "oh1",
@@ -3830,25 +3830,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA) & Volleyball: Steps to Success",
-    "sourceChapter": "Ch. 4: Attacking (You Go, I Throw) & Step 4: Attacking"
+    "sourceChapter": "Ch. 4 : L'attaque (You Go, I Throw) & Étape 4 : Attaque"
   },
   {
     "id": "ex-spike-line-cross-shots",
-    "title": "Pin Hitting: Cross-Court, Line & Roll-Shot Control",
-    "summary": "Builds shot-selection repertoire for Outside (Zone 4) and Opposite (Zone 2) hitters to beat a set block with power or off-speed placement.",
-    "instructions": "1. Set up hitting lines at Zone 4 and Zone 2 with 1–2 setters and target zones deep line (Zone 1), deep cross (Zone 5), and short campfire/tip behind the block.\n2. Round 1 (5 min): High-velocity cross-court swings through thumb-neutral finish.\n3. Round 2 (5 min): Thumb-down or hip-open line swings along the sideline.\n4. Round 3 (5 min): Coach calls 'LINE!', 'CROSS!', or 'TIP!' while the ball is in the air — hitter executes with identical approach speed to disguise the shot.",
+    "title": "Attaque aux ailes : diagonale, ligne & balle placée",
+    "summary": "Construit le répertoire de coups des ailiers (zone 4) et pointus (zone 2) pour battre un contre en puissance ou par placement varié.",
+    "instructions": "1. Place des files d'attaque en zone 4 et zone 2 avec 1–2 passeurs et des zones cibles ligne longue (zone 1), diagonale longue (zone 5) et feinte courte derrière le contre.\n2. Tour 1 (5 min) : Frappes rapides en diagonale avec finition neutre.\n3. Tour 2 (5 min) : Frappes le long de la ligne en ouvrant la hanche ou pouce vers le bas.\n4. Tour 3 (5 min) : Le coach crie « LIGNE ! », « DIAGO ! » ou « FEINTE ! » pendant le vol du ballon — l'attaquant exécute avec exactement la même vitesse d'élan pour masquer son coup.",
     "coachingCues": [
-      "Approach outside the sideline so you see the entire court and block.",
-      "Identical fast approach on tips and roll-shots — disguise until contact.",
-      "Hit high off the top of the blocker's hands when trapped tight."
+      "Prends ton élan à l'extérieur de la ligne de touche pour voir tout le terrain et le contre.",
+      "Élan rapide identique sur feinte ou balle roulée : masque jusqu'au contact.",
+      "Cherche le haut des mains du contreur (block-out) si la passe est serrée."
     ],
     "commonMistakes": [
-      "Slowing down the approach when planning a tip (telegraphing to defenders).",
-      "Closing hips too early so the line shot becomes impossible."
+      "Ralentir son élan quand on prépare une feinte (télégraphier aux défenseurs).",
+      "Fermer les hanches trop tôt, rendant la frappe ligne impossible."
     ],
     "variations": {
-      "easierForBronze": "Remove the live mid-air call; let players pick 5 cross then 5 line reps with high sets.",
-      "harderForOr": "Add a live double-block that intentionally takes away either line or cross — hitter must read the block."
+      "easierForBronze": "Supprime l'annonce en vol ; laisse les joueurs faire 5 diagonales puis 5 lignes sur passes hautes.",
+      "harderForOr": "Ajoute un double contre réel qui ferme volontairement soit la ligne soit la diagonale — l'attaquant doit lire le contre."
     },
     "phase": "technical",
     "targetSkills": [
@@ -3865,9 +3865,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "4 target cones"
+      "12 ballons",
+      "Chariot à ballons",
+      "4 plots cibles"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -3875,7 +3875,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Disguised Shot Selection",
+          "label": "Sélection de tir masquée",
           "tokens": [
             {
               "id": "s",
@@ -4001,25 +4001,25 @@
       ]
     },
     "sourceBook": "Volleyball Drills (Christian Kröger) & AVCA Skills & Drills",
-    "sourceChapter": "Kapitel 4: Angriff (4.5–4.10) & Ch. 4: Attacking"
+    "sourceChapter": "Chapitre 4 : Attaque (4.5–4.10) & Ch. 4 : Attacking"
   },
   {
     "id": "ex-spike-incoming-transition",
-    "title": "Incoming! (Pass–Transition–Attack Timing)",
-    "summary": "Trains outside and right-side hitters to track an incoming ball, pass or dig it cleanly, peel off the net, and launch a balanced approach.",
-    "instructions": "1. Hitter starts at Zone 4 defensive/receive spot; Setter waits at Zone 2/3; Coach stands across the net with balls.\n2. Coach hits a driven free ball or downball at the hitter -> Hitter passes cleanly to Setter -> immediately sprints outside the 3m line to open up.\n3. Setter delivers an outside set -> Hitter runs full 3-step approach and attacks cross or line.\n4. Run 2 lines (Zone 4 and Zone 2) so all 12 players get high rep volume.",
+    "title": "Incoming ! (enchaînement réception–retrait–attaque)",
+    "summary": "Entraîne les ailiers et pointus à suivre une balle entrante, la réceptionner/défendre proprement, sortir vite aux 3 m et déclencher un élan équilibré.",
+    "instructions": "1. L'attaquant démarre en poste de réception/défense zone 4 ; le passeur attend en zone 2/3 ; le coach se place de l'autre côté avec ballons.\n2. Le coach frappe une balle tendue sur l'attaquant → réception propre vers le passeur → sprint immédiat en dehors de la ligne des 3 m pour s'ouvrir.\n3. Le passeur distribue en zone 4 → l'attaquant effectue son élan 3 pas complet et attaque diagonale ou ligne.\n4. Travaille sur 2 files (zone 4 et zone 2) pour garantir un fort volume aux 12 joueurs.",
     "coachingCues": [
-      "Finish your pass first, THEN peel out fast behind the 3m line.",
-      "Wait until the ball reaches the setter's hands before starting Step 1.",
-      "Keep your body open to the setter as you transition off the net."
+      "Termine d'abord ta réception, PUIS dégage vite derrière la ligne des 3 m.",
+      "Attends que le ballon arrive dans les mains du passeur avant d'engager le 1er pas.",
+      "Garde le buste ouvert vers le passeur pendant ton retrait."
     ],
     "commonMistakes": [
-      "Running straight toward the net right after passing (crowding the set).",
-      "Rushing the pass because you are already thinking about hitting."
+      "Courir tout droit vers le filet après sa réception (étouffer la passe).",
+      "Bâcler la réception en pensant déjà à l'attaque."
     ],
     "variations": {
-      "easierForBronze": "Coach tosses easy rainbow free balls; setter delivers a high moonball set so hitter has plenty of time.",
-      "harderForOr": "Coach hits hard driven spikes at the hitter to force defensive dig-to-transition kills against a live blocker."
+      "easierForBronze": "Le coach lance des balles faciles en cloche ; le passeur délivre une passe haute donnant tout le temps à l'attaquant.",
+      "harderForOr": "Le coach frappe de vrais smashs sur l'attaquant pour enchaîner défense → transition → attaque face à un contreur."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -4038,8 +4038,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4047,7 +4047,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Pass & Peel Back to 3m",
+          "label": "Réception & retrait aux 3 m",
           "tokens": [
             {
               "id": "oh",
@@ -4127,7 +4127,7 @@
         },
         {
           "id": "f2",
-          "label": "Approach & Attack",
+          "label": "Élan & attaque",
           "tokens": [
             {
               "id": "oh",
@@ -4208,25 +4208,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 4: Attacking (Incoming)"
+    "sourceChapter": "Ch. 4 : L'attaque (Incoming)"
   },
   {
     "id": "ex-spike-quick-middle-combo",
-    "title": "Serve-Receive with Quick Middle & 3-Option Attack (Or)",
-    "summary": "Develops 1-tempo quick middle timing alongside outside and opposite options to stress opposing blockers.",
-    "instructions": "1. Line up 3 passers, 1 setter, and 3 front-row attackers (OH, MB, OPP) against live servers and 2 blockers.\n2. On any 3-point pass, the Middle Blocker must be in the air as the ball hits the setter's hands (quick 1-tempo in front or gap).\n3. Setter feeds MB on 50% of 3-point passes and pushes fast tempo to OH/OPP on the other 50%.\n4. Track team side-out percentage across 15 serves.",
+    "title": "Réception avec 1er temps central & attaque à 3 options (Or)",
+    "summary": "Développe le timing du 1er temps central (fixe) associé aux attaques ailes rapides pour mettre sous pression le contre adverse.",
+    "instructions": "1. Aligne 3 réceptionneurs, 1 passeur et 3 attaquants avant (R4, Central, Pointu) face à des serveurs réels et 2 contreurs.\n2. Sur toute réception à 3 points, le central doit déjà être en l'air quand le ballon touche les mains du passeur (1er temps devant ou décalé).\n3. Le passeur sert le central sur 50 % des réceptions parfaites et accélère vers les ailes sur les autres 50 %.\n4. Mesure le pourcentage de side-out collectif sur 15 services.",
     "coachingCues": [
-      "MB: transition off the net to 3m line fast, be available on EVERY playable pass.",
-      "Hand up early and snap the wrist fast on the 1-tempo — hit the gaps left or right of the opposing MB.",
-      "Pin hitters: keep spacing wide to stretch the opponent's double block."
+      "Central : dégage vite aux 3 m et sois disponible sur CHAQUE réception jouable.",
+      "Main haute tôt et coup de poignet vif sur le 1er temps — vise les espaces à gauche ou droite du central adverse.",
+      "Ailiers : écartez-vous bien vers les mires pour étirer le double contre."
     ],
     "commonMistakes": [
-      "MB jumping too late (when the set is already in the air).",
-      "MB drifting directly in front of the setter and jamming the setting space."
+      "Central qui saute trop tard (quand la passe est déjà partie).",
+      "Central qui dérive droit devant le passeur et lui coupe sa zone de passe."
     ],
     "variations": {
-      "easierForBronze": "Run middle attack off a coach toss (no serve) with a medium 2-tempo set.",
-      "harderForOr": "Add a back-row Zone 6 pipe as a 4th attacking option on perfect passes."
+      "easierForBronze": "Travaille l'attaque au centre sur lancer du coach (sans service) avec une passe semi-rapide (2e temps).",
+      "harderForOr": "Ajoute le pipe en zone 6 comme 4e option offensive sur réception parfaite."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -4244,8 +4244,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4253,7 +4253,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3-Option Quick Offense",
+          "label": "Attaque rapide à 3 options",
           "tokens": [
             {
               "id": "s",
@@ -4381,25 +4381,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 10: Serve Receive With Quick Attack"
+    "sourceChapter": "Ch. 10 : Réception avec attaque rapide"
   },
   {
     "id": "ex-spike-out-of-system-highball",
-    "title": "Out-of-System High-Ball Hitting & Tooling the Block",
-    "summary": "Teaches hitters how to score or stay aggressive without making unforced errors on imperfect, high out-of-system sets.",
-    "instructions": "1. Coach tosses an intentionally messy first ball (deep or wide) -> Non-setter bump-sets a high ball 2m off the net to Zone 4 or Zone 2.\n2. Two blockers set a strong closed block at the pin.\n3. Hitter waits patiently behind the 3m line, tracks the ball late, and chooses: (a) high wipe off the blocker's outside hand, (b) sharp high-seam swing, or (c) deep roll-shot to Zone 1/5.\n4. Scoring: +2 for kill/tool, +1 for forcing an out-of-system dig, -2 for hitting into the net or out of bounds.",
+    "title": "Attaque balle haute hors système & jeu sur le contre (block-out)",
+    "summary": "Apprend aux attaquants à marquer ou rester dangereux sans faute directe sur des passes hautes imparfaites hors système.",
+    "instructions": "1. Le coach envoie volontairement un premier ballon difficile (profond ou excentré) → un non-passeur fait une passe haute en manchette à 2 m du filet vers la zone 4 ou 2.\n2. Deux contreurs forment un double contre bien fermé à l'aile.\n3. L'attaquant patiente derrière les 3 m, lit tardivement et choisit : (a) block-out haut sur la main extérieure, (b) frappe haute dans l'intervalle, ou (c) balle roulée profonde en zone 1/5.\n4. Score : +2 pour point/block-out, +1 pour défense adverse difficile, -2 pour faute filet ou dehors.",
     "coachingCues": [
-      "Wait! Don't start your approach until the high ball begins descending.",
-      "Aim for the blocker's OUTSIDE hand when tight — swing high, never down into the chest.",
-      "A smart recycled shot keeps the rally alive; unforced errors gift points."
+      "Patiente ! Ne lance ton élan que lorsque la balle haute commence à redescendre.",
+      "Vise la main EXTÉRIEURE du contreur quand c'est serré — frappe haut, jamais dans le torse.",
+      "Un recyclage intelligent maintient l'échange ; une faute directe offre le point."
     ],
     "commonMistakes": [
-      "Swinging blindly into a closed double block.",
-      "Approaching too early and getting jammed underneath the ball."
+      "Frapper tête baissée dans un double contre fermé.",
+      "Partir trop tôt et se retrouver coincé sous le ballon."
     ],
     "variations": {
-      "easierForBronze": "Single blocker only; reward any clean over-the-net topspin attack into the court.",
-      "harderForOr": "Play out the full rally 6v6 whenever the opponent digs the out-of-system attack."
+      "easierForBronze": "Contreur unique seulement ; récompense toute attaque liftée propre dans le terrain.",
+      "harderForOr": "Poursuis l'échange en 6 vs 6 réel dès que la défense adverse remonte la balle."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -4416,8 +4416,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4425,7 +4425,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Bump-Set High -> Tool / Recycle",
+          "label": "Passe haute manchette → Block-out / Recyclage",
           "tokens": [
             {
               "id": "l",
@@ -4520,25 +4520,25 @@
       ]
     },
     "sourceBook": "Thinking Volleyball (Mike Hebert) & Volleyball Coaching Bible Vol. II",
-    "sourceChapter": "Ch. 4 & 6: Honing Vital Skills & Offensive Blueprint"
+    "sourceChapter": "Ch. 4 & 6 : Compétences clés & plan offensif"
   },
   {
     "id": "ex-spike-backrow-pipe",
-    "title": "Back-Row Attack (Zone 6 Pipe & Zone 1 Bic/D-Ball)",
-    "summary": "Introduces safe, powerful 3m-line takeoff mechanics for back-row attackers to add a fourth offensive dimension.",
-    "instructions": "1. Place a line of attackers behind the 3m line in Zone 6 (and optionally Zone 1).\n2. Setter delivers a medium-high ball 1.5m behind the 3m line.\n3. Attacker approaches cleanly behind the line, takes off BEFORE the 3m line, broad-jumps slightly forward into the court while contacting high with strong topspin, and lands safely inside the 3m zone.\n4. Progress from no block to live single blocker.",
+    "title": "Attaque ligne arrière (Pipe zone 6 & zone 1)",
+    "summary": "Introduit une mécanique d'impulsion sûre et puissante derrière la ligne des 3 m pour ajouter une 4e dimension offensive.",
+    "instructions": "1. Place une file d'attaquants derrière la ligne des 3 m en zone 6 (et optionnellement en zone 1).\n2. Le passeur délivre une passe semi-haute à 1,5 m derrière les 3 m.\n3. L'attaquant prend son élan derrière la ligne, décolle AVANT les 3 m, se projette légèrement vers l'avant en frappant haut avec un fort lift, et atterrit en sécurité dans la zone avant.\n4. Progresse sans contre puis face à un contreur individuel.",
     "coachingCues": [
-      "Check your takeoff foot — stay 15 cm behind the 3m line to avoid foot faults.",
-      "Snap wrist aggressively for topspin so the ball dives sharply inside the back endline.",
-      "Contact in front of the head with full arm reach."
+      "Surveille ton pied d'appel : reste 15 cm derrière la ligne des 3 m pour éviter la faute.",
+      "Casse le poignet fort pour donner du lift et faire plonger le ballon avant la ligne de fond.",
+      "Contact devant la tête avec extension complète du bras."
     ],
     "commonMistakes": [
-      "Stepping on the 3m line during takeoff.",
-      "Hitting flat with no topspin, sailing long past the endline."
+      "Mordre la ligne des 3 m à l'impulsion.",
+      "Frapper à plat sans lift et sortir long derrière la ligne de fond."
     ],
     "variations": {
-      "easierForBronze": "Practice standing topspin downballs from behind the 3m line before adding a jump.",
-      "harderForOr": "Combine with front-row quick MB decoy to open a clean seam down the middle."
+      "easierForBronze": "Travaille d'abord des frappes liftées pieds au sol derrière les 3 m avant d'ajouter le saut.",
+      "harderForOr": "Combine avec un appel 1er temps du central devant pour ouvrir un boulevard au milieu."
     },
     "phase": "technical",
     "targetSkills": [
@@ -4554,8 +4554,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "10 volleyballs",
-      "Ball cart"
+      "10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4563,7 +4563,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Zone 6 Pipe Takeoff Behind 3m",
+          "label": "Impulsion Pipe zone 6 derrière les 3 m",
           "tokens": [
             {
               "id": "p6",
@@ -4661,26 +4661,26 @@
       ]
     },
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP)",
-    "sourceChapter": "Ch. 3: Offensive Technical Skills (Back-Row Attack)"
+    "sourceChapter": "Ch. 3 : Technique offensive (attaque 2e ligne)"
   },
   {
     "id": "ex-block-hand-position-penetration",
-    "title": "Blocking Hand Penetration & Eye Sequence (Bronze/Silver)",
-    "summary": "Teaches safe net spacing, big spread fingers penetrating over the tape, sealed shoulders, and the ball–setter–ball–hitter visual sequence.",
-    "instructions": "1. Stage 1 (5 min): Pair players across the net. One holds a ball just above the tape while the blocker jumps straight up (no broad jump), presses big spread hands OVER the net, and turns outside hand slightly inward to funnel the ball back into the court.\n2. Stage 2 (5 min): Visual Response — Coach tosses to a setter who sets Zone 4 or Zone 2. Blockers practice the 4-part eye sequence: Pass -> Setter -> Set trajectory -> Hitter's shoulder, then close with a shuffle or crossover step.\n3. Stage 3 (5 min): Jump and penetrate on coach's slapped ball at the pins without touching the net.",
+    "title": "Pénétration des mains au contre & séquence visuelle (Bronze/Silver)",
+    "summary": "Enseigne le bon espacement au filet, les doigts écartés qui pénètrent par-dessus la bande, les épaules verrouillées et la lecture ballon–passeur–ballon–attaquant.",
+    "instructions": "1. Phase 1 (5 min) : En duos face au filet. L'un tient un ballon juste au-dessus de la bande tandis que le contreur saute à la verticale, pousse ses deux mains fermes et écartées PAR-DESSUS le filet et oriente la main extérieure vers l'intérieur du terrain.\n2. Phase 2 (5 min, réponse visuelle) : Le coach lance au passeur qui distribue zone 4 ou zone 2. Les contreurs enchaînent la séquence des yeux : Réception → Passeur → Trajectoire de passe → Épaule de l'attaquant, puis ferment en pas chassés ou croisés.\n3. Phase 3 (5 min) : Saute et pénètre sur balles claquées par le coach aux ailes sans toucher le filet.",
     "coachingCues": [
-      "Start with elbows bent and hands high at forehead level — NEVER drop hands to your waist before jumping.",
-      "Press over the net (penetrate), don't just reach straight up.",
-      "Eyes: Ball -> Setter -> Ball -> Hitter's attacking shoulder."
+      "Pars coudes fléchis et mains hautes au niveau du front — ne baisse JAMAIS les mains à la taille avant de sauter.",
+      "Pousse par-dessus le filet (pénétration), ne te contente pas de tendre vers le plafond.",
+      "Yeux : Ballon → Passeur → Ballon → Épaule de l'attaquant."
     ],
     "commonMistakes": [
-      "Swinging arms downward before jumping and hitting the bottom of the net.",
-      "Drifting sideways in mid-air and crashing into your teammate or the net.",
-      "Jumping too early (on the set instead of the hitter's takeoff)."
+      "Balancer les bras vers le bas avant le saut et toucher le bas du filet.",
+      "Dériver sur le côté en l'air et heurter son partenaire ou le filet.",
+      "Sauter trop tôt (sur la passe au lieu du décollage de l'attaquant)."
     ],
     "variations": {
-      "easierForBronze": "Start with coach standing on floor/box holding the ball above the tape so blockers feel exact hand press.",
-      "harderForOr": "Live hitters swinging at 75–100% against a closing double block."
+      "easierForBronze": "Le coach tient le ballon sur un banc/plot au-dessus de la bande pour sentir exactement la pression des mains.",
+      "harderForOr": "Attaquants réels frappant à 75–100 % face à un double contre qui ferme."
     },
     "phase": "technical",
     "targetSkills": [
@@ -4697,8 +4697,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6–10 volleyballs",
-      "Optional coaching box"
+      "6–10 ballons",
+      "Banc/caisson de coaching (optionnel)"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4706,7 +4706,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Eye Sequence & Pin Close",
+          "label": "Séquence visuelle & fermeture aile",
           "tokens": [
             {
               "id": "b4",
@@ -4789,25 +4789,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 5: Blocking (Visual Response & Hand Position)"
+    "sourceChapter": "Ch. 5 : Le contre (réponse visuelle & position des mains)"
   },
   {
     "id": "ex-block-double-close-footwork",
-    "title": "Double-Block Pin Closing & Seam Sealing",
-    "summary": "Develops fast 3-step crossover footwork for Middle Blockers closing cleanly to the outside/opposite pin blocker with zero gap between arms.",
-    "instructions": "1. Place a Pin Blocker at Zone 4, a Middle Blocker at Zone 3, and a Pin Blocker at Zone 2.\n2. Pin blockers set the line (or inside seam per game plan) and hold still as the anchor.\n3. Coach slaps or sets a ball toward Zone 4 or Zone 2 -> Middle executes explosive 3-step crossover (open–cross–plant) to arrive shoulder-to-shoulder with the pin blocker.\n4. Both jump simultaneously with zero gap between inside arms; alternate left and right for 6 reps per MB.",
+    "title": "Fermeture du double contre aux ailes & verrouillage de l'intervalle",
+    "summary": "Développe le déplacement croisé explosif en 3 pas du central pour fermer proprement sur le contreur d'aile sans laisser d'espace entre les bras.",
+    "instructions": "1. Place un contreur d'aile en zone 4, un central en zone 3 et un contreur d'aile en zone 2.\n2. Les contreurs d'aile fixent la ligne (ou l'angle défini par le plan de jeu) et restent stables comme point d'ancrage.\n3. Le coach claque ou passe vers la zone 4 ou 2 → le central exécute un 3 pas croisé explosif (ouvre–croise–bloque) pour arriver épaule contre épaule avec l'ailier.\n4. Les deux sautent ensemble avec zéro espace entre les bras intérieurs ; alterne gauche et droite sur 6 répétitions par central.",
     "coachingCues": [
-      "Pin blocker sets the position — Middle closes ALL THE WAY to the pin.",
-      "Plant the outside foot hard to stop sideways drift before jumping vertically.",
-      "Seal the seam: inside thumbs close together, outside hand angled back into court."
+      "Le contreur d'aile fixe le repère : le central ferme JUSQU'AU BOUT contre lui.",
+      "Bloque fort le pied extérieur pour stopper la dérive latérale avant de sauter à la verticale.",
+      "Ferme le trou : pouces intérieurs rapprochés, main extérieure ramenée vers l'intérieur du terrain."
     ],
     "commonMistakes": [
-      "Pin blocker drifting inward and leaving the sideline wide open.",
-      "Middle jumping while still moving sideways, causing collisions and net faults."
+      "Contreur d'aile qui glisse vers l'intérieur et laisse toute la ligne ouverte.",
+      "Central qui saute encore en mouvement latéral, provoquant collisions et fautes de filet."
     ],
     "variations": {
-      "easierForBronze": "Use a 2-step side shuffle without a live hitter; focus on clean vertical landing.",
-      "harderForOr": "Add a live setter running fast-tempo pin sets plus a quick middle decoy to test read-blocking speed."
+      "easierForBronze": "Déplacement en 2 pas chassés sans attaquant réel ; focus sur l'atterrissage vertical propre.",
+      "harderForOr": "Ajoute un passeur réel jouant rapide aux ailes plus un leurre central pour tester la vitesse de lecture."
     },
     "phase": "technical",
     "targetSkills": [
@@ -4823,8 +4823,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "10 volleyballs",
-      "Ball cart"
+      "10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -4832,7 +4832,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "MB 3-Step Crossover to Pin",
+          "label": "3 pas croisé du central vers l'aile",
           "tokens": [
             {
               "id": "b4",
@@ -4898,7 +4898,7 @@
         },
         {
           "id": "f2",
-          "label": "Sealed Double Block",
+          "label": "Double contre fermé",
           "tokens": [
             {
               "id": "b4",
@@ -4967,25 +4967,25 @@
       ]
     },
     "sourceBook": "Volleyball Drills (Christian Kröger) & AVCA Skills & Drills",
-    "sourceChapter": "Kapitel 5: Block (5.5–5.9) & Ch. 5: Blocking"
+    "sourceChapter": "Chapitre 5 : Contre (5.5–5.9) & Ch. 5 : Blocking"
   },
   {
     "id": "ex-block-transition-counterattack",
-    "title": "Block–Transition–Counterattack (Two-Ball Sequence)",
-    "summary": "Trains front-row blockers to land from a block, immediately peel off the net to their hitting approach, and score on counterattack.",
-    "instructions": "1. Set up 3 front-row blockers + Setter + 2 backcourt defenders on Side A.\n2. Ball 1: Coach hits a live attack against Side A's double block (or tips behind the block).\n3. Immediately after landing, blockers turn and sprint off the net to their attacking approach spots (Zone 4, Zone 3, Zone 2).\n4. Ball 2: Coach tosses a free ball/dig to Side A's defenders -> Setter distributes to one of the transitioning blockers for a full counterattack swing.",
+    "title": "Contre–Transition–Contre-attaque (séquence 2 ballons)",
+    "summary": "Entraîne les contreurs avant à enchaîner l'atterrissage du contre, le dégagement rapide aux 3 m et la conclusion en contre-attaque.",
+    "instructions": "1. Place 3 contreurs avant + Passeur + 2 défenseurs arrière côté A.\n2. Ballon 1 : Le coach frappe une attaque réelle sur le double contre côté A (ou feinte derrière le contre).\n3. Dès l'atterrissage, les contreurs pivotent et sprintent hors du filet vers leurs postes d'élan (zones 4, 3, 2).\n4. Ballon 2 : Le coach lance une balle gratuite/défense aux arrières côté A → le passeur distribue vers un contreur qui s'est dégagé pour une contre-attaque complète.",
     "coachingCues": [
-      "Open up toward the court as you land — NEVER backpedal slowly.",
-      "Sprint to the 3m line fast so you're available before the setter touches the ball.",
-      "Shout 'FREE!' or 'TRANSITION!' to trigger the whole front row together."
+      "Ouvre-toi face au terrain dès l'atterrissage — ne recule JAMAIS lentement à reculons.",
+      "Sprinte aux 3 m rapidement pour être disponible avant que le passeur ne touche le ballon.",
+      "Crie « FREE ! » ou « TRANSITION ! » pour déclencher toute la ligne avant en même temps."
     ],
     "commonMistakes": [
-      "Blockers lingering near the net watching the defense dig, leaving the setter with no hitting options.",
-      "Middle blocker forgetting to pull off for the quick counterattack."
+      "Rester planté au filet à regarder la défense jouer, laissant le passeur sans solution.",
+      "Central qui oublie de se dégager pour proposer le 1er temps de contre-attaque."
     ],
     "variations": {
-      "easierForBronze": "Run with just 1 pin blocker + setter + 1 defender so the peel-off path is super clear.",
-      "harderForOr": "Live 6v6 rally where Side A only scores if they kill the transition ball after a block touch."
+      "easierForBronze": "Travaille avec 1 contreur d'aile + passeur + 1 défenseur pour que le trajet de retrait soit limpide.",
+      "harderForOr": "Échange 6 vs 6 complet où l'équipe A ne marque que si elle conclut la contre-attaque après une touche au contre."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -5003,8 +5003,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5012,7 +5012,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Step 1: Block at Net",
+          "label": "Étape 1 : Contre au filet",
           "tokens": [
             {
               "id": "oh",
@@ -5082,7 +5082,7 @@
         },
         {
           "id": "f2",
-          "label": "Step 2: Peel Off & Counterattack",
+          "label": "Étape 2 : Retrait & contre-attaque",
           "tokens": [
             {
               "id": "oh",
@@ -5189,25 +5189,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 5 & 9: Block–Counterattack & Transitioning"
+    "sourceChapter": "Ch. 5 & 9 : Contre–Contre-attaque & Transition"
   },
   {
     "id": "ex-block-joust-softblock",
-    "title": "Tight-Pass Joust & Controlled Soft-Block",
-    "summary": "Teaches front-row players how to win 50/50 tight balls above the net with strong two-hand presses and angle soft-blocks back to their own court.",
-    "instructions": "1. Pair players across the net in 3 stations (Zones 4, 3, 2).\n2. Coach tosses a ball tightly along the top of the net tape.\n3. Both players jump simultaneously with strong, spread two-hand posture (no slapping with one hand!) and push firmly through the ball to win the joust.\n4. Second half (5 min): One player hits controlled high shots off the blocker's fingertips; blocker practices slight backward wrist angle ('soft-block') to pop the ball high for their own backcourt defense.",
+    "title": "Duel au filet (ballon serré) & contre amorti contrôlé",
+    "summary": "Apprend aux joueurs avant à gagner les duels 50/50 sur la bande à deux mains fortes et à orienter des contres amortis vers leur propre défense.",
+    "instructions": "1. Forme des duos face au filet sur 3 ateliers (zones 4, 3, 2).\n2. Le coach lance un ballon juste au-dessus de la bande du filet.\n3. Les deux joueurs sautent ensemble avec deux mains fortes et écartées (jamais de claque à une main !) et poussent fermement à travers le ballon pour gagner le duel.\n4. Deuxième moitié (5 min) : Un joueur frappe des balles hautes contrôlées sur le bout des doigts du contreur ; celui-ci incline légèrement les poignets en arrière (« soft-block ») pour faire monter le ballon haut vers sa défense.",
     "coachingCues": [
-      "Two strong hands on every tight ball — never swing one hand blindly into the net.",
-      "Win the joust by being the SECOND player to push cleanly at peak height.",
-      "On a soft-block, keep hands high and absorb upward so your libero can dig easily."
+      "Deux mains solides sur chaque ballon serré — jamais un coup de main à l'aveugle dans le filet.",
+      "Gagne le duel en étant le DEUXIÈME à pousser fermement au point culminant.",
+      "Sur contre amorti, garde les mains hautes et renvoie vers le haut pour faciliter la défense."
     ],
     "commonMistakes": [
-      "Reaching across the net before the opponent has attacked.",
-      "Swinging arms through the net tape for a net violation."
+      "Passer les mains par-dessus le filet avant que l'adversaire n'ait attaqué.",
+      "Laisser tomber les bras dans la bande et faire faute de filet."
     ],
     "variations": {
-      "easierForBronze": "Toss slightly to one side so players practice timing clean 2-hand net touches without body contact.",
-      "harderForOr": "Live 3v3 mini-rallies starting from a tight overpass toss."
+      "easierForBronze": "Lance légèrement d'un côté pour travailler le timing à deux mains sans contact physique.",
+      "harderForOr": "Mini-échanges 3 vs 3 réels démarrant sur un lancer serré au-dessus du filet."
     },
     "phase": "technical",
     "targetSkills": [
@@ -5223,7 +5223,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6 volleyballs"
+      "6 ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5231,7 +5231,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3-Station Net Joust & Soft-Block",
+          "label": "3 ateliers duel au filet & contre amorti",
           "tokens": [
             {
               "id": "a1",
@@ -5309,25 +5309,25 @@
       ]
     },
     "sourceBook": "Volleyball: Steps to Success (Becky Schmidt)",
-    "sourceChapter": "Step 5: Blocking"
+    "sourceChapter": "Étape 5 : Le contre"
   },
   {
     "id": "ex-block-channel-defense",
-    "title": "Block-Defense Channeling (Block Line, Dig Cross)",
-    "summary": "Synchronizes the block with backcourt defenders so blockers take away one clear lane and defenders own the remaining open seams.",
-    "instructions": "1. Defense side: 2 blockers (Zone 4/3) + 3 backcourt defenders (Zones 5, 6, 1).\n2. Offense side: Setter + Outside hitter hitting from Zone 4.\n3. Game Plan Rule: Blockers line up outside hand on the ball to seal the LINE completely. Backcourt defenders position around the block shadow — Zone 5 digs sharp cross, Zone 6 owns deep seam/deep line, Zone 1 covers off-speed/deep cross.\n4. Score 1 point for every clean dig that turns into a controlled transition set.",
+    "title": "Coordination contre–défense (fermer ligne, défendre diagonale)",
+    "summary": "Synchronise le contre avec les défenseurs arrière pour fermer un couloir précis et laisser la défense couvrir les angles ouverts.",
+    "instructions": "1. Côté défense : 2 contreurs (zones 4/3) + 3 défenseurs arrière (zones 5, 6, 1).\n2. Côté attaque : Passeur + Attaquant frappant depuis la zone 4.\n3. Consigne tactique : les contreurs alignent la main extérieure sur le ballon pour fermer totalement la LIGNE. Les défenseurs se placent hors de l'ombre du contre : zone 5 défend la diagonale franche, zone 6 couvre le fond/couloir central, zone 1 couvre la balle placée/diagonale longue.\n4. 1 point par défense propre suivie d'une passe de transition contrôlée.",
     "coachingCues": [
-      "Defenders: 'Look AROUND the block, never hide behind it!'",
-      "Off-blocker (Zone 2) drops off the net to the 3m line to dig tips and sharp cuts.",
-      "Blockers must hold their assigned lane so defenders can trust them."
+      "Défenseurs : « Regarde AUTOUR du contre, ne te cache jamais derrière ! »",
+      "Le joueur non-contreur (zone 2) décroche aux 3 m pour défendre les feintes et petites diagonales.",
+      "Les contreurs doivent tenir leur zone assignée pour que la défense puisse leur faire confiance."
     ],
     "commonMistakes": [
-      "Blocker jumping late and opening a huge seam right down the line.",
-      "Defenders standing in the block's shadow where no ball can reach them."
+      "Contreur qui saute en retard et ouvre un boulevard le long de la ligne.",
+      "Défenseurs plantés dans l'ombre du contre où aucun ballon ne passe."
     ],
     "variations": {
-      "easierForBronze": "Use a single pin blocker holding line + 3 defenders reading cross-court hits.",
-      "harderForOr": "Alternate calls between 'Take Line' and 'Take Cross' on every rally."
+      "easierForBronze": "Contreur unique tenant la ligne + 3 défenseurs lisant les attaques croisées.",
+      "harderForOr": "Alterne la consigne « Ferme ligne » et « Ferme diagonale » à chaque échange."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -5344,8 +5344,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5353,7 +5353,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Block Line -> Funnel to Defenders",
+          "label": "Contre ferme ligne → Canalisation vers défenseurs",
           "tokens": [
             {
               "id": "b2",
@@ -5472,25 +5472,25 @@
       ]
     },
     "sourceBook": "Thinking Volleyball (Mike Hebert) & Coaching Volleyball Technical and Tactical Skills",
-    "sourceChapter": "Ch. 5: Team Defense & Ch. 6: Defensive Tactical Skills"
+    "sourceChapter": "Ch. 5 : Défense collective & Ch. 6 : Tactique défensive"
   },
   {
     "id": "ex-def-dig-tip-chase",
-    "title": "Dig, Tip, Chase (3-Ball Defensive Pursuit)",
-    "summary": "High-energy individual defensive drill combining hard-driven digging, quick sprint for a short tip, and emergency deep-ball chase.",
-    "instructions": "1. Defender starts in Zone 5 (or Zone 1); Coach stands at the opposite/same net with balls; Shagger collects.\n2. Ball 1 (DIG): Coach hits a hard driven ball right at the defender -> dig high to center court.\n3. Ball 2 (TIP): Immediately toss a soft tip just behind the 3m line -> defender sprints forward, stays low, and pops it high.\n4. Ball 3 (CHASE): Coach tosses a high deep ball toward the corner -> defender sprints back, turns hips, and sends a high playable rescue ball back into the court. Rotate every 3-ball set.",
+    "title": "Défense, Feinte, Poursuite (séquence 3 ballons)",
+    "summary": "Exercice défensif individuel très rythmé combinant défense sur frappe forte, sprint avant sur feinte courte et poursuite d'urgence en fond de court.",
+    "instructions": "1. Un défenseur démarre en zone 5 (ou 1) ; le coach se place au filet avec ballons ; un ramasseur collecte.\n2. Ballon 1 (FRAPPE) : Le coach frappe une balle tendue sur le défenseur → défense haute vers le centre du terrain.\n3. Ballon 2 (FEINTE) : Lancer immédiat d'une feinte juste derrière les 3 m → le défenseur sprinte vers l'avant, reste bas et remonte haut.\n4. Ballon 3 (POURSUITE) : Le coach lobe profond dans le coin → sprint arrière, rotation des hanches et sauvetage haut jouable vers le terrain. Rotation toutes les séries de 3 ballons.",
     "coachingCues": [
-      "Stay low on the dig — absorb hard pace with soft, angled forearms.",
-      "NEVER give up on Ball 3 — hustle builds defensive culture.",
-      "Call 'BALL!' and keep your chin down toward the ball on every contact."
+      "Reste bas sur la frappe forte : absorbe la vitesse avec des avant-bras souples et inclinés.",
+      "Ne lâche JAMAIS le ballon 3 : l'abnégation forge la culture défensive.",
+      "Annonce « J'AI ! » et garde le menton orienté vers le ballon sur chaque touche."
     ],
     "commonMistakes": [
-      "Standing straight up immediately after digging Ball 1.",
-      "Swinging wildly at the short tip instead of scooping it high."
+      "Se relever tout droit immédiatement après avoir défendu le ballon 1.",
+      "Frapper sauvagement la feinte courte au lieu de la soulever haut."
     ],
     "variations": {
-      "easierForBronze": "Use soft coach tosses for all 3 balls with slightly slower pacing.",
-      "harderForOr": "Require defender to transition into a back-row attack after digging Ball 3."
+      "easierForBronze": "Lancers doux du coach sur les 3 ballons avec un rythme légèrement plus posé.",
+      "harderForOr": "Le défenseur doit enchaîner sur une attaque 2e ligne après avoir sauvé le ballon 3."
     },
     "phase": "technical",
     "targetSkills": [
@@ -5507,8 +5507,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5516,7 +5516,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Ball 1: Hard Dig -> Ball 2: Short Tip",
+          "label": "Ballon 1 : Défense forte → Ballon 2 : Feinte courte",
           "tokens": [
             {
               "id": "d1",
@@ -5603,7 +5603,7 @@
         },
         {
           "id": "f2",
-          "label": "Ball 3: Deep Corner Chase",
+          "label": "Ballon 3 : Poursuite coin profond",
           "tokens": [
             {
               "id": "d1",
@@ -5679,25 +5679,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 6: Digging (Dig, Tip, Chase)"
+    "sourceChapter": "Ch. 6 : Défense basse (Dig, Tip, Chase)"
   },
   {
     "id": "ex-def-triangle-base-read",
-    "title": "Triangle Base-to-Read Defensive Posture",
-    "summary": "Drills the exact defensive rhythm of Base -> Read -> Move -> Stop -> Dig across all 3 backcourt defenders simultaneously.",
-    "instructions": "1. Place 3 defenders in backcourt base (Zones 5, 6, 1) and 3 hitters/tossers across the net (Zones 4, 3, 2).\n2. Ball is passed between the 3 opposing hitters; as the ball moves left/center/right, the 3 defenders shift together as a connected triangle.\n3. When the hitter swings (or tips), all 3 defenders freeze in a low split-step at contact, read the shoulder, dig high to center court, and reset to base.\n4. Run 60-second defensive shifts, then rotate fresh defenders in.",
+    "title": "Posture défensive en triangle : Base → Lecture → Arrêt",
+    "summary": "Travaille le rythme défensif exact Base → Lecture → Déplacement → Arrêt → Défense pour les 3 défenseurs arrière simultanément.",
+    "instructions": "1. Place 3 défenseurs en base arrière (zones 5, 6, 1) et 3 attaquants/lanceurs de l'autre côté (zones 4, 3, 2).\n2. Le ballon circule entre les 3 attaquants adverses ; au fur et à mesure que le ballon va à gauche, au centre ou à droite, les 3 défenseurs coulissent ensemble en triangle.\n3. Quand l'attaquant frappe (ou feinte), les 3 défenseurs se figent en split-step bas au contact, lisent l'épaule, défendent haut vers le centre et reviennent en base.\n4. Passages défensifs de 60 secondes puis rotation de 3 nouveaux défenseurs.",
     "coachingCues": [
-      "Move while the ball is in the air; be STOPPED and LOW at hitter contact.",
-      "Heels off the floor, weight on the balls of your feet, forearms out in front.",
-      "Talk constantly: 'OUTSIDE!', 'MIDDLE!', 'TIP!'"
+      "Déplace-toi pendant que le ballon est en l'air ; sois ARRÊTÉ et BAS à l'impact.",
+      "Talons décollés, poids sur l'avant des pieds, avant-bras prêts devant soi.",
+      "Parle sans arrêt : « AILE ! », « CENTRE ! », « FEINTE ! »"
     ],
     "commonMistakes": [
-      "Still running when the attacker strikes the ball (getting wrong-footed).",
-      "Defenders drifting too close together and leaving deep corners empty."
+      "Être encore en train de courir au moment de la frappe (pris à contre-pied).",
+      "Se regrouper trop au centre et abandonner les coins profonds."
     ],
     "variations": {
-      "easierForBronze": "Coach holds the ball at Zone 4/3/2 and tosses/slaps slow downballs so defenders master the triangle shift.",
-      "harderForOr": "Add live setter + 3 hitters running full-speed offense while defenders play out the dig to a counterattack."
+      "easierForBronze": "Le coach tient le ballon en zones 4/3/2 et envoie des balles lentes pour ancrer le coulissement du triangle.",
+      "harderForOr": "Ajoute un passeur réel et 3 attaquants à vitesse de match avec enchaînement défense → contre-attaque."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -5714,8 +5714,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "10 volleyballs",
-      "Ball cart"
+      "10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5723,7 +5723,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Shift Triangle to Zone 4 Attack",
+          "label": "Coulissement du triangle sur attaque zone 4",
           "tokens": [
             {
               "id": "d5",
@@ -5830,25 +5830,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 8: Playing Defense (Triangle)"
+    "sourceChapter": "Ch. 8 : Jeu défensif (Triangle)"
   },
   {
     "id": "ex-def-hitters-vs-defense",
-    "title": "Hitters vs. Team Defense (Perimeter & Rotational)",
-    "summary": "Full 6-player team defense simulation against repeated live attacks from Zone 4, Zone 3, and Zone 2.",
-    "instructions": "1. Place a full 6-player defensive unit on Side A (3 blockers + 3 backcourt defenders) and 3 attackers + 1 setter + coach feeder on Side B.\n2. Coach feeds continuous balls to Side B's setter -> attackers hit live against Side A's block & defense.\n3. Side A must dig cleanly and deliver a playable transition set (or complete a controlled counterattack) to earn 1 defensive stop.\n4. Goal: Record 5 clean defensive stops in a row (or 8 out of 12 balls), then switch Offense and Defense.",
+    "title": "Attaquants vs. Défense collective (périmètre & rotation)",
+    "summary": "Simulation complète de défense collective à 6 face à des vagues d'attaques réelles depuis les zones 4, 3 et 2.",
+    "instructions": "1. Place une équipe défensive complète de 6 côté A (3 contreurs + 3 défenseurs arrière) et 3 attaquants + 1 passeur + coach lanceur côté B.\n2. Le coach alimente en continu le passeur côté B → attaques réelles contre le bloc et la défense côté A.\n3. L'équipe A doit défendre proprement et délivrer une passe de transition jouable (ou contre-attaque contrôlée) pour valider 1 stop défensif.\n4. Objectif : réussir 5 stops défensifs d'affilée (ou 8 sur 12 ballons), puis inverser attaque et défense.",
     "coachingCues": [
-      "Blockers: call 'UP!' and close to the pin; off-blocker peels to 3m tip coverage.",
-      "Backcourt: dig high to the middle of the court (~3m line) so everyone can run offense.",
-      "Celebrate great digs — defensive energy is contagious!"
+      "Contreurs : annoncez « HAUT ! » et fermez l'aile ; le non-contreur décroche aux 3 m sur les feintes.",
+      "Arrières : défendez haut vers le centre (~ligne des 3 m) pour ouvrir toutes les options d'attaque.",
+      "Célébrez chaque grosse défense — l'énergie défensive est contagieuse !"
     ],
     "commonMistakes": [
-      "Front-row off-blocker standing still at the net during an attack from the opposite pin.",
-      "Digging straight back over the net as an easy free ball."
+      "Joueur avant non-contreur restant figé au filet lors d'une attaque à l'aile opposée.",
+      "Renvoyer directement la défense chez l'adversaire en balle gratuite."
     ],
     "variations": {
-      "easierForBronze": "Coach hits controlled downballs from a box/standing position instead of full jump attacks.",
-      "harderForOr": "Full live rally after every dig — Defense only earns the point if they win the counterattack rally."
+      "easierForBronze": "Le coach frappe des balles contrôlées pieds au sol ou depuis un banc plutôt que des smashs complets.",
+      "harderForOr": "Échange réel après chaque défense : la défense ne marque que si elle gagne le point en contre-attaque."
     },
     "phase": "tactical",
     "targetSkills": [
@@ -5866,8 +5866,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart"
+      "12 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -5875,7 +5875,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "6-Player Perimeter Defense",
+          "label": "Défense collective en périmètre à 6",
           "tokens": [
             {
               "id": "b4",
@@ -5979,25 +5979,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 8: Playing Defense (Hitters Versus Team Defense)"
+    "sourceChapter": "Ch. 8 : Jeu défensif (Hitters vs. Team Defense)"
   },
   {
     "id": "ex-def-scramble-chaos",
-    "title": "Scramble & Chaos Pursuit (Out-of-System Rescue)",
-    "summary": "Teaches relentless emergency ball pursuit, vocal communication, and turning broken plays into aggressive free/downballs.",
-    "instructions": "1. Put 6 players on Side A; Coach and 2 helpers stand on Side B with a cart of balls.\n2. Coach fires rapid unpredictable balls — deflections off the net tape, deep sideline lobs, short tips, and driven spikes.\n3. Team must keep every ball off the floor using 3 contacts and return a controlled attack/downball over the net.\n4. Bonus point every time a player successfully rescues a ball outside the sidelines and teammates finish with 3 contacts.",
+    "title": "Chaos & sauvetages hors système (poursuite totale)",
+    "summary": "Développe l'acharnement défensif, la communication vocale et la capacité à transformer des balles cassées en renvois agressifs.",
+    "instructions": "1. Place 6 joueurs côté A ; le coach et 2 assistants se tiennent côté B avec un chariot de ballons.\n2. Le coach enchaîne des ballons totalement imprévisibles : balles déviées sur la bande, lobs hors touche, feintes courtes et frappes tendues.\n3. L'équipe doit empêcher chaque ballon de toucher le sol, jouer 3 touches et renvoyer une attaque/balle placée contrôlée.\n4. Point bonus à chaque sauvetage réussi en dehors des lignes suivi de 3 touches propres.",
     "coachingCues": [
-      "First touch goes HIGH and IN-BOUNDS — give your teammates a chance.",
-      "Loudest voice owns the ball; never watch a ball drop between two players.",
-      "Better to try and dive than stand and watch."
+      "La première touche part HAUT et DANS LE TERRAIN pour laisser une chance aux coéquipiers.",
+      "La voix la plus forte prend le ballon ; ne jamais regarder un ballon tomber entre deux joueurs.",
+      "Mieux vaut plonger et tenter que rester debout à regarder."
     ],
     "commonMistakes": [
-      "Silently assuming a teammate will get the awkward ball.",
-      "Slapping emergency balls sideways out of bounds instead of high toward center court."
+      "Supposer silencieusement que le voisin va prendre la balle difficile.",
+      "Claquer les balles d'urgence en touche au lieu de les monter vers le centre."
     ],
     "variations": {
-      "easierForBronze": "Allow one bounce on impossible sideline rescues to encourage chasing effort.",
-      "harderForOr": "Immediately slap a second ball the instant they return the first — 10-ball relentless wave!"
+      "easierForBronze": "Autorise un rebond sur les sauvetages lointains hors touche pour encourager l'effort de poursuite.",
+      "harderForOr": "Claque un deuxième ballon dès que l'équipe renvoie le premier — vague infernale de 10 ballons !"
     },
     "phase": "game",
     "targetSkills": [
@@ -6015,8 +6015,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "15 volleyballs",
-      "Ball cart"
+      "15 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6024,7 +6024,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Unpredictable Multi-Ball Scramble",
+          "label": "Sauvetages multi-ballons imprévisibles",
           "tokens": [
             {
               "id": "p1",
@@ -6121,25 +6121,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 6 & 8: Chaos & Scramble"
+    "sourceChapter": "Ch. 6 & 8 : Chaos & Scramble"
   },
   {
     "id": "ex-def-emergency-sprawl-roll",
-    "title": "Controlled Low Dig, Sprawl & Side-Roll Progression",
-    "summary": "Safe, progressive floor-defense mechanics teaching players how to extend their defensive range without bruising knees or elbows.",
-    "instructions": "1. Stage 1 (4 min, no ball): Start from low squat/lunge; practice stepping deep with the outside leg, sliding weight smoothly onto the side of the thigh/hip (never slamming the kneecap!), and rolling back up to feet.\n2. Stage 2 (4 min): Partner rolls or softly tosses balls 1.5m to the left and right -> defender lunges low, digs with one or two hands, executes safe sprawl/roll, and pops right back up.\n3. Stage 3 (4 min): Coach tips short balls at 3m line -> defender executes controlled forward slide/pancake reach.",
+    "title": "Progression défense basse, glissade & roulade latérale en sécurité",
+    "summary": "Mécanique de défense au sol sûre et progressive apprenant à étendre son rayon d'action sans se blesser aux genoux ni aux coudes.",
+    "instructions": "1. Phase 1 (4 min, sans ballon) : Départ accroupi/fente basse ; travaille un grand pas latéral de la jambe extérieure, glisse en douceur sur le côté de la cuisse/hanche (jamais sur la rotule !) et roule pour revenir sur ses pieds.\n2. Phase 2 (4 min) : Un partenaire roule ou lance doucement le ballon à 1,5 m à gauche et à droite → fente basse, touche à une ou deux mains, roulade/glissade propre et relève instantanée.\n3. Phase 3 (4 min) : Le coach feinte court aux 3 m → glissade avant contrôlée ou pancake.",
     "coachingCues": [
-      "Stay low BEFORE you dive — falling from low height never hurts.",
-      "Keep chin tucked and contact the floor on meaty thigh/hip/chest, never knees or point of elbow.",
-      "Bounce straight back up into ready posture immediately."
+      "Descends BAS avant de plonger : tomber de bas ne fait jamais mal.",
+      "Garde le menton rentré et touche le sol avec la cuisse/hanche/poitrine, jamais les rotules ni la pointe du coude.",
+      "Rebondis aussitôt debout en posture d'alerte."
     ],
     "commonMistakes": [
-      "Dropping straight onto the kneecaps from a standing posture.",
-      "Reaching with one arm when two quick steps would allow a balanced two-arm dig."
+      "Se laisser tomber droit sur les genoux depuis une posture debout.",
+      "Tendre un seul bras alors que deux pas rapides permettaient une défense équilibrée à deux bras."
     ],
     "variations": {
-      "easierForBronze": "Keep to low lunge-and-step digs without full floor dives.",
-      "harderForOr": "Rapid left-right-short 6-ball dig gauntlet with live recovery."
+      "easierForBronze": "Limite-toi aux fentes basses et pas latéraux sans plongeon complet au sol.",
+      "harderForOr": "Enchaînement rapide de 6 ballons gauche–droite–court avec relève immédiate."
     },
     "phase": "technical",
     "targetSkills": [
@@ -6155,8 +6155,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8 volleyballs",
-      "Knee pads recommended"
+      "8 ballons",
+      "Genouillères recommandées"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6164,7 +6164,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Low Extension & Recovery Lanes",
+          "label": "Couloirs d'extension basse & relève",
           "tokens": [
             {
               "id": "d1",
@@ -6247,25 +6247,25 @@
       ]
     },
     "sourceBook": "Volleyball: Steps to Success & Kröger Volleyball Drills",
-    "sourceChapter": "Step 6: Digging & Kapitel 6: Feldverteidigung (6.1–6.5)"
+    "sourceChapter": "Étape 6 : Défense & Chapitre 6 : Feldverteidigung (6.1–6.5)"
   },
   {
     "id": "ex-game-team-wash",
-    "title": "Team Wash (Must Win 2-of-2 / Serve + Free Ball)",
-    "summary": "Classic high-intensity 6v6 competitive drill where a team must win BOTH a serve-receive rally and a follow-up free-ball rally to score 1 big point.",
-    "instructions": "1. Full 6v6 setup (perfect for a 12-player section!).\n2. Ball 1 (Serve): Side A serves to Side B -> play full rally to completion.\n3. Ball 2 (Free Ball): Regardless of who won Ball 1, Coach immediately tosses a free ball to the winner of Ball 1 (or the losing side for comeback pressure) -> play rally #2.\n4. Scoring: If the SAME team wins both balls, they score 1 'Wash' point (play to 5 Wash points). If teams split 1–1, it's a 'Wash' (0 points) and teams rotate!",
+    "title": "Wash collectif (gagner 2 ballons sur 2 : Service + Balle gratuite)",
+    "summary": "Jeu compétitif 6 vs 6 de haute intensité où une équipe doit remporter à la fois l'échange sur service ET la balle gratuite suivante pour marquer 1 grand point.",
+    "instructions": "1. Mise en place 6 contre 6 complet (parfait pour une section de 12 joueurs !).\n2. Ballon 1 (Service) : L'équipe A sert sur l'équipe B → échange complet jusqu'au point.\n3. Ballon 2 (Balle gratuite) : Quel que soit le vainqueur du ballon 1, le coach lance aussitôt une balle gratuite au vainqueur du ballon 1 (ou au perdant pour travailler le rebond) → échange n°2.\n4. Score : si la MÊME équipe gagne les deux ballons, elle marque 1 point « Wash » (match en 5 points Wash). En cas de 1–1, c'est un « Wash » (0 point) et les équipes tournent !",
     "coachingCues": [
-      "Zero let-down after winning Ball 1 — Ball 2 is where the point is earned!",
-      "Call 'FREE!' early and transition cleanly off the net on Ball 2.",
-      "Track unforced errors — giving away Ball 2 hurts twice."
+      "Zéro relâchement après avoir gagné le ballon 1 — c'est le ballon 2 qui valide le point !",
+      "Annonce « FREE ! » tôt et dégage vite du filet sur le ballon 2.",
+      "Réduis les fautes directes : donner le ballon 2 coûte double."
     ],
     "commonMistakes": [
-      "Celebrating Ball 1 and getting caught flat-footed on the instant free ball.",
-      "Forgetting to rotate after each wash cycle."
+      "Célébrer le ballon 1 et se faire surprendre pieds plats sur la balle gratuite instantanée.",
+      "Oublier de faire la rotation après chaque cycle de Wash."
     ],
     "variations": {
-      "easierForBronze": "Coach tosses easy free balls for both Ball 1 and Ball 2; award bonus point for every 3-contact rally.",
-      "harderForOr": "3-ball wash (Serve -> Free Ball -> Downball at Libero) — must win 2 of 3 to score."
+      "easierForBronze": "Le coach lance des balles gratuites faciles sur les deux ballons ; bonus pour chaque échange en 3 touches.",
+      "harderForOr": "Wash à 3 ballons (Service → Balle gratuite → Frappe sur libéro) : gagner 2 sur 3 pour marquer."
     },
     "phase": "game",
     "targetSkills": [
@@ -6287,9 +6287,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "Ball cart",
-      "Scoreboard"
+      "12 ballons",
+      "Chariot à ballons",
+      "Tableau de score"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6297,7 +6297,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "6v6 Wash — Ball 1 Serve + Instant Ball 2 Free Ball",
+          "label": "Wash 6 vs 6 — Ballon 1 Service + Ballon 2 Free Ball",
           "tokens": [
             {
               "id": "a1",
@@ -6436,25 +6436,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA) & Thinking Volleyball",
-    "sourceChapter": "Ch. 2: Team Wash & Ch. 2: Running Competitive Practices"
+    "sourceChapter": "Ch. 2 : Team Wash & séances compétitives"
   },
   {
     "id": "ex-game-king-of-court-4v4",
-    "title": "Queen / King of the Court (4v4 Fast-Rotation Game)",
-    "summary": "Fast-paced 4v4 competitive game maximizing touches per player, rapid transition, and smart shot placement with 3 teams of 4 (ideal for 12 players!).",
-    "instructions": "1. Split 12 players into 3 teams of 4 (Team A = Queens/Kings on Side A, Team B = Challengers on Side B, Team C waiting off the endline of Side B).\n2. Challengers enter with a free ball or serve to the Kings -> play live rally.\n3. If Kings win the rally, they earn 1 point and stay on Side A; Team B rotates off and Team C sprints right onto Side B.\n4. If Challengers win, they sprint under the net to become the new Kings (0 pts yet) while Team A rotates to the waiting line. First team to 7 King points wins!",
+    "title": "Reine / Roi du terrain (jeu 4 vs 4 à rotation rapide)",
+    "summary": "Jeu 4 vs 4 très rythmé maximisant les touches par joueur, la transition rapide et l'intelligence de placement avec 3 équipes de 4 (idéal pour 12 joueurs !).",
+    "instructions": "1. Répartis les 12 joueurs en 3 équipes de 4 (Équipe A = Rois côté A, Équipe B = Challengers côté B, Équipe C prête derrière la ligne de fond B).\n2. Les Challengers lancent l'échange par une balle gratuite ou un service vers les Rois → échange réel.\n3. Si les Rois gagnent, ils marquent 1 point et restent côté A ; l'équipe B sort et l'équipe C sprinte immédiatement côté B.\n4. Si les Challengers gagnent, ils passent sous le filet pour devenir les nouveaux Rois (0 pt pour l'instant) tandis que A part en attente. Première équipe à 7 points Roi gagne !",
     "coachingCues": [
-      "Sprint onto the court ready — zero wasted seconds between rallies!",
-      "Communicate who takes the middle seam in a 4-player diamond.",
-      "Every team MUST use 3 contacts to qualify for a King point."
+      "Entre en sprint prêt à jouer — zéro seconde perdue entre deux échanges !",
+      "Communique qui prend le couloir central dans un losange à 4.",
+      "3 touches obligatoires pour valider un point de Roi."
     ],
     "commonMistakes": [
-      "Waiting line chatting instead of being ready at the sideline to sprint in.",
-      "Sending over 1-contact panicked balls instead of setting up attacks."
+      "Bavarder en file d'attente au lieu d'être prêt sur la touche à sprinter.",
+      "Renvoyer en 1 touche par panique au lieu de construire une attaque."
     ],
     "variations": {
-      "easierForBronze": "Challengers enter with an easy high toss from the 3m line; all 4 players rotate setting.",
-      "harderForOr": "Challengers must win 2 consecutive rallies (Serve-Receive + Free Ball) to dethrone the Kings."
+      "easierForBronze": "Entrée par lancer haut facile depuis les 3 m ; les 4 joueurs tournent à la passe.",
+      "harderForOr": "Les Challengers doivent gagner 2 échanges consécutifs (Réception + Balle gratuite) pour détrôner les Rois."
     },
     "phase": "game",
     "targetSkills": [
@@ -6474,8 +6474,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6–10 volleyballs",
-      "Ball cart"
+      "6–10 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6483,7 +6483,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "3 Teams of 4 — King of the Court",
+          "label": "3 équipes de 4 — Roi du terrain",
           "tokens": [
             {
               "id": "k1",
@@ -6618,25 +6618,25 @@
       ]
     },
     "sourceBook": "Volleyball Drills (Christian Kröger) & Coaching Youth Volleyball",
-    "sourceChapter": "Kapitel 7: Basisspiele (4 vs. 4)"
+    "sourceChapter": "Chapitre 7 : Jeux de base (4 contre 4)"
   },
   {
     "id": "ex-game-3-to-5-point-sideout",
-    "title": "Side-Out Rotation Game (3-to-5 Point Runs)",
-    "summary": "Game-realistic 6v6 scoring format emphasizing first-ball side-out efficiency and breaking serve-receive slumps across all 6 rotations.",
-    "instructions": "1. Full 6v6 match play with regular rotations.\n2. Receiving team starts in Rotation 1 and must score 3 side-outs (or 3 points total) before rotating to Rotation 2.\n3. Serving team earns bonus points for scoring 2+ consecutive points on serve (break-point streak).\n4. Coach tracks which specific rotation gives each team trouble so it becomes next week's training focus!",
+    "title": "Jeu de rotation Side-Out (séries de 3 à 5 points)",
+    "summary": "Format 6 vs 6 réaliste mettant l'accent sur l'efficacité du side-out dès la première balle et la sortie des rotations difficiles.",
+    "instructions": "1. Match 6 vs 6 complet avec rotations réglementaires.\n2. L'équipe en réception démarre en rotation 1 et doit réussir 3 side-outs (ou 3 points au total) avant de tourner en rotation 2.\n3. L'équipe au service gagne des points bonus dès qu'elle enchaîne 2 points ou plus sur son service (série de breaks).\n4. Le coach note précisément quelle rotation pose problème pour en faire le thème de la semaine suivante !",
     "coachingCues": [
-      "Win the first-ball side-out: clean pass -> tempo set -> smart swing.",
-      "Never lose two points in a row on serve-receive — call a quick huddle and reset.",
-      "Servers: hit the target seam the coach calls."
+      "Gagne le side-out dès la 1re balle : réception propre → passe rythmée → frappe intelligente.",
+      "Ne perds jamais deux points de suite en réception — regroupez-vous vite et repartez.",
+      "Serveurs : visez exactement la zone annoncée par le coach."
     ],
     "commonMistakes": [
-      "Getting stuck in one weak rotation due to passive serve-receive.",
-      "Serving errors immediately after winning a hard-fought side-out."
+      "Rester bloqué dans une rotation faible à cause d'une réception passive.",
+      "Faire une faute de service juste après avoir arraché un side-out difficile."
     ],
     "variations": {
-      "easierForBronze": "Play 2-point rotation goals using 4-2 offense so setters stay front-row.",
-      "harderForOr": "Start games at 20–20 in specific weak rotations (e.g., Rotation 1 or Rotation 4) to build clutch side-out execution."
+      "easierForBronze": "Objectif de 2 points par rotation en système 4–2 pour garder un passeur avant.",
+      "harderForOr": "Démarre des mini-sets à 20–20 dans des rotations faibles ciblées (ex. R1 ou R4) pour travailler le side-out décisif."
     },
     "phase": "game",
     "targetSkills": [
@@ -6657,9 +6657,9 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6 volleyballs",
-      "Scoreboard",
-      "Rotation sheet"
+      "6 ballons",
+      "Tableau de score",
+      "Fiche de rotations"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6667,7 +6667,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "6v6 Full Rotation Side-Out",
+          "label": "Side-Out 6 vs 6 sur toutes les rotations",
           "tokens": [
             {
               "id": "a4",
@@ -6804,25 +6804,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 2 & 7: Three- to Five-Point Game & Serve Receive Full Rotation"
+    "sourceChapter": "Ch. 2 & 7 : Jeu en 3 à 5 points & réception sur 6 rotations"
   },
   {
     "id": "ex-game-bonus-skill-scrimmage",
-    "title": "Themed Bonus-Point 6v6 Scrimmage",
-    "summary": "Adapts live 6v6 match play to reward tonight's exact training focus (e.g., +2 pts for middle kill, +2 pts for stuff block, +2 pts for 3-contact dig-kill).",
-    "instructions": "1. Play a standard 6v6 set to 21 or 25 points.\n2. Before first serve, announce tonight's 2 focus bonuses (matching the skills worked on in tonight's session):\n   - Example Bronze: +1 bonus point for every 3-contact play over the net.\n   - Example Silver: +2 points for a kill off a serve-receive pass.\n   - Example Or: +2 points for a middle quick kill, pipe kill, or closed double-block stuff.\n3. Announce bonus points loudly to reinforce transfer from drills into match play.",
+    "title": "Match 6 vs 6 à thèmes & points bonus",
+    "summary": "Adapte le match réel 6 vs 6 pour récompenser exactement le thème travaillé ce soir (ex. +2 pts attaque centre, +2 pts contre direct, +2 pts défense–attaque).",
+    "instructions": "1. Joue un set standard 6 vs 6 en 21 ou 25 points.\n2. Avant le premier service, annonce les 2 bonus du soir (en lien direct avec les ateliers de la séance) :\n   - Exemple Bronze : +1 point bonus pour chaque action jouée en 3 touches propres.\n   - Exemple Silver : +2 points pour une attaque gagnante sur réception de service.\n   - Exemple Or : +2 points pour un 1er temps centre gagnant, un pipe gagnant ou un double contre fermé.\n3. Annonce les points bonus à voix haute pour ancrer le transfert des exercices vers le match.",
     "coachingCues": [
-      "Focus on executing tonight's technical theme even when the score is tight.",
-      "Transfer drill habits directly into live match speed.",
-      "Keep bench/court energy positive and vocal."
+      "Applique le thème technique du soir même quand le score est serré.",
+      "Transfère directement les automatismes d'atelier à vitesse de match.",
+      "Garde une énergie positive et vocale sur le terrain et le banc."
     ],
     "commonMistakes": [
-      "Reverting to old sloppy habits the moment live scoring starts.",
-      "Forgetting to enforce the bonus theme consistently."
+      "Retomber dans les anciennes habitudes dès que le score démarre.",
+      "Oublier de compter régulièrement les points bonus."
     ],
     "variations": {
-      "easierForBronze": "Bonus point for every clean pass–set–hit rally even if the other team digs it.",
-      "harderForOr": "Subtract 1 point for missed serves or net violations to enforce clean Or-level volleyball."
+      "easierForBronze": "Point bonus sur chaque enchaînement réception–passe–attaque propre même si l'adversaire défend.",
+      "harderForOr": "Retire 1 point en cas de faute de service ou de filet pour exiger un jeu propre niveau Or."
     },
     "phase": "game",
     "targetSkills": [
@@ -6844,8 +6844,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "6 volleyballs",
-      "Scoreboard"
+      "6 ballons",
+      "Tableau de score"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -6853,7 +6853,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Themed 6v6 Scrimmage",
+          "label": "Match 6 vs 6 à thèmes",
           "tokens": [
             {
               "id": "a1",
@@ -6960,24 +6960,24 @@
       ]
     },
     "sourceBook": "Coaching Volleyball Technical and Tactical Skills (ASEP) & Thinking Volleyball",
-    "sourceChapter": "Ch. 8: Practice Plans (Games Approach Transfer)"
+    "sourceChapter": "Ch. 8 : Plans de séance (transfert par le jeu)"
   },
   {
     "id": "ex-game-2v4-control",
-    "title": "2-vs-4 Ball Control & Shot-Placement Challenge",
-    "summary": "High-touch small-sided game forcing two defenders to cover the whole court with non-stop hustle while 4 attackers work smart placement.",
-    "instructions": "1. Place 2 players on Side A (defenders) and 4 players on Side B (1 setter + 3 attackers/defenders); keep extra pairs rotating in every 3 minutes.\n2. Side B starts with a controlled serve or free ball and tries to place shots into open spaces (tips, roll shots, deep corners — no reckless hard swings for Bronze).\n3. Side A earns 2 points for every rally they win (or 1 point simply for returning 3 consecutive attacks!).\n4. Rotate pairs through the 2-player side so everyone gets intense defensive reps.",
+    "title": "Défi contrôle & placement 2 vs 4",
+    "summary": "Petit jeu à gros volume obligeant deux défenseurs à couvrir tout le terrain avec intensité tandis que 4 attaquants travaillent le placement malin.",
+    "instructions": "1. Place 2 joueurs côté A (défenseurs) et 4 joueurs côté B (1 passeur + 3 attaquants/défenseurs) ; les autres binômes tournent toutes les 3 minutes.\n2. L'équipe B engage par service contrôlé ou balle gratuite et cherche les espaces libres (feintes, balles roulées, coins profonds — pas de frappes folles en Bronze).\n3. Le duo A marque 2 points par échange remporté (ou 1 point simplement pour renvoyer 3 attaques d'affilée !).\n4. Fais passer tous les binômes côté 2 joueurs pour multiplier les défenses intenses.",
     "coachingCues": [
-      "2-player side: split the court vertically, read the hitter's shoulders early, and set high to the middle.",
-      "4-player side: look across the net BEFORE contacting to find the open space."
+      "Côté à 2 : partagez le terrain en longueur, lisez tôt les épaules de l'attaquant et passez haut au centre.",
+      "Côté à 4 : regarde de l'autre côté du filet AVANT le contact pour repérer l'espace vide."
     ],
     "commonMistakes": [
-      "2-player side chasing balls without calling 'MINE!' and colliding.",
-      "4-player side hitting straight at one of the two defenders instead of reading open court."
+      "Les deux défenseurs qui se percutent faute d'annoncer « J'AI ! ».",
+      "Attaquer droit sur l'un des deux défenseurs au lieu de lire le terrain libre."
     ],
     "variations": {
-      "easierForBronze": "Narrow the court by 2 meters using cones so the 2 players can realistically cover it.",
-      "harderForOr": "Full court, live attacking allowed, 2-player side must score via back-row attack to switch sides."
+      "easierForBronze": "Rétrécis le terrain de 2 mètres avec des plots pour que le duo puisse couvrir de façon réaliste.",
+      "harderForOr": "Terrain complet, attaques libres ; le duo doit marquer par attaque 2e ligne pour changer de côté."
     },
     "phase": "game",
     "targetSkills": [
@@ -6996,8 +6996,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "8 volleyballs",
-      "4 cones"
+      "8 ballons",
+      "4 plots"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7005,7 +7005,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "2 Defenders vs. 4 Attackers",
+          "label": "2 défenseurs vs. 4 attaquants",
           "tokens": [
             {
               "id": "a1",
@@ -7088,25 +7088,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 6: Digging (Two Versus Four)"
+    "sourceChapter": "Ch. 6 : Défense basse (Two Versus Four)"
   },
   {
     "id": "ex-game-frustration-ball-control",
-    "title": "Frustration (Zero-Error 3-Contact Cooperative Challenge)",
-    "summary": "Mental-toughness ball-control drill where the whole 12-player group must complete a streak of clean 3-contact plays without a single error.",
-    "instructions": "1. Place 6 players on each side of the net (or 2 halves of 6).\n2. Goal: Complete 10 consecutive clean 3-contact rallies (Pass -> Set -> Controlled Attack/Roll-shot over the net) without letting the ball drop or committing a violation.\n3. If ANY ball drops or is sent over on 1–2 contacts, the count resets to 0!\n4. Builds vocal communication, composure, and team accountability.",
+    "title": "Frustration (défi collectif 3 touches zéro faute)",
+    "summary": "Exercice mental de maîtrise collective où les 12 joueurs doivent enchaîner une série d'actions propres en 3 touches sans aucune erreur.",
+    "instructions": "1. Place 6 joueurs de chaque côté du filet (ou 2 demi-groupes de 6).\n2. Objectif : réussir 10 traversées consécutives propres en 3 touches (Réception/Défense → Passe → Attaque contrôlée/balle roulée) sans laisser tomber le ballon ni faire de faute.\n3. Si un SEUL ballon tombe ou passe en 1–2 touches, le compteur retombe à 0 !\n4. Forge la communication, le sang-froid et la solidarité collective.",
     "coachingCues": [
-      "Every single touch matters — play safe, high, and smart when out of system.",
-      "Call the ball early and loud so nobody hesitates.",
-      "Stay positive after a reset — respond with focus, never blame."
+      "Chaque touche compte : joue haut, sûr et intelligent dès que c'est hors système.",
+      "Annonce le ballon tôt et fort pour supprimer toute hésitation.",
+      "Reste positif après un retour à zéro : réagis par la concentration, jamais les reproches."
     ],
     "commonMistakes": [
-      "Getting impatient at rep 7–8 and swinging recklessly into the net.",
-      "Going silent when the streak climbs high."
+      "S'impatienter à la 7e ou 8e répétition et smasher dans le filet.",
+      "Devenir silencieux quand la série monte haut."
     ],
     "variations": {
-      "easierForBronze": "Target streak of 5 consecutive 3-contact crossings (controlled high passes allowed on 3rd touch).",
-      "harderForOr": "Target streak of 15 crossings with mandatory jump attacks on every 3rd contact."
+      "easierForBronze": "Objectif de 5 traversées consécutives en 3 touches (passes hautes contrôlées autorisées en 3e touche).",
+      "harderForOr": "Objectif de 15 traversées avec attaque sautée obligatoire à chaque 3e touche."
     },
     "phase": "game",
     "targetSkills": [
@@ -7125,7 +7125,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "4 volleyballs"
+      "4 ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7133,7 +7133,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Cooperative 3-Contact Streak",
+          "label": "Série coopérative en 3 touches",
           "tokens": [
             {
               "id": "a1",
@@ -7270,25 +7270,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 10: Practicing (Frustration)"
+    "sourceChapter": "Ch. 10 : L'entraînement (Frustration)"
   },
   {
     "id": "ex-game-bronze-mini-3v3-catch-set",
-    "title": "Bronze 3v3 Narrow-Court Rally Builder",
-    "summary": "Beginner-friendly 3v3 game on a halved court width that guarantees every Bronze player gets 3x more touches and learns 3-contact rhythm.",
-    "instructions": "1. Divide the full court lengthwise into TWO narrow courts (4.5m wide each) using floor tape or cones — 12 players play two simultaneous 3v3 games!\n2. Start rallies with an underhand/overhand serve or high free-ball toss.\n3. Rule: Teams earn 1 point for winning a rally, PLUS 1 bonus point whenever they execute Pass -> Set -> Attack.\n4. Rotate servers every side-out so every player serves, passes, sets, and hits.",
+    "title": "Mini-volley 3 vs 3 sur terrain étroit (Bronze)",
+    "summary": "Jeu 3 vs 3 adapté aux Bronze sur demi-largeur de terrain garantissant 3 fois plus de touches et l'apprentissage naturel du jeu en 3 temps.",
+    "instructions": "1. Divise le terrain en longueur en DEUX terrains étroits (4,5 m de large chacun) avec plots ou ruban — les 12 joueurs jouent deux matchs 3 vs 3 en simultané !\n2. Engage par service cuillère/tennis ou lancer haut gratuit.\n3. Règle : 1 point par échange gagné, PLUS 1 point bonus à chaque construction Réception → Passe → Attaque.\n4. Rotation au service à chaque changement de camp pour que tous servent, réceptionnent, passent et attaquent.",
     "coachingCues": [
-      "Always look to pass to the middle-front player (Setter).",
-      "Call 'MINE!' on every first contact.",
-      "Keep rallies alive — aim high over the net and deep into the court."
+      "Cherche toujours à réceptionner vers le joueur avant-centre (Passeur).",
+      "Annonce « J'AI ! » sur chaque première touche.",
+      "Fais vivre l'échange : vise haut au-dessus du filet et profond dans le terrain."
     ],
     "commonMistakes": [
-      "All three players bunching into the same spot.",
-      "Hitting the ball back over on the first contact out of panic."
+      "Les trois joueurs agglutinés au même endroit.",
+      "Renvoyer le ballon dès la première touche par panique."
     ],
     "variations": {
-      "easierForBronze": "Allow the setter to catch and immediately self-toss-set the 2nd contact for the first 5 minutes.",
-      "harderForOr": "Remove the bonus; require jump attacks and live blocking on the narrow court."
+      "easierForBronze": "Autorise le passeur à attraper puis se relancer aussitôt la 2e touche pendant les 5 premières minutes.",
+      "harderForOr": "Supprime le bonus ; impose attaques sautées et contre réel sur le terrain étroit."
     },
     "phase": "game",
     "targetSkills": [
@@ -7305,8 +7305,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "4 volleyballs",
-      "Center divider cones"
+      "4 ballons",
+      "Plots de séparation centrale"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7314,7 +7314,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Two Parallel 3v3 Narrow Courts",
+          "label": "Deux terrains étroits 3 vs 3 en parallèle",
           "tokens": [
             {
               "id": "a1",
@@ -7446,25 +7446,25 @@
       ]
     },
     "sourceBook": "Coaching Youth Volleyball & Kröger Volleyball Drills",
-    "sourceChapter": "Unit 8 & Kapitel 7: Basisspiele (3 vs. 3)"
+    "sourceChapter": "Unité 8 & Chapitre 7 : Jeux de base (3 contre 3)"
   },
   {
     "id": "ex-game-transition-6v6-offense-defense",
-    "title": "Continuous Offense-to-Defense Transition Waves (Or)",
-    "summary": "High-tempo 6v6 drill training rapid switching between block/dig defense and 3-option counterattack waves.",
-    "instructions": "1. Full 6v6 on court; Coach stands beside the net with a cart of balls.\n2. Coach initiates with a hard downball to Side A -> Side A digs, transitions, and attacks live against Side B's block and defense.\n3. Play the rally out cleanly. As soon as the rally ends, Coach immediately slaps a new ball to the team that LOST the previous point (forcing instant defensive transition).\n4. Play 4-minute intense waves with 60-second hydration breaks.",
+    "title": "Vagues continues de transition attaque–défense 6 vs 6 (Or)",
+    "summary": "Exercice 6 vs 6 à tempo match travaillant la bascule ultra-rapide entre contre/défense et vagues de contre-attaque à 3 options.",
+    "instructions": "1. 6 contre 6 complet sur terrain ; le coach se place près du filet avec un chariot de ballons.\n2. Le coach engage par une balle frappée tendue côté A → défense, transition et attaque réelle contre le bloc et la défense côté B.\n3. L'échange se joue jusqu'au bout. Dès la fin du point, le coach claque immédiatement un nouveau ballon vers l'équipe qui vient de PERDRE le point (imposant une transition défensive instantanée).\n4. Vagues intenses de 4 minutes avec 60 secondes d'hydratation.",
     "coachingCues": [
-      "Zero mental downtime — the next ball comes immediately.",
-      "Blockers peel off the net on EVERY dig to give 3 hitting options.",
-      "Keep transition passes off the net (~2–3m) when digging hard swings."
+      "Zéro temps mort mental : le ballon suivant arrive immédiatement.",
+      "Les contreurs se dégagent du filet sur CHAQUE défense pour offrir 3 options d'attaque.",
+      "Sur frappe forte, garde la défense décollée du filet (~2–3 m)."
     ],
     "commonMistakes": [
-      "Front-row players forgetting to drop off the net when their libero digs a ball.",
-      "Slowing down after winning/losing a rally."
+      "Avants qui oublient de reculer quand leur libéro défend un ballon.",
+      "Ralentir mentalement juste après un point gagné ou perdu."
     ],
     "variations": {
-      "easierForBronze": "Pause 5 seconds between rallies so players reset base positions consciously.",
-      "harderForOr": "Score 2 points for any transition kill off a hard-driven dig; track team transition kill %."
+      "easierForBronze": "Marque 5 secondes de pause entre les échanges pour que chacun retrouve consciemment sa base.",
+      "harderForOr": "2 points pour chaque attaque de transition gagnante sur défense forte ; suis le % de réussite."
     },
     "phase": "game",
     "targetSkills": [
@@ -7483,8 +7483,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "15 volleyballs",
-      "Ball cart"
+      "15 ballons",
+      "Chariot à ballons"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7492,7 +7492,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Rapid Transition Wave",
+          "label": "Vague de transition rapide",
           "tokens": [
             {
               "id": "a1",
@@ -7624,25 +7624,25 @@
       ]
     },
     "sourceBook": "Volleyball Skills & Drills (AVCA)",
-    "sourceChapter": "Ch. 9: Transitioning (Team Transition)"
+    "sourceChapter": "Ch. 9 : La transition (Team Transition)"
   },
   {
     "id": "ex-cooldown-stretch-debrief",
-    "title": "Active Cooldown, Mobility & Coach Handoff Debrief",
-    "summary": "Lowers heart rate, stretches high-load volleyball muscle groups (shoulders, calves, quads, hip flexors), and gathers quick session takeaways for coach notes.",
-    "instructions": "1. Easy 2-minute light walk / ball pickup and equipment cleanup.\n2. Guided static stretches (4 min): posterior shoulder sleeper/cross-body stretch, doorway/partner chest opener, standing quad & hip flexor stretch, calf & Achilles stretch (30s each side).\n3. Team Huddle Debrief (4 min): Highlight 2 concrete wins from tonight's session, name 1 skill to carry into next week's session, and remind coaches to log Shared & Personal notes in MyVolley.",
+    "title": "Retour au calme actif, mobilité & débriefing passation coachs",
+    "summary": "Fait redescendre le rythme cardiaque, étire les groupes musculaires sollicités (épaules, mollets, quadriceps, fléchisseurs de hanche) et recueille le bilan pour les notes coachs.",
+    "instructions": "1. Marche légère de 2 minutes, ramassage des ballons et rangement du matériel.\n2. Étirements statiques guidés (4 min) : étirement épaule postérieure (bras croisé/sleeper), ouverture pectorale en duo, quadriceps et psoas debout, mollets et tendon d'Achille (30 s par côté).\n3. Débriefing en cercle (4 min) : souligne 2 réussites concrètes de la séance, nomme 1 axe à poursuivre la semaine prochaine et rappelle aux coachs de saisir les notes partagée et personnelle dans MyVolley.",
     "coachingCues": [
-      "Breathe deeply during stretches — never bounce.",
-      "Hydrate immediately post-session (especially after high-jump sessions).",
-      "End every evening on a clear, constructive takeaway."
+      "Respire profondément pendant les étirements — aucun à-coup.",
+      "Hydrate-toi dès la fin de séance (surtout après une séance riche en sauts).",
+      "Termine chaque soirée sur un point constructif et clair."
     ],
     "commonMistakes": [
-      "Rushing straight out of the gym without cooling down shoulders and calves.",
-      "Forgetting to note what worked/didn't work for next week's rotating coach."
+      "Quitter le gymnase aussitôt sans relâcher les épaules et les mollets.",
+      "Oublier de noter ce qui a marché ou bloqué pour le coach qui reprend la section la semaine suivante."
     ],
     "variations": {
-      "easierForBronze": "Ask 2 players to share one thing they learned tonight to reinforce confidence.",
-      "harderForOr": "Include 2 minutes of partner thoracic/shoulder mobility and quick self-rating of session intensity."
+      "easierForBronze": "Demande à 2 joueurs de partager un point appris ce soir pour renforcer la confiance.",
+      "harderForOr": "Ajoute 2 minutes de mobilité thoracique/épaule en duo et une auto-évaluation rapide de l'intensité."
     },
     "phase": "cooldown",
     "targetSkills": [
@@ -7659,7 +7659,7 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "None"
+      "Aucun"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7667,7 +7667,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Center-Court Stretch & Huddle",
+          "label": "Étirements & débriefing au centre",
           "tokens": [
             {
               "id": "c1",
@@ -7739,23 +7739,23 @@
       ]
     },
     "sourceBook": "Handbook of Sports Medicine and Science: Volleyball & Coaching Youth Volleyball",
-    "sourceChapter": "Ch. 5 & 10: Recovery, Hydration & Practice Closure"
+    "sourceChapter": "Ch. 5 & 10 : Récupération, hydratation & clôture de séance"
   },
   {
     "id": "ex-cooldown-free-serve-cool",
-    "title": "Accuracy Serve-Out Finisher & Stretch",
-    "summary": "Fun 8-minute cool-down challenge where players hit one target serve to finish before transitioning into shoulder/leg stretching.",
-    "instructions": "1. Place 3 target zones/mats on the opposite side of the net.\n2. Each player serves until they hit 1 called target cleanly, then joins the stretching circle on the sideline.\n3. Once everyone hits their target (max 4 minutes), finish with 4 minutes of shoulder, hip, and calf static stretches + brief huddle.",
+    "title": "Défi final de précision au service & étirements",
+    "summary": "Défi ludique de retour au calme de 8 minutes où chaque joueur valide un service cible avant de rejoindre le cercle d'étirements.",
+    "instructions": "1. Place 3 zones/tapis cibles de l'autre côté du filet.\n2. Chaque joueur sert jusqu'à toucher proprement 1 cible annoncée, puis rejoint le cercle d'étirements sur la touche.\n3. Une fois tout le monde validé (4 minutes max), termine par 4 minutes d'étirements statiques épaules/hanches/mollets et un court bilan.",
     "coachingCues": [
-      "Stay calm and execute clean mechanics even when tired at 20:35.",
-      "Cheer teammates on until the last player hits their target."
+      "Reste calme et applique une mécanique propre même avec la fatigue de 20h35.",
+      "Encourage tes coéquipiers jusqu'au dernier joueur qui valide sa cible."
     ],
     "commonMistakes": [
-      "Letting the challenge drag past 4 minutes — give a fun team reset if needed."
+      "Laisser le défi s'étirer au-delà de 4 minutes — lance une validation collective si besoin."
     ],
     "variations": {
-      "easierForBronze": "Any clean over-the-net in-bounds serve qualifies.",
-      "harderForOr": "Must hit a deep corner zone (Zone 1 or Zone 5) cleanly."
+      "easierForBronze": "Tout service propre dans le terrain valide le défi.",
+      "harderForOr": "Obligation de toucher un coin long (zone 1 ou zone 5) proprement."
     },
     "phase": "cooldown",
     "targetSkills": [
@@ -7772,8 +7772,8 @@
     "playersMax": 12,
     "coachesNeeded": 1,
     "equipment": [
-      "12 volleyballs",
-      "3 target cones"
+      "12 ballons",
+      "3 plots cibles"
     ],
     "courtScene": {
       "viewMode": "full",
@@ -7781,7 +7781,7 @@
       "frames": [
         {
           "id": "f1",
-          "label": "Serve-Out Finisher",
+          "label": "Défi final au service",
           "tokens": [
             {
               "id": "p1",
@@ -7859,6 +7859,6 @@
       ]
     },
     "sourceBook": "Rookie Coaches Volleyball Guide & AVCA Skills & Drills",
-    "sourceChapter": "Unit 4 & Ch. 10: Ending Practice Positively"
+    "sourceChapter": "Unité 4 & Ch. 10 : Terminer la séance positivement"
   }
 ]

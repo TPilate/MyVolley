@@ -65,7 +65,6 @@ export function TrainingsPage() {
   );
   const [selectedTrainingId, setSelectedTrainingId] = useState<string | null>(null);
 
-  // Builder form state
   const [builderOpen, setBuilderOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
@@ -76,10 +75,8 @@ export function TrainingsPage() {
   const [expandedBlockId, setExpandedBlockId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // Previous training handoff evaluations cache
   const [handoffNotes, setHandoffNotes] = useState<Record<string, CoachEvaluation[]>>({});
 
-  // Dual Evaluation state for currently viewed training
   const [sharedEvals, setSharedEvals] = useState<CoachEvaluation[]>([]);
   const [mySharedRating, setMySharedRating] = useState(4);
   const [myIntensity, setMyIntensity] = useState(4);
@@ -111,7 +108,6 @@ export function TrainingsPage() {
     return m;
   }, [exercises]);
 
-  // Previous trainings for the builder's chosen section (coach rotation handoff!)
   const previousForBuilderSection = useMemo(
     () =>
       trainings
@@ -146,7 +142,6 @@ export function TrainingsPage() {
     };
   }, [previousForBuilderSection, handoffNotes]);
 
-  // Real-time listener for Shared Coach Evaluations + Private Personal Note on selectedTraining
   useEffect(() => {
     if (!selectedTraining || !user) {
       setSharedEvals([]);
@@ -186,7 +181,6 @@ export function TrainingsPage() {
         )
     );
 
-    // Strictly private personal note doc
     getDoc(doc(db, 'trainings', selectedTraining.id, 'personalNotes', user.uid))
       .then((snap) => {
         if (snap.exists()) {
@@ -208,7 +202,7 @@ export function TrainingsPage() {
     const sec = template?.section || sectionTab;
     setSection(sec);
     setDate(new Date().toISOString().slice(0, 10));
-    setTitle(template ? template.title : `${SECTION_META[sec].label} Evening Training`);
+    setTitle(template ? template.title : `Entraînement ${SECTION_META[sec].label}`);
     setBlocks(template ? template.blocks.map((b) => ({ ...b })) : []);
     setPickerSearch('');
     setBuilderOpen(true);
@@ -283,7 +277,7 @@ export function TrainingsPage() {
 
   const handleDeleteTraining = async (tr: Training) => {
     if (!canDelete) return;
-    if (!window.confirm(`Delete training "${tr.title}"?`)) return;
+    if (!window.confirm(`Supprimer l’entraînement « ${tr.title} » ?`)) return;
     await deleteTraining(tr.id);
     setSelectedTrainingId(null);
   };
@@ -309,7 +303,9 @@ export function TrainingsPage() {
         doc(db, 'trainings', selectedTraining.id, 'coachEvaluations', user.uid),
         payload
       );
-      setEvalSavedMsg('Shared Coach Evaluation saved — visible to next week’s rotating coach!');
+      setEvalSavedMsg(
+        'Note coach partagée enregistrée — visible par le prochain coach de cette section !'
+      );
       setTimeout(() => setEvalSavedMsg(null), 3500);
     } catch (err) {
       handleFirestoreError(
@@ -334,7 +330,7 @@ export function TrainingsPage() {
         doc(db, 'trainings', selectedTraining.id, 'personalNotes', user.uid),
         payload
       );
-      setEvalSavedMsg('Private Personal Note saved — visible ONLY to you.');
+      setEvalSavedMsg('Note personnelle enregistrée — strictement privée (visible par vous seul).');
       setTimeout(() => setEvalSavedMsg(null), 3500);
     } catch (err) {
       handleFirestoreError(
@@ -354,19 +350,22 @@ export function TrainingsPage() {
     const q = pickerSearch.trim().toLowerCase();
     return exercises.filter((ex) => {
       if (!q) return true;
-      return `${ex.title} ${ex.phase} ${ex.targetSkills.join(' ')}`.toLowerCase().includes(q);
+      return `${ex.title} ${PHASE_META[ex.phase]?.label || ex.phase} ${ex.targetSkills
+        .map((s) => SKILL_META[s]?.label)
+        .join(' ')}`
+        .toLowerCase()
+        .includes(q);
     });
   }, [exercises, pickerSearch]);
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Trainings & Coach Handoff</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Entraînements & Relais Coachs</h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            Build 19:00–20:45 (105 min) plans, review what the previous coach ran for this section,
-            and log both Shared Coach Notes and Private Personal Notes.
+            Construisez vos séances 19h00–20h45 (105 min), consultez l’entraînement précédent de
+            chaque section et ajoutez une note coach partagée + une note personnelle privée.
           </p>
         </div>
         {canCreate && (
@@ -375,12 +374,12 @@ export function TrainingsPage() {
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            New Training Plan
+            Nouvel entraînement
           </button>
         )}
       </div>
 
-      {/* Section Switcher + Quick Templates */}
+      {/* Onglets Sections + Modèles 105 min */}
       <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="inline-flex rounded-xl bg-gray-100 p-1">
           {SECTION_TIERS.map((tier) => (
@@ -405,7 +404,7 @@ export function TrainingsPage() {
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-semibold text-gray-500 inline-flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              105m Blueprints:
+              Modèles 105 min :
             </span>
             {trainingTemplates.map((tpl) => (
               <button
@@ -414,24 +413,23 @@ export function TrainingsPage() {
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-blue-400 bg-gray-50 hover:bg-blue-50/40 text-xs font-medium text-gray-700 cursor-pointer"
               >
                 <Copy className="w-3 h-3 text-blue-600" />
-                {SECTION_META[tpl.section].label} Blueprint
+                Modèle {SECTION_META[tpl.section].label}
               </button>
             ))}
           </div>
         )}
       </div>
 
-      {/* Main Split View: Section Training History (Left) + Selected Training & Dual Notes (Right) */}
+      {/* Vue principale : Historique + Détail & Double Évaluation */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        {/* Left List of Section Trainings */}
         <div className="xl:col-span-4 space-y-2.5">
           <div className="text-xs font-bold uppercase tracking-wider text-gray-400 px-1">
-            {SECTION_META[sectionTab].label} Training Log (Newest First)
+            Historique {SECTION_META[sectionTab].label} (du plus récent au plus ancien)
           </div>
           {sectionTrainings.length === 0 ? (
             <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 text-center">
               <p className="text-xs text-gray-500">
-                No trainings recorded for {SECTION_META[sectionTab].label} yet.
+                Aucun entraînement enregistré pour la section {SECTION_META[sectionTab].label}.
               </p>
               {canCreate && (
                 <button
@@ -440,7 +438,7 @@ export function TrainingsPage() {
                   }
                   className="mt-3 px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
                 >
-                  Start from 105-min Blueprint
+                  Partir du modèle 105 min
                 </button>
               )}
             </div>
@@ -475,7 +473,7 @@ export function TrainingsPage() {
                       ))}
                     </div>
                     <span className="text-[11px] font-semibold text-blue-600 shrink-0">
-                      {mins}m · {tr.blocks.length} drills
+                      {mins} min · {tr.blocks.length} exos
                     </span>
                   </div>
                 </div>
@@ -484,16 +482,14 @@ export function TrainingsPage() {
           )}
         </div>
 
-        {/* Right: Selected Training Timeline + Dual Evaluation Panel */}
         <div className="xl:col-span-8 space-y-5">
           {!selectedTraining || !selectedTimeline ? (
             <div className="bg-white border border-gray-200 rounded-2xl p-10 text-center text-sm text-gray-400">
-              Select a training on the left or create a new one to view its 19:00–20:45 timeline
-              and evaluations.
+              Sélectionnez un entraînement à gauche ou créez-en un nouveau pour consulter son
+              déroulé 19h00–20h45 et ses évaluations.
             </div>
           ) : (
             <>
-              {/* Training Plan Card */}
               <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-gray-100">
                   <div>
@@ -507,7 +503,7 @@ export function TrainingsPage() {
                         {selectedTraining.date} · {SESSION_DEFAULT_START}–20:45
                       </span>
                       <span className="text-xs text-gray-500">
-                        · Built by <strong>{selectedTraining.coachName}</strong>
+                        · Préparé par <strong>{selectedTraining.coachName}</strong>
                       </span>
                     </div>
                     <h2 className="mt-1.5 text-xl font-bold text-gray-900">
@@ -520,7 +516,7 @@ export function TrainingsPage() {
                         onClick={() => openEditBuilder(selectedTraining)}
                         className="px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 text-xs font-semibold text-gray-700 cursor-pointer"
                       >
-                        Edit Plan
+                        Modifier le plan
                       </button>
                     )}
                     {canDelete && (
@@ -534,7 +530,6 @@ export function TrainingsPage() {
                   </div>
                 </div>
 
-                {/* Timeline Blocks */}
                 <div className="space-y-2.5">
                   {selectedTimeline.items.map((blk) => {
                     const ex = exerciseMap.get(blk.exerciseId);
@@ -566,7 +561,7 @@ export function TrainingsPage() {
                             <span
                               className={`px-2 py-0.5 rounded border text-[10px] font-bold uppercase ${PHASE_META[blk.phase]?.color}`}
                             >
-                              {blk.durationMinutes}m
+                              {blk.durationMinutes} min
                             </span>
                             {ex && (
                               <button
@@ -575,7 +570,7 @@ export function TrainingsPage() {
                                 }
                                 className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-[11px] font-semibold text-blue-600 hover:bg-blue-50 cursor-pointer"
                               >
-                                {isExpanded ? 'Hide Court' : 'Court & Cues'}
+                                {isExpanded ? 'Masquer terrain' : 'Terrain & consignes'}
                               </button>
                             )}
                           </div>
@@ -588,7 +583,7 @@ export function TrainingsPage() {
                             </div>
                             <div className="lg:col-span-5 space-y-2 text-xs">
                               <div className="font-bold text-gray-800">
-                                Players: {ex.playersMin}–{ex.playersMax} · Equipment:{' '}
+                                Joueurs : {ex.playersMin}–{ex.playersMax} · Matériel :{' '}
                                 {(ex.equipment || []).join(', ')}
                               </div>
                               <p className="text-gray-600 whitespace-pre-line">{ex.instructions}</p>
@@ -608,31 +603,29 @@ export function TrainingsPage() {
                 </div>
               </div>
 
-              {/* Dual-Note Evaluation Section: Shared Coach Note + Private Personal Note */}
               {evalSavedMsg && (
                 <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
                   {evalSavedMsg}
                 </div>
               )}
 
+              {/* Double Évaluation : Note Coach partagée + Note Personnelle privée */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {/* 1. Shared Coach Note (Visible to all coaches & next week's rotating coach) */}
                 <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <MessageSquare className="w-4 h-4 text-blue-600" />
                       <h3 className="text-sm font-bold text-gray-900">
-                        Shared Coach Evaluation
+                        Évaluation Coach (partagée)
                       </h3>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold">
-                      Visible to all coaches
+                      Visible par tous les coachs
                     </span>
                   </div>
 
-                  {/* Star Rating */}
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-gray-600 mr-1">Overall:</span>
+                    <span className="text-xs font-semibold text-gray-600 mr-1">Note globale :</span>
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
                         key={n}
@@ -654,8 +647,8 @@ export function TrainingsPage() {
                   <div className="grid grid-cols-3 gap-2 text-xs">
                     {(
                       [
-                        ['Intensity', myIntensity, setMyIntensity],
-                        ['Engagement', myEngagement, setMyEngagement],
+                        ['Intensité', myIntensity, setMyIntensity],
+                        ['Implication', myEngagement, setMyEngagement],
                         ['Progression', myProgression, setMyProgression],
                       ] as const
                     ).map(([lbl, val, setter]) => (
@@ -678,25 +671,25 @@ export function TrainingsPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Coach Feedback (How did the session go?)
+                      Bilan coach (comment s’est passée la séance ?)
                     </label>
                     <textarea
                       rows={3}
                       value={myCoachNote}
                       onChange={(e) => setMyCoachNote(e.target.value)}
-                      placeholder="What worked well, where players struggled, group energy..."
+                      placeholder="Ce qui a bien fonctionné, les difficultés rencontrées, l'énergie du groupe…"
                       className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Handoff Note for Next Week’s Coach
+                      Recommandation pour le coach de la semaine prochaine
                     </label>
                     <input
                       value={myNextWeekRec}
                       onChange={(e) => setMyNextWeekRec(e.target.value)}
-                      placeholder="e.g. Repeat 15 min of serve-receive seams next week"
+                      placeholder="ex. Retravailler 15 min les réceptions entre zones 5 et 6"
                       className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
                     />
                   </div>
@@ -705,14 +698,13 @@ export function TrainingsPage() {
                     onClick={saveSharedEvaluation}
                     className="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                   >
-                    Save Shared Coach Note
+                    Enregistrer la note coach
                   </button>
 
-                  {/* Other Coaches' Shared Evaluations */}
                   {sharedEvals.length > 0 && (
                     <div className="pt-3 border-t border-gray-100 space-y-2">
                       <div className="text-[11px] font-bold uppercase text-gray-400">
-                        All Coach Views ({sharedEvals.length})
+                        Avis des coachs ({sharedEvals.length})
                       </div>
                       {sharedEvals.map((ev) => (
                         <div
@@ -726,7 +718,7 @@ export function TrainingsPage() {
                           {ev.coachNote && <p className="text-gray-700">{ev.coachNote}</p>}
                           {ev.nextWeekRecommendations && (
                             <p className="text-blue-700 font-medium">
-                              Next week: {ev.nextWeekRecommendations}
+                              Semaine prochaine : {ev.nextWeekRecommendations}
                             </p>
                           )}
                         </div>
@@ -735,25 +727,24 @@ export function TrainingsPage() {
                   )}
                 </div>
 
-                {/* 2. Strictly Private Personal Note (Firestore rule enforces uid == coachUid) */}
                 <div className="bg-slate-900 text-white border border-slate-800 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Lock className="w-4 h-4 text-amber-400" />
-                      <h3 className="text-sm font-bold">My Personal Note</h3>
+                      <h3 className="text-sm font-bold">Ma note personnelle</h3>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-semibold">
-                      Private to you only
+                      Privée (vous seul)
                     </span>
                   </div>
 
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    Every coach sees a session differently. Your personal rating and reflection are
-                    protected by Firestore rules so no other coach can read them.
+                    Chaque coach a son propre ressenti sur une séance. Votre note personnelle est
+                    protégée par les règles Firestore : aucun autre coach ne peut la lire.
                   </p>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-slate-300 mr-1">My Rating:</span>
+                    <span className="text-xs font-semibold text-slate-300 mr-1">Mon ressenti :</span>
                     {[1, 2, 3, 4, 5].map((n) => (
                       <button
                         key={n}
@@ -774,13 +765,13 @@ export function TrainingsPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      Personal Reflections
+                      Réflexions personnelles
                     </label>
                     <textarea
                       rows={6}
                       value={myPersonalNote}
                       onChange={(e) => setMyPersonalNote(e.target.value)}
-                      placeholder="Private notes on what you want to tweak next time you run these drills..."
+                      placeholder="Vos remarques privées sur ce que vous aimeriez ajuster la prochaine fois…"
                       className="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs text-white placeholder:text-slate-500"
                     />
                   </div>
@@ -789,7 +780,7 @@ export function TrainingsPage() {
                     onClick={savePersonalNote}
                     className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer"
                   >
-                    Save Private Personal Note
+                    Enregistrer ma note privée
                   </button>
                 </div>
               </div>
@@ -798,17 +789,16 @@ export function TrainingsPage() {
         </div>
       </div>
 
-      {/* Fullscreen Split-Pane Training Builder Modal (ClickUp Planner + Rotating Coach Continuity) */}
+      {/* Modale Constructeur d'Entraînement 3 panneaux */}
       {builderOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-7xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            {/* Builder Top Bar */}
             <div className="px-5 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 flex-wrap flex-1">
                 <input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Training title…"
+                  placeholder="Titre de l’entraînement…"
                   className="font-bold text-base text-gray-900 border border-gray-200 rounded-xl px-3 py-1.5 min-w-[220px] flex-1 max-w-md"
                 />
                 <select
@@ -851,7 +841,7 @@ export function TrainingsPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
-                  {saving ? 'Saving…' : 'Save Training'}
+                  {saving ? 'Enregistrement…' : 'Enregistrer'}
                 </button>
                 <button
                   onClick={() => setBuilderOpen(false)}
@@ -862,22 +852,21 @@ export function TrainingsPage() {
               </div>
             </div>
 
-            {/* 3-Pane Workspace: Previous Training Handoff | 19:00-20:45 Timeline | Exercise Picker */}
             <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              {/* Pane 1: Previous Training Continuity for this Section */}
+              {/* Panneau 1 : Entraînements précédents (Relais coachs) */}
               <div className="lg:col-span-3 border-r border-gray-200 bg-amber-50/30 p-4 overflow-y-auto space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <History className="w-4 h-4 text-amber-600" />
-                  <span>Previous {SECTION_META[section].label} Trainings</span>
+                  <span>Derniers plans — {SECTION_META[section].label}</span>
                 </div>
                 <p className="text-[11px] text-gray-600">
-                  Check what the previous coach worked on with {SECTION_META[section].label} so you
-                  build progression without repeating drills.
+                  Vérifiez ce que le coach précédent a travaillé avec la section{' '}
+                  {SECTION_META[section].label} pour assurer la continuité sans doublon.
                 </p>
 
                 {previousForBuilderSection.length === 0 ? (
                   <div className="p-3 rounded-xl bg-white border border-gray-200 text-xs text-gray-400">
-                    No prior {SECTION_META[section].label} training logged yet.
+                    Aucun entraînement précédent enregistré pour {SECTION_META[section].label}.
                   </div>
                 ) : (
                   previousForBuilderSection.map((prev) => {
@@ -905,7 +894,7 @@ export function TrainingsPage() {
                         <ul className="text-[11px] text-gray-600 list-disc pl-4 space-y-0.5">
                           {prev.blocks.slice(0, 5).map((b) => (
                             <li key={b.blockId} className="truncate">
-                              {b.title} ({b.durationMinutes}m)
+                              {b.title} ({b.durationMinutes} min)
                             </li>
                           ))}
                         </ul>
@@ -914,7 +903,7 @@ export function TrainingsPage() {
                             {evals.map((ev) => (
                               <div key={ev.coachUid} className="text-[11px]">
                                 <span className="font-bold text-blue-700">
-                                  {ev.coachName} ({ev.rating}/5):
+                                  {ev.coachName} ({ev.rating}/5) :
                                 </span>{' '}
                                 <span className="text-gray-700">
                                   {ev.nextWeekRecommendations || ev.coachNote}
@@ -929,11 +918,11 @@ export function TrainingsPage() {
                 )}
               </div>
 
-              {/* Pane 2: 19:00-20:45 Timeline Builder */}
+              {/* Panneau 2 : Frise horaire 19h00-20h45 */}
               <div className="lg:col-span-5 p-4 overflow-y-auto space-y-3 bg-[#F9FAFB]">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-gray-700">
-                    19:00–20:45 Sequence ({blocks.length} exercises)
+                    Déroulé 19h00–20h45 ({blocks.length} exercices)
                   </span>
                   <span
                     className={`font-semibold ${
@@ -941,15 +930,15 @@ export function TrainingsPage() {
                     }`}
                   >
                     {builderTimeline.remainingMinutes >= 0
-                      ? `${builderTimeline.remainingMinutes} min remaining`
-                      : `${Math.abs(builderTimeline.remainingMinutes)} min over 20:45!`}
+                      ? `${builderTimeline.remainingMinutes} min restantes`
+                      : `+${Math.abs(builderTimeline.remainingMinutes)} min au-delà de 20h45 !`}
                   </span>
                 </div>
 
                 {builderTimeline.items.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-xs text-gray-500">
-                    Click <strong>+ Add</strong> on any exercise in the catalogue on the right to
-                    assemble your 105-minute training.
+                    Cliquez sur <strong>+ Ajouter</strong> sur les exercices du catalogue à droite
+                    pour construire votre séance de 105 minutes.
                   </div>
                 ) : (
                   builderTimeline.items.map((blk, idx) => (
@@ -1006,7 +995,10 @@ export function TrainingsPage() {
                             setBlocks((prev) =>
                               prev.map((b) =>
                                 b.blockId === blk.blockId
-                                  ? { ...b, durationMinutes: Math.max(3, Number(e.target.value) || 5) }
+                                  ? {
+                                      ...b,
+                                      durationMinutes: Math.max(3, Number(e.target.value) || 5),
+                                    }
                                   : b
                               )
                             )
@@ -1025,7 +1017,7 @@ export function TrainingsPage() {
                               )
                             )
                           }
-                          placeholder="Custom coaching focus for tonight…"
+                          placeholder="Consigne spécifique pour ce soir…"
                           className="flex-1 rounded-lg border border-gray-200 px-2.5 py-1 text-xs"
                         />
                       </div>
@@ -1034,14 +1026,14 @@ export function TrainingsPage() {
                 )}
               </div>
 
-              {/* Pane 3: Searchable Exercise Catalogue Picker */}
+              {/* Panneau 3 : Catalogue d'exercices */}
               <div className="lg:col-span-4 border-l border-gray-200 p-4 overflow-y-auto space-y-3 bg-white">
                 <div className="relative">
                   <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     value={pickerSearch}
                     onChange={(e) => setPickerSearch(e.target.value)}
-                    placeholder="Filter catalogue drills…"
+                    placeholder="Filtrer les exercices du catalogue…"
                     className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-xs"
                   />
                 </div>
@@ -1059,10 +1051,10 @@ export function TrainingsPage() {
                           </div>
                           <div className="mt-1 flex items-center gap-1.5 flex-wrap text-[10px] text-gray-500">
                             <span className="font-semibold text-blue-600">
-                              {ex.durationMinutes}m
+                              {ex.durationMinutes} min
                             </span>
                             <span>
-                              · {ex.playersMin}–{ex.playersMax}p
+                              · {ex.playersMin}–{ex.playersMax} j
                             </span>
                             {fitsSection && (
                               <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">
@@ -1076,7 +1068,7 @@ export function TrainingsPage() {
                           onClick={() => addExerciseToBlocks(ex)}
                           className="px-2.5 py-1.5 rounded-lg bg-gray-900 hover:bg-blue-600 text-white text-[11px] font-semibold shrink-0 cursor-pointer"
                         >
-                          + Add
+                          + Ajouter
                         </button>
                       </div>
                     );

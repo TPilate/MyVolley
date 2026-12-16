@@ -21,7 +21,7 @@ function AppRoutes() {
       <div className="min-h-screen bg-[#F9FAFB] flex items-center justify-center">
         <div className="text-center space-y-3">
           <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <div className="text-xs font-semibold text-gray-500">Loading MyVolley…</div>
+          <div className="text-xs font-semibold text-gray-500">Chargement de MyVolley…</div>
         </div>
       </div>
     );

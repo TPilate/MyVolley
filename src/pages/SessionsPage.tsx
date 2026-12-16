@@ -32,6 +32,12 @@ import {
 } from '../lib/volleyball';
 import type { Player, SectionTier, Session } from '../types/models';
 
+const SESSION_STATUS_LABELS: Record<Session['status'], string> = {
+  planned: 'Planifiée',
+  in_progress: 'En cours',
+  completed: 'Terminée',
+};
+
 export function SessionsPage() {
   const { user, can } = useAuth();
   const {
@@ -50,7 +56,6 @@ export function SessionsPage() {
   const [newStart, setNewStart] = useState(SESSION_DEFAULT_START);
   const [newEnd, setNewEnd] = useState(SESSION_DEFAULT_END);
 
-  // Quick-assign drawer (Mobbin Future Pro bottom-sheet / slide-over pattern)
   const [assignSection, setAssignSection] = useState<SectionTier | null>(null);
   const [poolSearch, setPoolSearch] = useState('');
   const [poolTierFilter, setPoolTierFilter] = useState<'all' | SectionTier>('all');
@@ -108,7 +113,7 @@ export function SessionsPage() {
       await saveSession(session);
       setSelectedSessionId(id);
       setCreateOpen(false);
-      flashToast(`Session created for ${newDate} (${session.startTime}–${session.endTime}).`);
+      flashToast(`Séance créée pour le ${newDate} (${session.startTime}–${session.endTime}).`);
     } finally {
       setBusy(false);
     }
@@ -118,7 +123,7 @@ export function SessionsPage() {
     if (!selectedSession || !canManageAttendance) return;
     const check = canAssignPlayerToSection(selectedSession, playerId, targetTier);
     if (!check.ok) {
-      flashToast(check.reason || 'Cannot assign player.');
+      flashToast(check.reason || 'Impossible d’assigner ce joueur.');
       return;
     }
     const updated = assignPlayerToSectionImmutable(selectedSession, playerId, targetTier);
@@ -179,7 +184,7 @@ export function SessionsPage() {
       await saveSession({ ...selectedSession, status: 'completed' });
       await syncSessionAttendanceToPlayers(selectedSession);
       flashToast(
-        `Session marked completed — updated "Last Played" for ${getSessionTotalPlayers(selectedSession)} players.`
+        `Séance clôturée — date de dernière présence mise à jour pour ${getSessionTotalPlayers(selectedSession)} joueurs.`
       );
     } finally {
       setBusy(false);
@@ -188,7 +193,7 @@ export function SessionsPage() {
 
   const handleDeleteSession = async () => {
     if (!selectedSession || !canDelete) return;
-    if (!window.confirm(`Delete session ${selectedSession.date}?`)) return;
+    if (!window.confirm(`Supprimer la séance du ${selectedSession.date} ?`)) return;
     await deleteSession(selectedSession.id);
     setSelectedSessionId(null);
   };
@@ -217,13 +222,12 @@ export function SessionsPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Sessions & Section Rosters</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Séances & Effectifs par section</h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            19:00–20:45 evening sessions · 36 players max · 3 sections (Bronze, Silver, Or) capped
-            at 12 each.
+            Séances de 19h00 à 20h45 · 36 joueurs max · 3 sections (Bronze, Silver, Or) limitées à
+            12 joueurs chacune.
           </p>
         </div>
         {canCreate && (
@@ -232,7 +236,7 @@ export function SessionsPage() {
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            New 19:00–20:45 Session
+            Nouvelle séance 19h–20h45
           </button>
         )}
       </div>
@@ -246,7 +250,6 @@ export function SessionsPage() {
         </div>
       )}
 
-      {/* Session Date Selector Strip */}
       {sessions.length > 0 && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {sessions.map((s) => {
@@ -275,13 +278,13 @@ export function SessionsPage() {
                         : 'bg-blue-50 text-blue-700'
                     }`}
                   >
-                    {s.status}
+                    {SESSION_STATUS_LABELS[s.status]}
                   </span>
                 </div>
                 <div
                   className={`text-[11px] mt-0.5 ${isSelected ? 'text-gray-300' : 'text-gray-500'}`}
                 >
-                  {s.startTime}–{s.endTime} · {tot}/{MAX_PLAYERS_PER_SESSION} players
+                  {s.startTime}–{s.endTime} · {tot}/{MAX_PLAYERS_PER_SESSION} joueurs
                 </div>
               </button>
             );
@@ -289,14 +292,13 @@ export function SessionsPage() {
         </div>
       )}
 
-      {/* Active Session Workspace */}
       {!selectedSession ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center">
           <CalendarClock className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-          <h2 className="text-base font-bold text-gray-800">No Sessions Scheduled Yet</h2>
+          <h2 className="text-base font-bold text-gray-800">Aucune séance planifiée</h2>
           <p className="text-sm text-gray-500 mt-1 max-w-md mx-auto">
-            Create your first evening session (19:00–20:45) to assign players manually across
-            Bronze, Silver, and Or sections.
+            Créez votre première séance du soir (19h00–20h45) pour répartir manuellement vos
+            joueurs entre Bronze, Silver et Or.
           </p>
           {canCreate && (
             <button
@@ -304,18 +306,17 @@ export function SessionsPage() {
               className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              Create First Session
+              Créer la première séance
             </button>
           )}
         </div>
       ) : (
         <>
-          {/* Session Meta Banner */}
           <div className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4 flex-wrap">
               <div>
                 <div className="text-xs uppercase tracking-wider font-semibold text-gray-400">
-                  Selected Session
+                  Séance sélectionnée
                 </div>
                 <div className="text-lg font-bold text-gray-900">
                   {selectedSession.date} · {selectedSession.startTime}–{selectedSession.endTime}
@@ -339,7 +340,7 @@ export function SessionsPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  Complete & Update Last Played
+                  Clôturer & maj présences
                 </button>
               )}
               {canDelete && (
@@ -348,13 +349,12 @@ export function SessionsPage() {
                   className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  Delete
+                  Supprimer
                 </button>
               )}
             </div>
           </div>
 
-          {/* 3-Column Section Board: Bronze | Silver | Or */}
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
             {SECTION_TIERS.map((tier) => {
               const slot = selectedSession.sections[tier];
@@ -374,7 +374,6 @@ export function SessionsPage() {
                   key={tier}
                   className="bg-white border border-gray-200 rounded-2xl flex flex-col overflow-hidden"
                 >
-                  {/* Section Column Header */}
                   <div className="p-4 border-b border-gray-100 bg-gray-50/60">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -385,7 +384,7 @@ export function SessionsPage() {
                         </span>
                         {isFull && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">
-                            FULL
+                            COMPLET
                           </span>
                         )}
                       </div>
@@ -394,7 +393,6 @@ export function SessionsPage() {
                       </span>
                     </div>
 
-                    {/* Capacity Bar */}
                     <div className="mt-2 h-1.5 rounded-full bg-gray-200 overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all"
@@ -405,11 +403,10 @@ export function SessionsPage() {
                       />
                     </div>
 
-                    {/* Rotating Coach & Training Selectors */}
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
                         <label className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">
-                          Section Coach
+                          Coach de la section
                         </label>
                         <select
                           value={slot.coachUid}
@@ -417,7 +414,7 @@ export function SessionsPage() {
                           onChange={(e) => handleCoachChange(tier, e.target.value)}
                           className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-medium text-gray-800 disabled:bg-gray-100"
                         >
-                          <option value="">Unassigned</option>
+                          <option value="">Non assigné</option>
                           {activeCoaches.map((c) => (
                             <option key={c.uid} value={c.uid}>
                               {c.displayName}
@@ -427,7 +424,7 @@ export function SessionsPage() {
                       </div>
                       <div>
                         <label className="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 mb-1">
-                          Linked Training
+                          Entraînement lié
                         </label>
                         <select
                           value={slot.trainingId || ''}
@@ -435,7 +432,7 @@ export function SessionsPage() {
                           onChange={(e) => handleTrainingChange(tier, e.target.value)}
                           className="w-full rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-medium text-gray-800 disabled:bg-gray-100"
                         >
-                          <option value="">None selected</option>
+                          <option value="">Aucun sélectionné</option>
                           {sectionTrainings.map((t) => (
                             <option key={t.id} value={t.id}>
                               {t.date} · {t.title}
@@ -445,13 +442,14 @@ export function SessionsPage() {
                       </div>
                     </div>
 
-                    {/* Group Skill Average Insight */}
                     {sectionPlayers.length > 0 && (
                       <div className="mt-3 px-2.5 py-2 rounded-lg bg-white border border-gray-200 text-[11px] flex items-center justify-between gap-2">
                         <span className="text-gray-500">
-                          Group Focus:{' '}
+                          Priorité groupe :{' '}
                           <strong className="text-amber-700">
-                            {groupWeaknesses.map((k) => `${SKILL_META[k].label} (${avgStats[k]})`).join(' · ')}
+                            {groupWeaknesses
+                              .map((k) => `${SKILL_META[k].label} (${avgStats[k]})`)
+                              .join(' · ')}
                           </strong>
                         </span>
                         <Link
@@ -465,11 +463,10 @@ export function SessionsPage() {
                     )}
                   </div>
 
-                  {/* Assigned Players List */}
                   <div className="p-3 flex-1 space-y-2 min-h-[220px]">
                     {sectionPlayers.length === 0 ? (
                       <div className="h-full flex flex-col items-center justify-center py-8 text-center text-xs text-gray-400">
-                        <p>No players assigned to {meta.label} yet.</p>
+                        <p>Aucun joueur inscrit en {meta.label} pour le moment.</p>
                       </div>
                     ) : (
                       sectionPlayers.map((p, idx) => {
@@ -494,12 +491,12 @@ export function SessionsPage() {
                                 <div className="text-[10px] text-gray-500 flex items-center gap-1.5">
                                   {playingDifferentTier ? (
                                     <span className="text-blue-600 font-semibold">
-                                      Usually {SECTION_META[p.defaultSection].label}
+                                      Habituellement {SECTION_META[p.defaultSection].label}
                                     </span>
                                   ) : (
-                                    <span>Regular {meta.label}</span>
+                                    <span>Habitué {meta.label}</span>
                                   )}
-                                  <span>· Focus: {SKILL_META[p.focusAreas[0]]?.short}</span>
+                                  <span>· Focus : {SKILL_META[p.focusAreas[0]]?.short}</span>
                                 </div>
                               </div>
                             </div>
@@ -509,7 +506,7 @@ export function SessionsPage() {
                                 {otherTiers.map((ot) => (
                                   <button
                                     key={ot}
-                                    title={`Move to ${SECTION_META[ot].label}`}
+                                    title={`Déplacer vers ${SECTION_META[ot].label}`}
                                     onClick={() => handleAssignPlayer(p.id, ot)}
                                     className="px-1.5 py-1 rounded-md border border-gray-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-[10px] font-bold text-gray-600 cursor-pointer"
                                   >
@@ -517,7 +514,7 @@ export function SessionsPage() {
                                   </button>
                                 ))}
                                 <button
-                                  title="Remove from session"
+                                  title="Retirer de la séance"
                                   onClick={() => handleRemovePlayer(p.id, tier)}
                                   className="p-1 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
                                 >
@@ -531,7 +528,6 @@ export function SessionsPage() {
                     )}
                   </div>
 
-                  {/* Quick Assign Footer Button */}
                   {canManageAttendance && (
                     <div className="p-3 border-t border-gray-100 bg-gray-50/40">
                       <button
@@ -546,8 +542,8 @@ export function SessionsPage() {
                         <UserPlus className="w-3.5 h-3.5 text-blue-600" />
                         <span>
                           {isFull
-                            ? `${meta.label} Full (12/12)`
-                            : `Assign Players to ${meta.label}`}
+                            ? `${meta.label} complet (12/12)`
+                            : `Ajouter des joueurs en ${meta.label}`}
                         </span>
                       </button>
                     </div>
@@ -559,12 +555,12 @@ export function SessionsPage() {
         </>
       )}
 
-      {/* Create Session Modal */}
+      {/* Modale Nouvelle séance */}
       {createOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-md p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-gray-900">New Evening Session</h2>
+              <h2 className="text-lg font-bold text-gray-900">Nouvelle séance du soir</h2>
               <button
                 onClick={() => setCreateOpen(false)}
                 className="p-1 rounded-lg text-gray-400 hover:bg-gray-100"
@@ -575,7 +571,7 @@ export function SessionsPage() {
             <form onSubmit={handleCreateSession} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Session Date
+                  Date de la séance
                 </label>
                 <input
                   type="date"
@@ -587,7 +583,7 @@ export function SessionsPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Start</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Début</label>
                   <input
                     type="time"
                     value={newStart}
@@ -596,7 +592,7 @@ export function SessionsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">End</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Fin</label>
                   <input
                     type="time"
                     value={newEnd}
@@ -606,7 +602,7 @@ export function SessionsPage() {
                 </div>
               </div>
               <div className="rounded-xl bg-blue-50 border border-blue-100 p-3 text-xs text-blue-900">
-                Capacity enforced automatically: <strong>36 players max</strong> (12 Bronze · 12
+                Capacité appliquée automatiquement : <strong>36 joueurs max</strong> (12 Bronze · 12
                 Silver · 12 Or).
               </div>
               <div className="flex justify-end gap-2 pt-2">
@@ -615,14 +611,14 @@ export function SessionsPage() {
                   onClick={() => setCreateOpen(false)}
                   className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700"
                 >
-                  Cancel
+                  Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
                   className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                 >
-                  Create Session
+                  Créer la séance
                 </button>
               </div>
             </form>
@@ -630,18 +626,18 @@ export function SessionsPage() {
         </div>
       )}
 
-      {/* Quick-Assign Slide-Over Drawer (Mobbin Future Pro pattern) */}
+      {/* Tiroir d'affectation rapide */}
       {assignSection && selectedSession && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex justify-end">
           <div className="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
             <div className="p-5 border-b border-gray-100 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-gray-900">
-                  Assign to {SECTION_META[assignSection].label}
+                  Inscrire en {SECTION_META[assignSection].label}
                 </h3>
                 <p className="text-xs text-gray-500">
-                  {selectedSession.sections[assignSection].playerIds.length}/12 in{' '}
-                  {SECTION_META[assignSection].label} · {totalAssigned}/36 total
+                  {selectedSession.sections[assignSection].playerIds.length}/12 en{' '}
+                  {SECTION_META[assignSection].label} · {totalAssigned}/36 au total
                 </p>
               </div>
               <button
@@ -658,7 +654,7 @@ export function SessionsPage() {
                 <input
                   value={poolSearch}
                   onChange={(e) => setPoolSearch(e.target.value)}
-                  placeholder="Search player first or last name…"
+                  placeholder="Rechercher prénom ou nom…"
                   className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-sm"
                 />
               </div>
@@ -673,7 +669,7 @@ export function SessionsPage() {
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >
-                    {t === 'all' ? 'All' : SECTION_META[t].label}
+                    {t === 'all' ? 'Tous' : SECTION_META[t].label}
                   </button>
                 ))}
               </div>
@@ -682,7 +678,7 @@ export function SessionsPage() {
             <div className="flex-1 overflow-y-auto p-4 space-y-2">
               {filteredPool.length === 0 ? (
                 <div className="text-center py-8 text-xs text-gray-400">
-                  No matching players. Add players in the Players tab first.
+                  Aucun joueur trouvé. Ajoutez des joueurs dans l’onglet Joueurs d’abord.
                 </div>
               ) : (
                 filteredPool.map((p) => {
@@ -710,7 +706,7 @@ export function SessionsPage() {
                             </span>
                             {currentAssigned && (
                               <span className="text-[10px] text-blue-600 font-semibold">
-                                Tonight: {SECTION_META[currentAssigned].label}
+                                Ce soir : {SECTION_META[currentAssigned].label}
                               </span>
                             )}
                           </div>
@@ -722,7 +718,7 @@ export function SessionsPage() {
                           onClick={() => handleRemovePlayer(p.id, assignSection)}
                           className="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold cursor-pointer"
                         >
-                          Assigned ✓
+                          Inscrit ✓
                         </button>
                       ) : (
                         <button
@@ -732,12 +728,12 @@ export function SessionsPage() {
                           {currentAssigned ? (
                             <>
                               <ArrowLeftRight className="w-3 h-3" />
-                              Move
+                              Déplacer
                             </>
                           ) : (
                             <>
                               <Plus className="w-3 h-3" />
-                              Add
+                              Ajouter
                             </>
                           )}
                         </button>

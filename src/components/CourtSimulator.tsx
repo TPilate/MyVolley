@@ -8,6 +8,7 @@ import {
   MousePointer2,
   Pause,
   Play,
+  RotateCcw,
   RotateCw,
   Square,
   Trash2,
@@ -23,7 +24,9 @@ import type {
 
 interface CourtSimulatorProps {
   scene: CourtScene;
+  initialScene?: CourtScene;
   onChange?: (next: CourtScene) => void;
+  onReset?: () => void;
   readOnly?: boolean;
   compact?: boolean;
 }
@@ -39,7 +42,7 @@ const TOKEN_STYLE: Record<
   CourtTokenType,
   { fill: string; stroke: string; text: string; r: number; defaultLabel: string }
 > = {
-  playerA: { fill: '#2563EB', stroke: '#FFFFFF', text: '#FFFFFF', r: 4.3, defaultLabel: 'P' },
+  playerA: { fill: '#2563EB', stroke: '#FFFFFF', text: '#FFFFFF', r: 4.3, defaultLabel: 'J' },
   playerB: { fill: '#DC2626', stroke: '#FFFFFF', text: '#FFFFFF', r: 4.3, defaultLabel: 'B' },
   coach: { fill: '#0F172A', stroke: '#FBBF24', text: '#FDE68A', r: 4.4, defaultLabel: 'C' },
   ball: { fill: '#FACC15', stroke: '#1E3A8A', text: '#1E3A8A', r: 2.8, defaultLabel: '' },
@@ -60,14 +63,14 @@ export function createEmptyCourtScene(): CourtScene {
     frames: [
       {
         id: 'f1',
-        label: '1. Setup',
+        label: '1. Placement initial',
         tokens: [
-          { id: 'p4', type: 'playerA', label: 'OH', x: 74, y: 24 },
-          { id: 'p3', type: 'playerA', label: 'MB', x: 76, y: 50 },
-          { id: 'p2', type: 'playerA', label: 'OP', x: 74, y: 76 },
+          { id: 'p4', type: 'playerA', label: 'R4', x: 74, y: 24 },
+          { id: 'p3', type: 'playerA', label: 'C', x: 76, y: 50 },
+          { id: 'p2', type: 'playerA', label: 'Pt', x: 74, y: 76 },
           { id: 'p5', type: 'playerA', label: 'L', x: 34, y: 26 },
           { id: 'p6', type: 'playerA', label: 'P6', x: 30, y: 50 },
-          { id: 'p1', type: 'playerA', label: 'S', x: 36, y: 74 },
+          { id: 'p1', type: 'playerA', label: 'P', x: 36, y: 74 },
           { id: 'b1', type: 'ball', label: '', x: 168, y: 50 },
           { id: 'c1', type: 'coach', label: 'C', x: 90, y: 6 },
         ],
@@ -78,14 +81,28 @@ export function createEmptyCourtScene(): CourtScene {
   };
 }
 
+function cloneScene(s: CourtScene): CourtScene {
+  return JSON.parse(JSON.stringify(s));
+}
+
 export function CourtSimulator({
   scene,
+  initialScene,
   onChange,
+  onReset,
   readOnly = false,
   compact = false,
 }: CourtSimulatorProps) {
   const safeScene: CourtScene =
     scene && scene.frames && scene.frames.length > 0 ? scene : createEmptyCourtScene();
+
+  // Keep a fallback initial snapshot in case the parent doesn't supply initialScene
+  const fallbackInitialRef = useRef<CourtScene>(cloneScene(initialScene || safeScene));
+  useEffect(() => {
+    if (initialScene) {
+      fallbackInitialRef.current = cloneScene(initialScene);
+    }
+  }, [initialScene]);
 
   const [activeFrameIdx, setActiveFrameIdx] = useState(0);
   const [tool, setTool] = useState<ToolMode>('select');
@@ -104,9 +121,8 @@ export function CourtSimulator({
     y2: number;
   } | null>(null);
 
-  // Playback animation state
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playProgress, setPlayProgress] = useState(0); // 0..(frames.length-1)
+  const [playProgress, setPlayProgress] = useState(0);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const frameCount = safeScene.frames.length;
@@ -141,7 +157,6 @@ export function CourtSimulator({
     return () => cancelAnimationFrame(rafId);
   }, [isPlaying, frameCount]);
 
-  // Compute interpolated tokens during playback
   const renderedFrame = useMemo(() => {
     if (!isPlaying || frameCount < 2) {
       return activeFrame;
@@ -255,7 +270,7 @@ export function CourtSimulator({
               y: Math.min(draftZone.y1, draftZone.y2),
               width: w,
               height: h,
-              label: 'Target',
+              label: 'Cible',
               color: 'rgba(37, 99, 235, 0.24)',
             },
           ],
@@ -302,12 +317,25 @@ export function CourtSimulator({
     });
   };
 
+  const handleResetPositions = () => {
+    if (readOnly) return;
+    setIsPlaying(false);
+    setPlayProgress(0);
+    setActiveFrameIdx(0);
+    setSelectedTokenId(null);
+    if (onReset) {
+      onReset();
+    } else if (onChange) {
+      onChange(cloneScene(initialScene || fallbackInitialRef.current));
+    }
+  };
+
   const addKeyframe = () => {
     if (!onChange || readOnly) return;
     setIsPlaying(false);
     const cloned: CourtFrame = {
       id: `f_${Date.now().toString(36)}`,
-      label: `${frameCount + 1}. Next Step`,
+      label: `${frameCount + 1}. Étape suivante`,
       tokens: activeFrame.tokens.map((t) => ({ ...t })),
       arrows: [],
       zones: activeFrame.zones.map((z) => ({ ...z })),
@@ -325,7 +353,6 @@ export function CourtSimulator({
   };
 
   const rotateTeamAClockwise = () => {
-    // Rotate up to 6 Team A players clockwise around the left court center (52, 50)
     const teamA = activeFrame.tokens.filter((t) => t.type === 'playerA');
     if (teamA.length < 2) return;
     const cx = 52;
@@ -351,17 +378,17 @@ export function CourtSimulator({
 
   return (
     <div className="space-y-2.5">
-      {/* Editor Toolbar */}
+      {/* Barre d'outils éditeur */}
       {!readOnly && (
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
-          {/* Interaction Modes */}
+          {/* Modes d'interaction */}
           <div className="flex items-center gap-1 flex-wrap">
             {(
               [
-                { id: 'select', label: 'Move', icon: MousePointer2 },
-                { id: 'arrow_ball', label: 'Pass/Ball', icon: ArrowRight },
-                { id: 'arrow_move', label: 'Run Path', icon: ArrowRight },
-                { id: 'arrow_attack', label: 'Spike', icon: ArrowRight },
+                { id: 'select', label: 'Déplacer', icon: MousePointer2 },
+                { id: 'arrow_ball', label: 'Passe / Balle', icon: ArrowRight },
+                { id: 'arrow_move', label: 'Course', icon: ArrowRight },
+                { id: 'arrow_attack', label: 'Attaque', icon: ArrowRight },
                 { id: 'zone', label: 'Zone', icon: Square },
               ] as const
             ).map((item) => {
@@ -387,21 +414,21 @@ export function CourtSimulator({
             })}
           </div>
 
-          {/* Add Tokens */}
+          {/* Ajout pions + Rotation + Réinitialiser */}
           <div className="flex items-center gap-1 flex-wrap">
             <button
               type="button"
               onClick={() => addToken('playerA')}
               className="px-2 py-1.5 rounded-lg bg-blue-600 text-white text-[11px] font-semibold hover:bg-blue-700 cursor-pointer"
             >
-              + Team A
+              + Équipe A
             </button>
             <button
               type="button"
               onClick={() => addToken('playerB')}
               className="px-2 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-semibold hover:bg-red-700 cursor-pointer"
             >
-              + Team B
+              + Équipe B
             </button>
             <button
               type="button"
@@ -415,28 +442,37 @@ export function CourtSimulator({
               onClick={() => addToken('ball')}
               className="px-2 py-1.5 rounded-lg bg-yellow-400 text-blue-950 text-[11px] font-semibold hover:bg-yellow-300 cursor-pointer"
             >
-              + Ball
+              + Ballon
             </button>
             <button
               type="button"
               onClick={() => addToken('cone')}
               className="px-2 py-1.5 rounded-lg bg-orange-500 text-white text-[11px] font-semibold hover:bg-orange-600 cursor-pointer"
             >
-              + Cone
+              + Plot
             </button>
             <button
               type="button"
               onClick={rotateTeamAClockwise}
-              title="Rotate Team A clockwise"
+              title="Rotation horaire de l'équipe A"
               className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 text-[11px] font-semibold cursor-pointer"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              Rotate
+              Rotation
+            </button>
+            <button
+              type="button"
+              onClick={handleResetPositions}
+              title="Remettre tous les joueurs à leur position d'origine"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100 text-[11px] font-semibold cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Réinitialiser
             </button>
             <button
               type="button"
               onClick={undoLastDrawing}
-              title="Undo last arrow or zone"
+              title="Annuler la dernière flèche ou zone"
               className="p-1.5 rounded-lg bg-white border border-gray-200 text-gray-600 hover:bg-gray-100 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5" />
@@ -444,7 +480,7 @@ export function CourtSimulator({
             <button
               type="button"
               onClick={() => onChange?.({ ...safeScene, showZones: !safeScene.showZones })}
-              title="Toggle Zones 1–6"
+              title="Afficher / masquer les zones 1 à 6"
               className={`p-1.5 rounded-lg border cursor-pointer ${
                 safeScene.showZones
                   ? 'bg-blue-50 border-blue-200 text-blue-700'
@@ -457,12 +493,12 @@ export function CourtSimulator({
         </div>
       )}
 
-      {/* Selected Token Quick Label / Delete Strip */}
+      {/* Bandeau pion sélectionné */}
       {!readOnly && selectedToken && (
         <div className="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
             <Circle className="w-3.5 h-3.5 text-blue-600 fill-blue-600" />
-            <span className="font-semibold text-blue-900">Selected Token Label:</span>
+            <span className="font-semibold text-blue-900">Étiquette du pion sélectionné :</span>
             <input
               value={selectedToken.label}
               maxLength={4}
@@ -483,12 +519,12 @@ export function CourtSimulator({
             className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-red-200 text-red-600 hover:bg-red-50 font-semibold cursor-pointer"
           >
             <Trash2 className="w-3 h-3" />
-            Remove
+            Supprimer
           </button>
         </div>
       )}
 
-      {/* Regulation 9m x 18m Interactive SVG Court */}
+      {/* Terrain réglementaire SVG 9m x 18m */}
       <div className="relative rounded-2xl overflow-hidden border border-slate-300 shadow-sm bg-[#1E4E8C] select-none">
         <svg
           ref={svgRef}
@@ -534,10 +570,8 @@ export function CourtSimulator({
             </marker>
           </defs>
 
-          {/* Free Zone Surround */}
           <rect x="0" y="0" width="180" height="100" fill="#1E56A0" />
 
-          {/* Regulation 18m x 9m Hardwood Court Surface */}
           <rect
             x="15"
             y="12"
@@ -548,13 +582,10 @@ export function CourtSimulator({
             strokeWidth="1.2"
           />
 
-          {/* Subtle Front-Zone Tint */}
           <rect x="65" y="12.6" width="50" height="74.8" fill="#DF9A57" opacity="0.55" />
 
-          {/* 3-Meter Attack Lines */}
           <line x1="65" y1="12" x2="65" y2="88" stroke="#FFFFFF" strokeWidth="1" />
           <line x1="115" y1="12" x2="115" y2="88" stroke="#FFFFFF" strokeWidth="1" />
-          {/* Attack line coach extensions */}
           <line
             x1="65"
             y1="7"
@@ -592,7 +623,6 @@ export function CourtSimulator({
             strokeDasharray="1.5 1.5"
           />
 
-          {/* Centerline & Net + Antennas */}
           <line x1="90" y1="10" x2="90" y2="90" stroke="#0F172A" strokeWidth="2" />
           <line
             x1="90"
@@ -606,17 +636,14 @@ export function CourtSimulator({
           <circle cx="90" cy="11" r="1.4" fill="#EF4444" stroke="#FFFFFF" strokeWidth="0.5" />
           <circle cx="90" cy="89" r="1.4" fill="#EF4444" stroke="#FFFFFF" strokeWidth="0.5" />
 
-          {/* Optional Regulation Zones 1–6 Overlay */}
           {safeScene.showZones && (
             <g opacity="0.32" fontSize="5" fontWeight="700" fill="#7C2D12" textAnchor="middle">
-              {/* Left side facing net */}
               <text x="38" y="26">Z5</text>
               <text x="38" y="52">Z6</text>
               <text x="38" y="78">Z1</text>
               <text x="77" y="26">Z4</text>
               <text x="77" y="52">Z3</text>
               <text x="77" y="78">Z2</text>
-              {/* Right side facing net */}
               <text x="103" y="26">Z2</text>
               <text x="103" y="52">Z3</text>
               <text x="103" y="78">Z4</text>
@@ -626,7 +653,6 @@ export function CourtSimulator({
             </g>
           )}
 
-          {/* Highlighted Target Zones */}
           {renderedFrame.zones.map((z) => (
             <g key={z.id}>
               <rect
@@ -655,7 +681,6 @@ export function CourtSimulator({
             </g>
           ))}
 
-          {/* Draft Zone */}
           {draftZone && (
             <rect
               x={Math.min(draftZone.x1, draftZone.x2)}
@@ -669,7 +694,6 @@ export function CourtSimulator({
             />
           )}
 
-          {/* Arrows (Pass, Movement, Attack) */}
           {renderedFrame.arrows.map((a) => (
             <line
               key={a.id}
@@ -685,7 +709,6 @@ export function CourtSimulator({
             />
           ))}
 
-          {/* Draft Arrow */}
           {draftArrow && (
             <line
               x1={draftArrow.x1}
@@ -699,7 +722,6 @@ export function CourtSimulator({
             />
           )}
 
-          {/* Tokens (Players, Coaches, Balls, Carts, Cones) */}
           {renderedFrame.tokens.map((tk) => {
             const st = TOKEN_STYLE[tk.type];
             const isSelected = !readOnly && selectedTokenId === tk.id;
@@ -707,7 +729,9 @@ export function CourtSimulator({
               <g
                 key={tk.id}
                 transform={`translate(${tk.x}, ${tk.y})`}
-                className={!readOnly && tool === 'select' ? 'cursor-grab active:cursor-grabbing' : ''}
+                className={
+                  !readOnly && tool === 'select' ? 'cursor-grab active:cursor-grabbing' : ''
+                }
                 onPointerDown={(e) => {
                   if (readOnly || tool !== 'select' || isPlaying) return;
                   e.stopPropagation();
@@ -743,12 +767,7 @@ export function CourtSimulator({
                     strokeWidth="0.7"
                   />
                 ) : (
-                  <circle
-                    r={st.r}
-                    fill={st.fill}
-                    stroke={st.stroke}
-                    strokeWidth="0.9"
-                  />
+                  <circle r={st.r} fill={st.fill} stroke={st.stroke} strokeWidth="0.9" />
                 )}
                 {tk.label && tk.type !== 'cone' && (
                   <text
@@ -767,17 +786,16 @@ export function CourtSimulator({
           })}
         </svg>
 
-        {/* Floating Frame Label Badge */}
         {!compact && (
           <div className="absolute bottom-2 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-xs">
             {isPlaying
-              ? `Playing: ${safeScene.frames[Math.min(Math.floor(playProgress), frameCount - 1)].label}`
+              ? `Lecture : ${safeScene.frames[Math.min(Math.floor(playProgress), frameCount - 1)].label}`
               : activeFrame.label}
           </div>
         )}
       </div>
 
-      {/* Multi-Frame Keyframe Animation Strip */}
+      {/* Frise d'animation multi-étapes */}
       {!compact && (
         <div className="flex flex-wrap items-center justify-between gap-2 bg-white border border-gray-200 rounded-xl p-2">
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -799,7 +817,7 @@ export function CourtSimulator({
                 }`}
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span>{isPlaying ? 'Pause' : 'Play'}</span>
+                <span>{isPlaying ? 'Pause' : 'Lire'}</span>
               </button>
             )}
 
@@ -828,7 +846,7 @@ export function CourtSimulator({
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-dashed border-gray-300 hover:border-blue-500 hover:text-blue-600 text-xs font-semibold text-gray-600 cursor-pointer"
               >
                 <CopyPlus className="w-3.5 h-3.5" />
-                Add Step
+                Ajouter étape
               </button>
             )}
           </div>
@@ -839,14 +857,14 @@ export function CourtSimulator({
                 value={activeFrame.label}
                 onChange={(e) => updateFrame((f) => ({ ...f, label: e.target.value }))}
                 maxLength={40}
-                className="px-2 py-1 rounded-lg border border-gray-200 text-xs w-36"
-                placeholder="Step label"
+                className="px-2 py-1 rounded-lg border border-gray-200 text-xs w-40"
+                placeholder="Nom de l'étape"
               />
               {frameCount > 1 && (
                 <button
                   type="button"
                   onClick={deleteActiveFrame}
-                  title="Delete current step"
+                  title="Supprimer cette étape"
                   className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -856,7 +874,7 @@ export function CourtSimulator({
           ) : (
             <div className="flex items-center gap-2 text-[11px] text-gray-500 px-1">
               <Eye className="w-3.5 h-3.5" />
-              <span>9m × 18m Court</span>
+              <span>Terrain 9m × 18m</span>
             </div>
           )}
         </div>

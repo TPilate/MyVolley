@@ -1,7 +1,7 @@
 [
   {
     "id": "tpl-bronze-foundations",
-    "title": "Bronze Foundations — Serve, W-Receive & 3-Contact Rhythm",
+    "title": "Fondamentaux Bronze — Service, Réception en W & 3 touches",
     "section": "bronze",
     "targetDurationMinutes": 105,
     "focusSkills": [
@@ -9,12 +9,12 @@
       "pass",
       "set"
     ],
-    "summary": "Balanced 19:00–20:45 Bronze session emphasizing safe warm-up, repeatable overhand serves, clean forearm platform angles, and 3-contact rally building.",
+    "summary": "Séance Bronze équilibrée 19h00–20h45 axée sur un échauffement sûr, des services réguliers, des angles de plateau propres et la construction d'échanges en 3 touches.",
     "blocks": [
       {
         "blockId": "b-1",
         "exerciseId": "ex-warmup-dynamic-prehab",
-        "title": "Volleyball Dynamic Mobility & Shoulder/Landing Prehab",
+        "title": "Mobilité dynamique & prévention épaules / réceptions de saut",
         "phase": "warmup",
         "targetSkills": [
           "defense",
@@ -22,57 +22,57 @@
           "block"
         ],
         "durationMinutes": 15,
-        "customNotes": "Focus on soft two-foot landings and light shoulder mobility."
+        "customNotes": "Priorité aux atterrissages silencieux sur deux pieds et à la mobilité douce des épaules."
       },
       {
         "blockId": "b-2",
         "exerciseId": "ex-serve-topspin-mechanics",
-        "title": "Simplified Serve Toss & Contact Mechanics (Bronze)",
+        "title": "Mécanique simplifiée du lancer & contact au service (Bronze)",
         "phase": "technical",
         "targetSkills": [
           "serve"
         ],
         "durationMinutes": 15,
-        "customNotes": "Start at 5m line and back up after 3 clean serves."
+        "customNotes": "Démarre à 5 m du filet puis recule après 3 services propres consécutifs."
       },
       {
         "blockId": "b-3",
         "exerciseId": "ex-pass-angle-drop-step",
-        "title": "Platform Angles & Lateral Drop-Step Passing",
+        "title": "Angles de plateau & pas de dégagement latéral en réception",
         "phase": "technical",
         "targetSkills": [
           "pass"
         ],
         "durationMinutes": 15,
-        "customNotes": "Emphasize thumbs down & dropping the inside shoulder."
+        "customNotes": "Insiste sur les pouces vers le bas et l'abaissement de l'épaule intérieure."
       },
       {
         "blockId": "b-4",
         "exerciseId": "ex-pass-w-formation-bronze",
-        "title": "W-Formation Serve-Receive & Free-Ball Transition (Bronze)",
+        "title": "Réception en W & transition balle gratuite (Bronze)",
         "phase": "tactical",
         "targetSkills": [
           "pass",
           "set"
         ],
         "durationMinutes": 15,
-        "customNotes": "Coach tosses free balls first, then easy serves."
+        "customNotes": "Le coach lance d'abord des balles gratuites, puis des services faciles."
       },
       {
         "blockId": "b-5",
         "exerciseId": "ex-set-triangle-hands",
-        "title": "High-Hands Triangle Setting & Square-Up",
+        "title": "Passe haute en triangle & orientation face à la cible",
         "phase": "technical",
         "targetSkills": [
           "set"
         ],
         "durationMinutes": 15,
-        "customNotes": "Keep sets high to Zone 4 so hitters have time."
+        "customNotes": "Garde des passes hautes en zone 4 pour laisser le temps aux attaquants."
       },
       {
         "blockId": "b-6",
         "exerciseId": "ex-game-bronze-mini-3v3-catch-set",
-        "title": "Bronze 3v3 Narrow-Court Rally Builder",
+        "title": "Mini-volley 3 vs 3 sur terrain étroit (Bronze)",
         "phase": "game",
         "targetSkills": [
           "pass",
@@ -80,24 +80,24 @@
           "serve"
         ],
         "durationMinutes": 20,
-        "customNotes": "Two parallel 3v3 courts; +1 bonus point for every 3-contact play."
+        "customNotes": "Deux terrains 3 vs 3 en parallèle ; +1 point bonus pour chaque action en 3 touches."
       },
       {
         "blockId": "b-7",
         "exerciseId": "ex-cooldown-stretch-debrief",
-        "title": "Active Cooldown, Mobility & Coach Handoff Debrief",
+        "title": "Retour au calme actif, mobilité & débriefing passation coachs",
         "phase": "cooldown",
         "targetSkills": [
           "defense"
         ],
         "durationMinutes": 10,
-        "customNotes": "Quick stretches + ask 2 players for one takeaway."
+        "customNotes": "Étirements rapides + demande à 2 joueurs un point retenu ce soir."
       }
     ]
   },
   {
     "id": "tpl-silver-receive-attack",
-    "title": "Silver Core — Serve-Receive, Transition & Team Wash",
+    "title": "Socle Silver — Réception, Transition & Wash collectif",
     "section": "silver",
     "targetDurationMinutes": 105,
     "focusSkills": [
@@ -106,12 +106,12 @@
       "block",
       "defense"
     ],
-    "summary": "High-touch 19:00–20:45 Silver blueprint connecting live serve-receive directly into pin attacking, double-block closing, and competitive Wash rallies.",
+    "summary": "Trame Silver 19h00–20h45 à haut volume de touches reliant la réception réelle à l'attaque aux ailes, la fermeture du double contre et les échanges compétitifs Wash.",
     "blocks": [
       {
         "blockId": "b-1",
         "exerciseId": "ex-warmup-butterflies",
-        "title": "Butterflies (Continuous Pass–Set–Cover Warmup)",
+        "title": "Papillon (échauffement continu service–réception–passe)",
         "phase": "warmup",
         "targetSkills": [
           "pass",
@@ -119,24 +119,24 @@
           "set"
         ],
         "durationMinutes": 15,
-        "customNotes": "Keep 3 balls moving smoothly with loud calls."
+        "customNotes": "Garde 3 ballons en circulation fluide avec des annonces vocales fortes."
       },
       {
         "blockId": "b-2",
         "exerciseId": "ex-pass-serve-receive-points",
-        "title": "Receive Serve for Points (0–3 Quality Scoring)",
+        "title": "Réception notée aux points (barème qualité 0–3)",
         "phase": "tactical",
         "targetSkills": [
           "pass",
           "serve"
         ],
         "durationMinutes": 15,
-        "customNotes": "Goal: 2.0+ average on the 0–3 passing scale."
+        "customNotes": "Objectif : moyenne ≥ 2,0 sur le barème de réception 0–3."
       },
       {
         "blockId": "b-3",
         "exerciseId": "ex-spike-incoming-transition",
-        "title": "Incoming! (Pass–Transition–Attack Timing)",
+        "title": "Incoming ! (enchaînement réception–retrait–attaque)",
         "phase": "tactical",
         "targetSkills": [
           "spike",
@@ -144,23 +144,23 @@
           "defense"
         ],
         "durationMinutes": 15,
-        "customNotes": "Finish pass cleanly, then peel behind the 3m line fast."
+        "customNotes": "Termine la réception proprement, puis dégage vite derrière la ligne des 3 m."
       },
       {
         "blockId": "b-4",
         "exerciseId": "ex-block-double-close-footwork",
-        "title": "Double-Block Pin Closing & Seam Sealing",
+        "title": "Fermeture du double contre aux ailes & verrouillage de l'intervalle",
         "phase": "technical",
         "targetSkills": [
           "block"
         ],
         "durationMinutes": 15,
-        "customNotes": "Pin holds line; Middle executes 3-step crossover to seal seam."
+        "customNotes": "L'ailier tient la ligne ; le central fait son 3 pas croisé pour fermer l'intervalle."
       },
       {
         "blockId": "b-5",
         "exerciseId": "ex-pass-receive-attack-cover",
-        "title": "Receive Serve, Attack, and Hitter Coverage",
+        "title": "Réception, attaque & soutien d'attaque collectif",
         "phase": "tactical",
         "targetSkills": [
           "pass",
@@ -168,12 +168,12 @@
           "defense"
         ],
         "durationMinutes": 15,
-        "customNotes": "All non-hitters sprint into tight coverage semicircle."
+        "customNotes": "Tous les non-attaquants sprintent en demi-cercle de soutien serré."
       },
       {
         "blockId": "b-6",
         "exerciseId": "ex-game-team-wash",
-        "title": "Team Wash (Must Win 2-of-2 / Serve + Free Ball)",
+        "title": "Wash collectif (gagner 2 ballons sur 2 : Service + Balle gratuite)",
         "phase": "game",
         "targetSkills": [
           "pass",
@@ -184,24 +184,24 @@
           "serve"
         ],
         "durationMinutes": 20,
-        "customNotes": "Must win Serve + Free Ball to earn 1 Wash point."
+        "customNotes": "Il faut gagner Service + Balle gratuite pour marquer 1 point Wash."
       },
       {
         "blockId": "b-7",
         "exerciseId": "ex-cooldown-stretch-debrief",
-        "title": "Active Cooldown, Mobility & Coach Handoff Debrief",
+        "title": "Retour au calme actif, mobilité & débriefing passation coachs",
         "phase": "cooldown",
         "targetSkills": [
           "defense"
         ],
         "durationMinutes": 10,
-        "customNotes": "Shoulder/calf stretch + log Shared & Personal notes."
+        "customNotes": "Étirements épaules/mollets + saisie des notes partagée et personnelle."
       }
     ]
   },
   {
     "id": "tpl-or-high-tempo",
-    "title": "Or Performance — Quick Offense, Block Channeling & Transition",
+    "title": "Performance Or — Jeu rapide, Contre canalisé & Transition",
     "section": "or",
     "targetDurationMinutes": 105,
     "focusSkills": [
@@ -211,12 +211,12 @@
       "defense",
       "serve"
     ],
-    "summary": "Match-intensity 19:00–20:45 Or training focused on 3-option quick offense, block-defense channeling, clutch serving, and continuous 6v6 transition waves.",
+    "summary": "Séance Or 19h00–20h45 à intensité match axée sur l'attaque rapide à 3 options, la coordination contre–défense, le service décisif et les vagues continues de transition 6 vs 6.",
     "blocks": [
       {
         "blockId": "b-1",
         "exerciseId": "ex-warmup-partner-pepper",
-        "title": "Progressive Partner & 3-Player Pepper",
+        "title": "Pepper progressif en duo et en trio",
         "phase": "warmup",
         "targetSkills": [
           "pass",
@@ -224,23 +224,23 @@
           "defense"
         ],
         "durationMinutes": 10,
-        "customNotes": "Progress quickly into controlled downball pepper."
+        "customNotes": "Passe rapidement au pepper avec attaques contrôlées pieds au sol."
       },
       {
         "blockId": "b-2",
         "exerciseId": "ex-serve-pressure-clutch",
-        "title": "Clutch Serving Pressure (24–24 Simulation)",
+        "title": "Service sous pression (simulation 24–24)",
         "phase": "game",
         "targetSkills": [
           "serve"
         ],
         "durationMinutes": 10,
-        "customNotes": "24–24 clutch serving into called seams (Zone 5/6 & short Zone 2)."
+        "customNotes": "Services sous pression 24–24 dans les intervalles annoncés (zone 5/6 & zone 2 courte)."
       },
       {
         "blockId": "b-3",
         "exerciseId": "ex-set-decision-making",
-        "title": "Setter Decision-Making vs. Live Middle Blocker",
+        "title": "Prise de décision du passeur face au central adverse",
         "phase": "tactical",
         "targetSkills": [
           "set",
@@ -248,12 +248,12 @@
           "block"
         ],
         "durationMinutes": 15,
-        "customNotes": "Setter reads opposing MB and isolates 1-on-1 attackers."
+        "customNotes": "Le passeur lit le central adverse et isole un attaquant en 1 contre 1."
       },
       {
         "blockId": "b-4",
         "exerciseId": "ex-spike-quick-middle-combo",
-        "title": "Serve-Receive with Quick Middle & 3-Option Attack (Or)",
+        "title": "Réception avec 1er temps central & attaque à 3 options (Or)",
         "phase": "tactical",
         "targetSkills": [
           "spike",
@@ -261,24 +261,24 @@
           "pass"
         ],
         "durationMinutes": 20,
-        "customNotes": "Live serve-receive into 1-tempo middle + fast pins."
+        "customNotes": "Réception réelle enchaînée en 1er temps central + passes rapides aux ailes."
       },
       {
         "blockId": "b-5",
         "exerciseId": "ex-block-channel-defense",
-        "title": "Block-Defense Channeling (Block Line, Dig Cross)",
+        "title": "Coordination contre–défense (fermer ligne, défendre diagonale)",
         "phase": "tactical",
         "targetSkills": [
           "block",
           "defense"
         ],
         "durationMinutes": 15,
-        "customNotes": "Double block seals line; perimeter defense funnels cross-court."
+        "customNotes": "Le double contre ferme la ligne ; la défense en périmètre récupère la diagonale."
       },
       {
         "blockId": "b-6",
         "exerciseId": "ex-game-transition-6v6-offense-defense",
-        "title": "Continuous Offense-to-Defense Transition Waves (Or)",
+        "title": "Vagues continues de transition attaque–défense 6 vs 6 (Or)",
         "phase": "game",
         "targetSkills": [
           "defense",
@@ -287,18 +287,18 @@
           "set"
         ],
         "durationMinutes": 25,
-        "customNotes": "High-tempo 6v6 transition waves; +2 pts for middle/pipe kills."
+        "customNotes": "Vagues de transition 6 vs 6 haute intensité ; +2 pts sur attaque centre ou pipe."
       },
       {
         "blockId": "b-7",
         "exerciseId": "ex-cooldown-stretch-debrief",
-        "title": "Active Cooldown, Mobility & Coach Handoff Debrief",
+        "title": "Retour au calme actif, mobilité & débriefing passation coachs",
         "phase": "cooldown",
         "targetSkills": [
           "defense"
         ],
         "durationMinutes": 10,
-        "customNotes": "Mobility cooldown + coach handoff notes for next week."
+        "customNotes": "Retour au calme mobilité + notes de passation pour le coach de la semaine suivante."
       }
     ]
   }

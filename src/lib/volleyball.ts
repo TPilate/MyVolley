@@ -2,6 +2,7 @@ import type {
   CoachPermissions,
   ExercisePhase,
   Player,
+  PlayerPosition,
   PlayerStats,
   SectionTier,
   Session,
@@ -61,22 +62,31 @@ export const SECTION_META: Record<
 };
 
 export const SKILL_META: Record<SkillKey, { label: string; short: string; color: string }> = {
-  spike: { label: 'Spike', short: 'SPK', color: '#EF4444' },
-  pass: { label: 'Pass', short: 'PAS', color: '#2563EB' },
-  serve: { label: 'Serve', short: 'SRV', color: '#F59E0B' },
-  set: { label: 'Set', short: 'SET', color: '#8B5CF6' },
-  block: { label: 'Block', short: 'BLK', color: '#0EA5E9' },
-  defense: { label: 'Defense', short: 'DEF', color: '#10B981' },
+  spike: { label: 'Attaque', short: 'ATT', color: '#EF4444' },
+  pass: { label: 'Réception', short: 'RÉC', color: '#2563EB' },
+  serve: { label: 'Service', short: 'SRV', color: '#F59E0B' },
+  set: { label: 'Passe', short: 'PAS', color: '#8B5CF6' },
+  block: { label: 'Bloc', short: 'BLK', color: '#0EA5E9' },
+  defense: { label: 'Défense', short: 'DÉF', color: '#10B981' },
 };
 
 export const SKILL_KEYS: SkillKey[] = ['spike', 'pass', 'serve', 'set', 'block', 'defense'];
 
+export const POSITION_LABELS: Record<PlayerPosition, string> = {
+  'all-round': 'Polyvalent',
+  setter: 'Passeur',
+  outside: 'Récep-Attaquant',
+  middle: 'Central',
+  opposite: 'Pointu',
+  libero: 'Libéro',
+};
+
 export const PHASE_META: Record<ExercisePhase, { label: string; color: string }> = {
-  warmup: { label: 'Warm-up', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  technical: { label: 'Technical', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-  tactical: { label: 'Tactical', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-  game: { label: 'Game / Match', color: 'bg-amber-50 text-amber-800 border-amber-200' },
-  cooldown: { label: 'Cool-down', color: 'bg-slate-100 text-slate-700 border-slate-200' },
+  warmup: { label: 'Échauffement', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  technical: { label: 'Technique', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  tactical: { label: 'Tactique', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  game: { label: 'Jeu / Match', color: 'bg-amber-50 text-amber-800 border-amber-200' },
+  cooldown: { label: 'Retour au calme', color: 'bg-slate-100 text-slate-700 border-slate-200' },
 };
 
 export const SESSION_DEFAULT_START = '19:00';
@@ -121,7 +131,6 @@ export function computeOverallGrade(stats: PlayerStats, override?: number | null
   if (typeof override === 'number' && Number.isFinite(override)) {
     return Math.max(1, Math.min(99, Math.round(override)));
   }
-  // Balanced composite: Pass & Spike slightly higher weight in recreational/club volleyball
   const weighted =
     stats.pass * 0.2 +
     stats.spike * 0.2 +
@@ -178,21 +187,20 @@ export function canAssignPlayerToSection(
 ): { ok: boolean; reason?: string } {
   const currentList = session.sections[targetSection].playerIds;
   if (currentList.includes(playerId)) {
-    return { ok: false, reason: 'Player is already assigned to this section.' };
+    return { ok: false, reason: 'Ce joueur est déjà inscrit dans cette section.' };
   }
   if (currentList.length >= MAX_PLAYERS_PER_SECTION) {
     return {
       ok: false,
-      reason: `${SECTION_META[targetSection].label} is full (${MAX_PLAYERS_PER_SECTION}/${MAX_PLAYERS_PER_SECTION} max).`,
+      reason: `La section ${SECTION_META[targetSection].label} est complète (${MAX_PLAYERS_PER_SECTION}/${MAX_PLAYERS_PER_SECTION} max).`,
     };
   }
-  // Check if moving from another section in the same session vs adding new
   const alreadyInSession = SECTION_TIERS.some((t) => session.sections[t].playerIds.includes(playerId));
   const total = getSessionTotalPlayers(session);
   if (!alreadyInSession && total >= MAX_PLAYERS_PER_SESSION) {
     return {
       ok: false,
-      reason: `Session is full (${MAX_PLAYERS_PER_SESSION}/${MAX_PLAYERS_PER_SESSION} players max).`,
+      reason: `La séance est complète (${MAX_PLAYERS_PER_SESSION}/${MAX_PLAYERS_PER_SESSION} joueurs max).`,
     };
   }
   return { ok: true };
@@ -282,14 +290,14 @@ export function computeTrainingTimeline(
 }
 
 export function formatRelativeDate(isoDate: string | null): string {
-  if (!isoDate) return 'Never played';
+  if (!isoDate) return 'Jamais joué';
   const dateOnly = isoDate.slice(0, 10);
   const d = new Date(`${dateOnly}T12:00:00`);
   if (Number.isNaN(d.getTime())) return isoDate;
   const now = new Date();
   const diffDays = Math.round((now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
-  if (diffDays === 0) return 'Today';
-  if (diffDays === 1) return 'Yesterday';
-  if (diffDays > 1 && diffDays < 14) return `${diffDays}d ago`;
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  if (diffDays === 0) return "Aujourd'hui";
+  if (diffDays === 1) return 'Hier';
+  if (diffDays > 1 && diffDays < 14) return `Il y a ${diffDays} j`;
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
 }

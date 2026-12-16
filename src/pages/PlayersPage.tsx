@@ -20,6 +20,7 @@ import {
   computeFocusAreas,
   computeOverallGrade,
   formatRelativeDate,
+  POSITION_LABELS,
   SECTION_META,
   SECTION_TIERS,
   SKILL_KEYS,
@@ -61,7 +62,6 @@ export function PlayersPage() {
   const [sortBy, setSortBy] = useState<'ovr' | 'name' | 'lastPlayed' | SkillKey>('ovr');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
 
-  // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPlayer, setEditingPlayer] = useState<Player | null>(null);
   const [firstName, setFirstName] = useState('');
@@ -130,7 +130,7 @@ export function PlayersPage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!firstName.trim() || !lastName.trim()) {
-      setFormError('First name and last name are both required.');
+      setFormError('Le prénom et le nom sont tous les deux obligatoires.');
       return;
     }
     setSaving(true);
@@ -159,7 +159,7 @@ export function PlayersPage() {
       );
       setModalOpen(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Failed to save player.');
+      setFormError(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde du joueur.');
     } finally {
       setSaving(false);
     }
@@ -167,7 +167,7 @@ export function PlayersPage() {
 
   const handleDelete = async () => {
     if (!editingPlayer || !canDelete) return;
-    if (!window.confirm(`Delete ${editingPlayer.firstName} ${editingPlayer.lastName}?`)) return;
+    if (!window.confirm(`Supprimer ${editingPlayer.firstName} ${editingPlayer.lastName} ?`)) return;
     setSaving(true);
     try {
       await deletePlayer(editingPlayer.id);
@@ -183,7 +183,9 @@ export function PlayersPage() {
       .filter((p) => {
         if (sectionFilter !== 'all' && p.defaultSection !== sectionFilter) return false;
         if (!q) return true;
-        return `${p.firstName} ${p.lastName} ${p.preferredPosition}`.toLowerCase().includes(q);
+        return `${p.firstName} ${p.lastName} ${POSITION_LABELS[p.preferredPosition] || p.preferredPosition}`
+          .toLowerCase()
+          .includes(q);
       })
       .sort((a, b) => {
         if (sortBy === 'ovr') return b.overallGrade - a.overallGrade;
@@ -201,7 +203,6 @@ export function PlayersPage() {
   );
   const liveFocus = computeFocusAreas(stats);
 
-  // Recent sessions attended by currently inspected player
   const playerSessions = useMemo(() => {
     if (!editingPlayer) return [];
     return sessions
@@ -214,13 +215,12 @@ export function PlayersPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Players & Skill Cards</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Joueurs & Cartes de stats</h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            Track first & last names, grades, video-game stats, focus areas, and last session
-            played.
+            Suivez les prénoms/noms, niveaux, statistiques façon jeu vidéo, axes à travailler et
+            dernière présence en séance.
           </p>
         </div>
         {canCreate && (
@@ -229,12 +229,12 @@ export function PlayersPage() {
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            Add Player
+            Ajouter un joueur
           </button>
         )}
       </div>
 
-      {/* Toolbar (Bleacher Report segmented switcher + Hevy filters) */}
+      {/* Barre de filtres */}
       <div className="bg-white border border-gray-200 rounded-2xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-center gap-2 flex-wrap">
           <div className="inline-flex rounded-xl bg-gray-100 p-1">
@@ -248,7 +248,7 @@ export function PlayersPage() {
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                {tier === 'all' ? `All (${players.length})` : SECTION_META[tier].label}
+                {tier === 'all' ? `Tous (${players.length})` : SECTION_META[tier].label}
               </button>
             ))}
           </div>
@@ -258,7 +258,7 @@ export function PlayersPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search first or last name…"
+              placeholder="Rechercher un prénom ou un nom…"
               className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
           </div>
@@ -272,12 +272,12 @@ export function PlayersPage() {
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               className="rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700"
             >
-              <option value="ovr">Sort: Overall Grade (OVR)</option>
-              <option value="name">Sort: Name (A–Z)</option>
-              <option value="lastPlayed">Sort: Last Played</option>
+              <option value="ovr">Tri : Note globale</option>
+              <option value="name">Tri : Nom (A–Z)</option>
+              <option value="lastPlayed">Tri : Dernière séance</option>
               {SKILL_KEYS.map((k) => (
                 <option key={k} value={k}>
-                  Sort: {SKILL_META[k].label}
+                  Tri : {SKILL_META[k].label}
                 </option>
               ))}
             </select>
@@ -289,7 +289,7 @@ export function PlayersPage() {
               className={`p-1.5 rounded-lg cursor-pointer ${
                 viewMode === 'cards' ? 'bg-white text-blue-600 shadow-xs' : 'text-gray-500'
               }`}
-              title="Video-Game Cards"
+              title="Vue cartes"
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -298,7 +298,7 @@ export function PlayersPage() {
               className={`p-1.5 rounded-lg cursor-pointer ${
                 viewMode === 'table' ? 'bg-white text-blue-600 shadow-xs' : 'text-gray-500'
               }`}
-              title="Comparison Table"
+              title="Vue tableau comparatif"
             >
               <TableIcon className="w-4 h-4" />
             </button>
@@ -306,17 +306,19 @@ export function PlayersPage() {
         </div>
       </div>
 
-      {/* Empty State */}
+      {/* Liste vide / Cartes / Tableau */}
       {filteredPlayers.length === 0 ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center">
-          <p className="text-sm font-medium text-gray-700">No players match your current filter.</p>
+          <p className="text-sm font-medium text-gray-700">
+            Aucun joueur ne correspond à votre filtre.
+          </p>
           {canCreate && players.length === 0 && (
             <button
               onClick={openCreateModal}
               className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
-              Create First Player Card
+              Créer la première carte joueur
             </button>
           )}
         </div>
@@ -327,21 +329,20 @@ export function PlayersPage() {
           ))}
         </div>
       ) : (
-        /* Bleacher-Report-inspired Tabular Stat Comparison */
         <div className="bg-white border border-gray-200 rounded-2xl overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase tracking-wider text-[10px]">
               <tr>
-                <th className="px-4 py-3 font-semibold">Player</th>
+                <th className="px-4 py-3 font-semibold">Joueur</th>
                 <th className="px-3 py-3 font-semibold">Section</th>
-                <th className="px-3 py-3 font-semibold text-center">OVR</th>
+                <th className="px-3 py-3 font-semibold text-center">NOTE</th>
                 {SKILL_KEYS.map((k) => (
                   <th key={k} className="px-2.5 py-3 font-semibold text-center">
                     {SKILL_META[k].short}
                   </th>
                 ))}
-                <th className="px-3 py-3 font-semibold">Focus</th>
-                <th className="px-4 py-3 font-semibold text-right">Last Played</th>
+                <th className="px-3 py-3 font-semibold">À travailler</th>
+                <th className="px-4 py-3 font-semibold text-right">Dernière séance</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -358,7 +359,7 @@ export function PlayersPage() {
                         {p.firstName} {p.lastName}
                       </span>
                       <span className="ml-2 text-[10px] uppercase text-gray-400 font-semibold">
-                        {p.preferredPosition}
+                        {POSITION_LABELS[p.preferredPosition] || p.preferredPosition}
                       </span>
                     </td>
                     <td className="px-3 py-3">
@@ -404,7 +405,7 @@ export function PlayersPage() {
         </div>
       )}
 
-      {/* Player Create / Edit / Inspect Modal */}
+      {/* Modale Création / Édition Joueur */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-xl">
@@ -413,11 +414,11 @@ export function PlayersPage() {
                 <h2 className="text-lg font-bold text-gray-900">
                   {editingPlayer
                     ? `${editingPlayer.firstName} ${editingPlayer.lastName}`
-                    : 'New Player Card'}
+                    : 'Nouvelle carte joueur'}
                 </h2>
                 <p className="text-xs text-gray-500">
-                  Grade skill attributes (0–100) to calculate OVR and highlight coaching focus
-                  areas.
+                  Notez chaque compétence (0–100) pour calculer la note globale et identifier les
+                  priorités de travail.
                 </p>
               </div>
               <button
@@ -429,13 +430,13 @@ export function PlayersPage() {
             </div>
 
             <form onSubmit={handleSave} className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left: Live Video-Game Card Preview + Coaching Links */}
+              {/* Aperçu carte + liens base de savoir */}
               <div className="lg:col-span-5 space-y-4">
                 <PlayerCard
                   player={{
                     id: editingPlayer?.id || 'preview',
-                    firstName: firstName || 'First',
-                    lastName: lastName || 'Last',
+                    firstName: firstName || 'Prénom',
+                    lastName: lastName || 'Nom',
                     defaultSection,
                     preferredPosition,
                     stats,
@@ -451,16 +452,15 @@ export function PlayersPage() {
                   }}
                 />
 
-                {/* Contextual Knowledge Link for Player Weaknesses */}
                 <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5">
                   <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5" />
-                    <span>Recommended Coaching Focus</span>
+                    <span>Axes de coaching recommandés</span>
                   </div>
                   <p className="text-xs text-amber-800 mt-1">
-                    Lowest stats:{' '}
-                    <strong>{liveFocus.map((s) => SKILL_META[s].label).join(' & ')}</strong>. Open
-                    matching cues & drills from your books:
+                    Points à renforcer :{' '}
+                    <strong>{liveFocus.map((s) => SKILL_META[s].label).join(' & ')}</strong>.
+                    Accédez aux repères et corrections issus de vos livres :
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {liveFocus.map((sk) => (
@@ -469,20 +469,18 @@ export function PlayersPage() {
                         to={`/knowledge?skill=${sk}`}
                         className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100"
                       >
-                        {SKILL_META[sk].label} Cues & Fixes →
+                        Repères {SKILL_META[sk].label} →
                       </Link>
                     ))}
                   </div>
                 </div>
 
-                {/* Attendance & Stat Progression History */}
                 {editingPlayer && (
                   <div className="rounded-xl border border-gray-200 p-3.5 space-y-2">
                     <div className="text-xs font-bold text-gray-800 flex items-center gap-1.5">
                       <History className="w-3.5 h-3.5 text-blue-600" />
                       <span>
-                        Session History ({playerSessions.length}) · Stat Snapshots (
-                        {statHistory.length})
+                        Séances jouées ({playerSessions.length}) · Suivi stats ({statHistory.length})
                       </span>
                     </div>
                     {playerSessions.length > 0 ? (
@@ -502,7 +500,7 @@ export function PlayersPage() {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-gray-400">Not assigned to a session yet.</p>
+                      <p className="text-xs text-gray-400">Aucune séance enregistrée.</p>
                     )}
                     {statHistory.length > 0 && (
                       <div className="pt-2 border-t border-gray-100 space-y-1 max-h-24 overflow-y-auto">
@@ -513,7 +511,7 @@ export function PlayersPage() {
                           >
                             <span>{sh.date.slice(0, 10)}</span>
                             <span className="font-semibold text-gray-800">
-                              OVR {sh.overallGrade} · SPK {sh.stats.spike} / PAS {sh.stats.pass}
+                              Note {sh.overallGrade} · ATT {sh.stats.spike} / RÉC {sh.stats.pass}
                             </span>
                           </div>
                         ))}
@@ -523,7 +521,7 @@ export function PlayersPage() {
                 )}
               </div>
 
-              {/* Right: Form Fields + Stat Sliders */}
+              {/* Formulaire + Curseurs de statistiques */}
               <div className="lg:col-span-7 space-y-4">
                 {formError && (
                   <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
@@ -534,7 +532,7 @@ export function PlayersPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      First Name *
+                      Prénom *
                     </label>
                     <input
                       value={firstName}
@@ -543,12 +541,12 @@ export function PlayersPage() {
                       required
                       maxLength={80}
                       className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm disabled:bg-gray-50"
-                      placeholder="e.g. Lucas"
+                      placeholder="ex. Lucas"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Last Name *
+                      Nom *
                     </label>
                     <input
                       value={lastName}
@@ -557,7 +555,7 @@ export function PlayersPage() {
                       required
                       maxLength={80}
                       className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm disabled:bg-gray-50"
-                      placeholder="e.g. Martin"
+                      placeholder="ex. Martin"
                     />
                   </div>
                 </div>
@@ -565,7 +563,7 @@ export function PlayersPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Default Section
+                      Section par défaut
                     </label>
                     <select
                       value={defaultSection}
@@ -582,24 +580,24 @@ export function PlayersPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Position
+                      Poste préféré
                     </label>
                     <select
                       value={preferredPosition}
                       onChange={(e) => setPreferredPosition(e.target.value as PlayerPosition)}
                       disabled={Boolean(editingPlayer) && !canEdit}
-                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm bg-white capitalize disabled:bg-gray-50"
+                      className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm bg-white disabled:bg-gray-50"
                     >
                       {POSITIONS.map((pos) => (
                         <option key={pos} value={pos}>
-                          {pos}
+                          {POSITION_LABELS[pos]}
                         </option>
                       ))}
                     </select>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Manual OVR Override
+                      Note manuelle (optionnel)
                     </label>
                     <input
                       type="number"
@@ -614,11 +612,10 @@ export function PlayersPage() {
                   </div>
                 </div>
 
-                {/* Video-Game Skill Sliders */}
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between flex-wrap gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
-                      Video-Game Skill Attributes (0–100)
+                      Statistiques façon jeu vidéo (0–100)
                     </span>
                     <span className="text-xs text-gray-500">
                       Bronze 35–59 · Silver 60–79 · Or 80–99
@@ -653,7 +650,7 @@ export function PlayersPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Coach Evaluation Note
+                    Note technique du coach
                   </label>
                   <textarea
                     rows={2}
@@ -661,7 +658,7 @@ export function PlayersPage() {
                     onChange={(e) => setCoachSummaryNote(e.target.value)}
                     disabled={Boolean(editingPlayer) && !canEdit && !canEditStats}
                     maxLength={500}
-                    placeholder="Strengths, readiness to move from Silver to Or, key technical cue..."
+                    placeholder="Points forts, prêt pour monter en Or, repère technique principal…"
                     className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm disabled:bg-gray-50"
                   />
                 </div>
@@ -674,7 +671,7 @@ export function PlayersPage() {
                       onChange={(e) => setRecordSnapshot(e.target.checked)}
                       className="w-4 h-4 rounded border-gray-300 text-blue-600"
                     />
-                    <span>Save stat progression snapshot to player history</span>
+                    <span>Enregistrer un point d’évolution dans l’historique du joueur</span>
                   </label>
                 )}
 
@@ -687,7 +684,7 @@ export function PlayersPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      Delete Player
+                      Supprimer le joueur
                     </button>
                   ) : (
                     <div />
@@ -699,7 +696,7 @@ export function PlayersPage() {
                       onClick={() => setModalOpen(false)}
                       className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
                     >
-                      Close
+                      Fermer
                     </button>
                     {(!editingPlayer ? canCreate : canEdit || canEditStats) && (
                       <button
@@ -707,7 +704,11 @@ export function PlayersPage() {
                         disabled={saving}
                         className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold cursor-pointer"
                       >
-                        {saving ? 'Saving…' : editingPlayer ? 'Save Changes' : 'Create Player'}
+                        {saving
+                          ? 'Enregistrement…'
+                          : editingPlayer
+                          ? 'Enregistrer'
+                          : 'Créer le joueur'}
                       </button>
                     )}
                   </div>

@@ -46,7 +46,6 @@ export function ExercisesPage() {
   const [editing, setEditing] = useState<Exercise | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
 
-  // Editor form state
   const [title, setTitle] = useState('');
   const [summary, setSummary] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -61,11 +60,14 @@ export function ExercisesPage() {
   const [playersOptimal, setPlayersOptimal] = useState(12);
   const [playersMax, setPlayersMax] = useState(12);
   const [coachesNeeded, setCoachesNeeded] = useState(1);
-  const [equipmentText, setEquipmentText] = useState('12 volleyballs, Ball cart');
+  const [equipmentText, setEquipmentText] = useState('12 ballons, Chariot');
   const [cuesText, setCuesText] = useState('');
   const [mistakesText, setMistakesText] = useState('');
   const [easierForBronze, setEasierForBronze] = useState('');
   const [harderForOr, setHarderForOr] = useState('');
+  const [initialCourtScene, setInitialCourtScene] = useState<CourtScene>(() =>
+    createEmptyCourtScene()
+  );
   const [courtScene, setCourtScene] = useState<CourtScene>(() => createEmptyCourtScene());
   const [saving, setSaving] = useState(false);
 
@@ -91,6 +93,9 @@ export function ExercisesPage() {
   const openEditor = (ex?: Exercise) => {
     setViewing(null);
     if (ex) {
+      const clonedScene = ex.courtScene
+        ? JSON.parse(JSON.stringify(ex.courtScene))
+        : createEmptyCourtScene();
       setEditing(ex);
       setTitle(ex.title);
       setSummary(ex.summary);
@@ -108,10 +113,10 @@ export function ExercisesPage() {
       setMistakesText((ex.commonMistakes || []).join('\n'));
       setEasierForBronze(ex.variations?.easierForBronze || '');
       setHarderForOr(ex.variations?.harderForOr || '');
-      setCourtScene(
-        ex.courtScene ? JSON.parse(JSON.stringify(ex.courtScene)) : createEmptyCourtScene()
-      );
+      setInitialCourtScene(JSON.parse(JSON.stringify(clonedScene)));
+      setCourtScene(clonedScene);
     } else {
+      const fresh = createEmptyCourtScene();
       setEditing(null);
       setTitle('');
       setSummary('');
@@ -124,12 +129,13 @@ export function ExercisesPage() {
       setPlayersOptimal(12);
       setPlayersMax(12);
       setCoachesNeeded(1);
-      setEquipmentText('12 volleyballs, Ball cart');
+      setEquipmentText('12 ballons, Chariot');
       setCuesText('');
       setMistakesText('');
       setEasierForBronze('');
       setHarderForOr('');
-      setCourtScene(createEmptyCourtScene());
+      setInitialCourtScene(JSON.parse(JSON.stringify(fresh)));
+      setCourtScene(fresh);
     }
     setEditorOpen(true);
   };
@@ -172,7 +178,7 @@ export function ExercisesPage() {
           harderForOr: harderForOr.trim(),
         },
         courtScene,
-        sourceBook: editing?.sourceBook || 'Club Custom Drill',
+        sourceBook: editing?.sourceBook || 'Exercice personnalisé du club',
         sourceChapter: editing?.sourceChapter || '',
         createdBy: editing?.createdBy || user.uid,
       });
@@ -184,7 +190,7 @@ export function ExercisesPage() {
 
   const handleDelete = async (ex: Exercise) => {
     if (!canDelete) return;
-    if (!window.confirm(`Delete exercise "${ex.title}"?`)) return;
+    if (!window.confirm(`Supprimer l’exercice « ${ex.title} » ?`)) return;
     await deleteExercise(ex.id);
     if (viewing?.id === ex.id) setViewing(null);
     if (editing?.id === ex.id) setEditorOpen(false);
@@ -206,10 +212,10 @@ export function ExercisesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Exercise Catalogue</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Catalogue d’exercices</h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            {exercises.length} complete volleyball drills with timing, player count, coaching cues,
-            and interactive court placement diagrams.
+            {exercises.length} exercices complets avec durée, nombre de joueurs, repères techniques
+            et schéma de placement sur le terrain.
           </p>
         </div>
         {canCreate && (
@@ -218,12 +224,12 @@ export function ExercisesPage() {
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            Add Exercise
+            Ajouter un exercice
           </button>
         )}
       </div>
 
-      {/* Filters Bar */}
+      {/* Filtres */}
       <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-5 relative">
@@ -231,7 +237,7 @@ export function ExercisesPage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search drill title, skill, setup, or book…"
+              placeholder="Rechercher un titre, thème, consigne ou livre…"
               className="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-sm"
             />
           </div>
@@ -241,7 +247,7 @@ export function ExercisesPage() {
               onChange={(e) => setSectionFilter(e.target.value as 'all' | SectionTier)}
               className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium"
             >
-              <option value="all">All Sections</option>
+              <option value="all">Toutes sections</option>
               {SECTION_TIERS.map((t) => (
                 <option key={t} value={t}>
                   {SECTION_META[t].label}
@@ -255,7 +261,7 @@ export function ExercisesPage() {
               onChange={(e) => setPhaseFilter(e.target.value as 'all' | ExercisePhase)}
               className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-medium"
             >
-              <option value="all">All Phases</option>
+              <option value="all">Toutes phases</option>
               {PHASES.map((p) => (
                 <option key={p} value={p}>
                   {PHASE_META[p].label}
@@ -270,13 +276,12 @@ export function ExercisesPage() {
               max={12}
               value={playerCountFilter}
               onChange={(e) => setPlayerCountFilter(e.target.value)}
-              placeholder="Filter by players tonight (2–12)"
+              placeholder="Effectif présent (2–12 joueurs)"
               className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs"
             />
           </div>
         </div>
 
-        {/* Skill Filter Pills (Hevy pattern) */}
         <div className="flex items-center gap-1.5 flex-wrap">
           <button
             onClick={() => setSkillFilter('all')}
@@ -286,7 +291,7 @@ export function ExercisesPage() {
                 : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
-            All Skills ({exercises.length})
+            Toutes compétences ({exercises.length})
           </button>
           {SKILL_KEYS.map((sk) => (
             <button
@@ -304,10 +309,10 @@ export function ExercisesPage() {
         </div>
       </div>
 
-      {/* Catalogue Grid */}
+      {/* Grille des exercices */}
       {filtered.length === 0 ? (
         <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-12 text-center text-sm text-gray-500">
-          No exercises match your filters.
+          Aucun exercice ne correspond à vos filtres.
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -317,7 +322,6 @@ export function ExercisesPage() {
               onClick={() => setViewing(ex)}
               className="bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex flex-col"
             >
-              {/* Miniature Court Placement Preview */}
               <div className="p-2.5 bg-slate-900/5 border-b border-gray-100">
                 <CourtSimulator scene={ex.courtScene} readOnly compact />
               </div>
@@ -333,7 +337,7 @@ export function ExercisesPage() {
                     <div className="flex items-center gap-2 text-[11px] font-semibold text-gray-600">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3 h-3 text-blue-600" />
-                        {ex.durationMinutes}m
+                        {ex.durationMinutes} min
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Users className="w-3 h-3 text-emerald-600" />
@@ -374,7 +378,7 @@ export function ExercisesPage() {
         </div>
       )}
 
-      {/* Exercise Detail Modal */}
+      {/* Modale Fiche Exercice */}
       {viewing && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-xl">
@@ -404,7 +408,7 @@ export function ExercisesPage() {
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
-                    Edit
+                    Modifier
                   </button>
                 )}
                 {canDelete && (
@@ -425,51 +429,48 @@ export function ExercisesPage() {
             </div>
 
             <div className="p-6 space-y-6">
-              {/* Quick Specs Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-3">
-                  <div className="text-[10px] font-semibold uppercase text-gray-400">Duration</div>
+                  <div className="text-[10px] font-semibold uppercase text-gray-400">Durée</div>
                   <div className="font-display-num text-xl font-bold text-gray-900 mt-0.5">
                     {viewing.durationMinutes} min
                   </div>
                 </div>
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-3">
-                  <div className="text-[10px] font-semibold uppercase text-gray-400">Players</div>
+                  <div className="text-[10px] font-semibold uppercase text-gray-400">Joueurs</div>
                   <div className="font-display-num text-xl font-bold text-gray-900 mt-0.5">
                     {viewing.playersMin}–{viewing.playersMax}{' '}
                     <span className="text-xs font-sans font-normal text-gray-500">
-                      (opt {viewing.playersOptimal})
+                      (idéal {viewing.playersOptimal})
                     </span>
                   </div>
                 </div>
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-3">
-                  <div className="text-[10px] font-semibold uppercase text-gray-400">Coaches</div>
+                  <div className="text-[10px] font-semibold uppercase text-gray-400">Coachs</div>
                   <div className="font-display-num text-xl font-bold text-gray-900 mt-0.5">
                     {viewing.coachesNeeded || 1}
                   </div>
                 </div>
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-3">
-                  <div className="text-[10px] font-semibold uppercase text-gray-400">Equipment</div>
+                  <div className="text-[10px] font-semibold uppercase text-gray-400">Matériel</div>
                   <div className="text-xs font-semibold text-gray-800 mt-1">
-                    {(viewing.equipment || []).join(', ') || 'Volleyballs'}
+                    {(viewing.equipment || []).join(', ') || 'Ballons'}
                   </div>
                 </div>
               </div>
 
-              {/* Interactive Court Placement Diagram */}
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Court Placement & Movement Diagram
+                  Placement sur le terrain & déplacements
                 </h3>
                 <CourtSimulator scene={viewing.courtScene} readOnly />
               </div>
 
-              {/* Setup & Step-by-step */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="space-y-3">
                   <h3 className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
                     <Dumbbell className="w-4 h-4 text-blue-600" />
-                    Setup & Execution
+                    Mise en place & déroulement
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">{viewing.summary}</p>
                   <div className="whitespace-pre-line text-xs text-gray-800 bg-gray-50 border border-gray-200 rounded-xl p-3.5 leading-relaxed">
@@ -478,16 +479,16 @@ export function ExercisesPage() {
 
                   {(viewing.variations?.easierForBronze || viewing.variations?.harderForOr) && (
                     <div className="rounded-xl border border-gray-200 p-3.5 space-y-2 text-xs">
-                      <div className="font-bold text-gray-800">Section Scaling Variations</div>
+                      <div className="font-bold text-gray-800">Adaptations par niveau</div>
                       {viewing.variations.easierForBronze && (
                         <p className="text-gray-700">
-                          <strong className="text-amber-800">Bronze (Easier):</strong>{' '}
+                          <strong className="text-amber-800">Bronze (simplifié) :</strong>{' '}
                           {viewing.variations.easierForBronze}
                         </p>
                       )}
                       {viewing.variations.harderForOr && (
                         <p className="text-gray-700">
-                          <strong className="text-yellow-700">Or (Harder):</strong>{' '}
+                          <strong className="text-yellow-700">Or (intensifié) :</strong>{' '}
                           {viewing.variations.harderForOr}
                         </p>
                       )}
@@ -500,7 +501,7 @@ export function ExercisesPage() {
                     <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
                       <h4 className="text-xs font-bold text-emerald-900 flex items-center gap-1.5 mb-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        Key Coaching Cues
+                        Consignes clés du coach
                       </h4>
                       <ul className="space-y-1.5 text-xs text-emerald-900 list-disc pl-4">
                         {viewing.coachingCues.map((c, i) => (
@@ -514,7 +515,7 @@ export function ExercisesPage() {
                     <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-4">
                       <h4 className="text-xs font-bold text-amber-900 flex items-center gap-1.5 mb-2">
                         <AlertTriangle className="w-4 h-4 text-amber-600" />
-                        Watch Out For (Common Mistakes)
+                        Erreurs fréquentes à corriger
                       </h4>
                       <ul className="space-y-1.5 text-xs text-amber-900 list-disc pl-4">
                         {viewing.commonMistakes.map((m, i) => (
@@ -528,7 +529,7 @@ export function ExercisesPage() {
                     <div className="text-[11px] text-gray-400 flex items-center gap-1.5 pt-1">
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>
-                        Source: {viewing.sourceBook}
+                        Source : {viewing.sourceBook}
                         {viewing.sourceChapter ? ` — ${viewing.sourceChapter}` : ''}
                       </span>
                     </div>
@@ -540,13 +541,13 @@ export function ExercisesPage() {
         </div>
       )}
 
-      {/* Create / Edit Exercise Modal */}
+      {/* Modale Création / Édition Exercice */}
       {editorOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-5xl max-h-[94vh] overflow-y-auto shadow-xl">
             <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
               <h2 className="text-lg font-bold text-gray-900">
-                {editing ? `Edit Exercise: ${editing.title}` : 'New Exercise'}
+                {editing ? `Modifier : ${editing.title}` : 'Nouvel exercice'}
               </h2>
               <button
                 onClick={() => setEditorOpen(false)}
@@ -559,7 +560,7 @@ export function ExercisesPage() {
             <form onSubmit={handleSave} className="p-6 space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                 <div className="md:col-span-6">
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Title *</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Titre *</label>
                   <input
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -584,7 +585,7 @@ export function ExercisesPage() {
                 </div>
                 <div className="md:col-span-3">
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Duration (min)
+                    Durée (min)
                   </label>
                   <input
                     type="number"
@@ -599,7 +600,7 @@ export function ExercisesPage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Min Players</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Joueurs min</label>
                   <input
                     type="number"
                     min={1}
@@ -610,7 +611,7 @@ export function ExercisesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Optimal</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Idéal</label>
                   <input
                     type="number"
                     min={1}
@@ -621,7 +622,7 @@ export function ExercisesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Max Players</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Joueurs max</label>
                   <input
                     type="number"
                     min={1}
@@ -632,7 +633,7 @@ export function ExercisesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Coaches</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Coachs</label>
                   <input
                     type="number"
                     min={0}
@@ -644,7 +645,7 @@ export function ExercisesPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Equipment (comma)
+                    Matériel (virgules)
                   </label>
                   <input
                     value={equipmentText}
@@ -656,7 +657,9 @@ export function ExercisesPage() {
 
               <div className="flex flex-wrap items-center gap-6">
                 <div>
-                  <div className="text-xs font-semibold text-gray-700 mb-1.5">Target Skills</div>
+                  <div className="text-xs font-semibold text-gray-700 mb-1.5">
+                    Compétences travaillées
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {SKILL_KEYS.map((sk) => (
                       <button
@@ -676,7 +679,7 @@ export function ExercisesPage() {
                 </div>
                 <div>
                   <div className="text-xs font-semibold text-gray-700 mb-1.5">
-                    Recommended Sections
+                    Sections recommandées
                   </div>
                   <div className="flex gap-1.5">
                     {SECTION_TIERS.map((t) => (
@@ -698,7 +701,7 @@ export function ExercisesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1">Summary</label>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Résumé</label>
                 <input
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
@@ -709,7 +712,7 @@ export function ExercisesPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">
-                  Step-by-Step Setup & Execution *
+                  Mise en place & déroulement détaillé *
                 </label>
                 <textarea
                   rows={4}
@@ -723,7 +726,7 @@ export function ExercisesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Coaching Cues (1 per line)
+                    Consignes clés (1 par ligne)
                   </label>
                   <textarea
                     rows={3}
@@ -734,7 +737,7 @@ export function ExercisesPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Common Mistakes (1 per line)
+                    Erreurs fréquentes (1 par ligne)
                   </label>
                   <textarea
                     rows={3}
@@ -748,7 +751,7 @@ export function ExercisesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Variation — Easier (Bronze)
+                    Variante plus simple (Bronze)
                   </label>
                   <input
                     value={easierForBronze}
@@ -758,7 +761,7 @@ export function ExercisesPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Variation — Harder (Or)
+                    Variante plus exigeante (Or)
                   </label>
                   <input
                     value={harderForOr}
@@ -768,12 +771,15 @@ export function ExercisesPage() {
                 </div>
               </div>
 
-              {/* Embedded Court Placement Editor */}
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">
-                  Court Placement Diagram (Drag players, draw passes & movement paths)
+                  Schéma de placement sur le terrain (déplacez les joueurs, tracez les trajectoires)
                 </div>
-                <CourtSimulator scene={courtScene} onChange={setCourtScene} />
+                <CourtSimulator
+                  scene={courtScene}
+                  initialScene={initialCourtScene}
+                  onChange={setCourtScene}
+                />
               </div>
 
               <div className="pt-4 border-t border-gray-100 flex justify-end gap-2">
@@ -782,14 +788,14 @@ export function ExercisesPage() {
                   onClick={() => setEditorOpen(false)}
                   className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700"
                 >
-                  Cancel
+                  Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
                   className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                 >
-                  {saving ? 'Saving…' : 'Save Exercise'}
+                  {saving ? 'Enregistrement…' : 'Enregistrer l’exercice'}
                 </button>
               </div>
             </form>

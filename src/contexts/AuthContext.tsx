@@ -100,11 +100,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           existingCoachData?.role === 'superadmin' && existingCoachData?.status === 'active';
         const allowedDoc = allowSnap && allowSnap.exists() ? (allowSnap.data() as AllowedCoach) : null;
 
-        // Enforce strict Email Allowlist before creating or opening any session
+        // Vérification stricte de la liste blanche d'emails autorisés
         if (!isBootstrapAdmin && !isExistingSuperAdmin && !allowedDoc) {
           setCoach(null);
           setAuthError(
-            `Access denied: ${fbUser.email || 'this account'} is not authorized to use MyVolley. Ask the club Superadmin to add your email to the Allowed Coach Emails list.`
+            `Accès refusé : ${fbUser.email || 'ce compte'} n'est pas autorisé sur MyVolley. Demandez au Superadmin d'ajouter votre email dans la liste des coachs autorisés.`
           );
           await firebaseSignOut(auth);
           setLoading(false);
@@ -144,13 +144,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           );
         }
 
-        // Live watcher on allowlist entry for non-superadmins so revoking an email kicks them out immediately
+        // Surveillance en direct de la liste blanche pour révoquer l'accès immédiatement
         if (!isBootstrapAdmin && !isExistingSuperAdmin && allowRef) {
           unsubAllow = onSnapshot(allowRef, async (snap) => {
             if (!snap.exists()) {
               setCoach(null);
               setAuthError(
-                `Access revoked: ${fbUser.email} was removed from the MyVolley coach allowlist.`
+                `Accès révoqué : ${fbUser.email} a été retiré de la liste des coachs autorisés.`
               );
               await firebaseSignOut(auth);
             }
@@ -186,7 +186,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         if (msg.includes('the client is offline')) {
-          setAuthError('Firestore appears offline. Check your connection or Firebase setup.');
+          setAuthError('Firestore semble hors ligne. Vérifiez votre connexion internet.');
         } else {
           setAuthError(msg);
         }

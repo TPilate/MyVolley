@@ -1,20 +1,20 @@
 [
   {
     "id": "scene-51-rot1-receive",
-    "title": "5-1 Serve-Receive (Rotation 1 -> 3-Option Attack)",
+    "title": "Réception 5-1 (Rotation 1 → Attaque à 3 options)",
     "category": "offense",
     "recommendedSections": [
       "or",
       "silver"
     ],
-    "description": "Setter penetrates from Zone 1 behind the Opposite while Libero + 2 Outsides pass in a 3-passer arc, opening OH, MB quick, and OPP.",
+    "description": "Le passeur pénètre depuis la zone 1 derrière le pointu tandis que le libéro et les 2 R4 réceptionnent en arc à 3, ouvrant R4, central rapide et pointu.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. Pre-Serve Overlap Stack",
+          "label": "1. Placement avant service",
           "tokens": [
             {
               "id": "s",
@@ -103,7 +103,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Setter Penetrates & Pass Arrives",
+          "label": "2. Pénétration passeur & réception",
           "tokens": [
             {
               "id": "s",
@@ -219,14 +219,14 @@
               "y": 50,
               "width": 16,
               "height": 18,
-              "label": "Target",
+              "label": "Cible",
               "color": "rgba(16,185,129,0.22)"
             }
           ]
         },
         {
           "id": "f3",
-          "label": "3. Set Outside & Full Coverage",
+          "label": "3. Passe R4 & couverture complète",
           "tokens": [
             {
               "id": "s",
@@ -318,19 +318,19 @@
   },
   {
     "id": "scene-w-formation-bronze",
-    "title": "W-Formation Serve-Receive (Bronze 4-2)",
+    "title": "Réception en W (Bronze 4-2)",
     "category": "receive",
     "recommendedSections": [
       "bronze"
     ],
-    "description": "5-passer W-formation giving Bronze players clear, small passing zones with Front-Row Setter anchored in Zone 3.",
+    "description": "Réception à 5 joueurs en W offrant aux joueurs Bronze des zones courtes et claires, avec le passeur avant ancré en zone 3.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. W-Shape Ready",
+          "label": "1. Mise en place en W",
           "tokens": [
             {
               "id": "s",
@@ -407,7 +407,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Pass High to Zone 3 & Wing Transition",
+          "label": "2. Réception haute zone 3 & sortie ailier",
           "tokens": [
             {
               "id": "s",
@@ -511,20 +511,20 @@
   },
   {
     "id": "scene-perimeter-defense",
-    "title": "Perimeter Defense vs. Outside Attack (Zone 4)",
+    "title": "Défense périmétrique face à une attaque R4 (Zone 4)",
     "category": "defense",
     "recommendedSections": [
       "silver",
       "or"
     ],
-    "description": "Double block seals the line at Zone 2 while off-blocker drops to 3m tip pocket and backcourt holds the deep perimeter.",
+    "description": "Le double bloc ferme la ligne en zone 2, le non-bloqueur recule aux 3m pour les feintes et l’arrière-champ couvre le périmètre.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. Base Defensive Positions",
+          "label": "1. Position de base défensive",
           "tokens": [
             {
               "id": "b4",
@@ -632,7 +632,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Perimeter Set & Funnel Dig",
+          "label": "2. Bloc ligne & défense périmétrique",
           "tokens": [
             {
               "id": "b4",
@@ -731,7 +731,7 @@
               "y": 72,
               "width": 26,
               "height": 16,
-              "label": "Block Shadow",
+              "label": "Ombre bloc",
               "color": "rgba(100,116,139,0.28)"
             }
           ]
@@ -741,19 +741,19 @@
   },
   {
     "id": "scene-rotational-defense",
-    "title": "Rotational Defense vs. Outside Attack (Tip-Heavy Teams)",
+    "title": "Défense rotative face à une attaque R4 (équipes à feintes)",
     "category": "defense",
     "recommendedSections": [
       "or"
     ],
-    "description": "Line defender pushes up behind the block for tips, Zone 6 rotates down the line, and opposite wing takes deep cross-court.",
+    "description": "Le défenseur ligne monte derrière le bloc pour absorber les feintes, la zone 6 glisse fond de ligne et l’opposé couvre la grande diagonale.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. Base Position",
+          "label": "1. Position de base",
           "tokens": [
             {
               "id": "b4",
@@ -866,7 +866,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Rotated Alignment",
+          "label": "2. Défense rotative en place",
           "tokens": [
             {
               "id": "b4",
@@ -958,7 +958,7 @@
               "y": 64,
               "width": 22,
               "height": 20,
-              "label": "Tip Coverage",
+              "label": "Couv. feintes",
               "color": "rgba(245,158,11,0.22)"
             }
           ]
@@ -968,21 +968,21 @@
   },
   {
     "id": "scene-freeball-transition",
-    "title": "Free-Ball Defensive Transition -> 3-Option Attack",
+    "title": "Transition balle facile → Attaque à 3 options",
     "category": "transition",
     "recommendedSections": [
       "bronze",
       "silver",
       "or"
     ],
-    "description": "Visualizes the instant release of front-row blockers to the 3m line while backcourt drops into a 3-passer receive formation.",
+    "description": "Visualise le décrochage immédiat des bloqueurs derrière la ligne des 3m tandis que la ligne arrière se place en réception à 3.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. 'FREE BALL!' Call",
+          "label": "1. Annonce « BALLE FACILE ! »",
           "tokens": [
             {
               "id": "oh",
@@ -1100,7 +1100,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Ready for 3-Option Attack",
+          "label": "2. Prêt pour l’attaque à 3 options",
           "tokens": [
             {
               "id": "oh",
@@ -1209,21 +1209,21 @@
   },
   {
     "id": "scene-butterfly-drill",
-    "title": "Butterfly Warmup Flow (12 Players)",
+    "title": "Échauffement Papillon en continu (12 joueurs)",
     "category": "drill",
     "recommendedSections": [
       "bronze",
       "silver",
       "or"
     ],
-    "description": "Shows exact server -> passer -> target movement paths on both halves so 12 players run nonstop without collisions.",
+    "description": "Montre le circuit exact serveur → réceptionneur → cible sur les deux moitiés de terrain pour enchaîner sans collision.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "1. Serve & Pass",
+          "label": "1. Service & réception",
           "tokens": [
             {
               "id": "sv1",
@@ -1336,7 +1336,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Rotate Stations",
+          "label": "2. Rotation des postes",
           "tokens": [
             {
               "id": "sv1",
@@ -1452,20 +1452,20 @@
   },
   {
     "id": "scene-double-block-coverage",
-    "title": "Double Block & 3-2 Hitter Coverage",
+    "title": "Double bloc & couverture d’attaque 3-2",
     "category": "offense",
     "recommendedSections": [
       "silver",
       "or"
     ],
-    "description": "Illustrates concentric 3-close / 2-deep coverage arcs behind an outside attacker facing a closed double block.",
+    "description": "Illustre les deux arcs concentriques (3 joueurs proches, 2 joueurs profonds) derrière un attaquant R4 face à un double bloc fermé.",
     "scene": {
       "viewMode": "full",
       "showZones": true,
       "frames": [
         {
           "id": "f1",
-          "label": "Attack & Concentric Coverage Arcs",
+          "label": "Attaque & arcs de couverture",
           "tokens": [
             {
               "id": "oh",
@@ -1564,7 +1564,7 @@
               "y": 14,
               "width": 26,
               "height": 34,
-              "label": "Close Cover",
+              "label": "Couv. proche",
               "color": "rgba(245,158,11,0.22)"
             },
             {
@@ -1573,7 +1573,7 @@
               "y": 36,
               "width": 24,
               "height": 36,
-              "label": "Deep Cover",
+              "label": "Couv. profonde",
               "color": "rgba(37,99,235,0.16)"
             }
           ]
@@ -1583,21 +1583,21 @@
   },
   {
     "id": "scene-3player-pepper",
-    "title": "3-Player Rotating Pepper Triangle",
+    "title": "Pepper rotatif à 3 joueurs en triangle",
     "category": "drill",
     "recommendedSections": [
       "bronze",
       "silver",
       "or"
     ],
-    "description": "Classic 3-person continuous dig -> set -> controlled downball triangle with instant role rotation.",
+    "description": "Triangle classique défense → passe → attaque contrôlée avec rotation horaire immédiate après chaque touche.",
     "scene": {
       "viewMode": "full",
       "showZones": false,
       "frames": [
         {
           "id": "f1",
-          "label": "1. Downball -> Dig -> Set",
+          "label": "1. Attaque contrôlée → Défense → Passe",
           "tokens": [
             {
               "id": "p1",
@@ -1670,7 +1670,7 @@
         },
         {
           "id": "f2",
-          "label": "2. Rotate Clockwise After Contact",
+          "label": "2. Rotation horaire après contact",
           "tokens": [
             {
               "id": "p1",
