@@ -1,8 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
+  ClipboardList,
   Clock,
   Dumbbell,
   Edit3,
@@ -19,6 +23,7 @@ import {
   PHASE_META,
   SECTION_META,
   SECTION_TIERS,
+  SESSION_DURATION_MINUTES,
   SKILL_KEYS,
   SKILL_META,
 } from '../lib/volleyball';
@@ -28,13 +33,16 @@ import type {
   ExercisePhase,
   SectionTier,
   SkillKey,
+  Training,
+  TrainingBlock,
 } from '../types/models';
 
 const PHASES: ExercisePhase[] = ['warmup', 'technical', 'tactical', 'game', 'cooldown'];
 
 export function ExercisesPage() {
+  const navigate = useNavigate();
   const { user, can } = useAuth();
-  const { exercises, saveExercise, deleteExercise } = useData();
+  const { exercises, trainings, saveExercise, deleteExercise, saveTraining } = useData();
 
   const [search, setSearch] = useState('');
   const [phaseFilter, setPhaseFilter] = useState<'all' | ExercisePhase>('all');
@@ -43,6 +51,16 @@ export function ExercisesPage() {
   const [playerCountFilter, setPlayerCountFilter] = useState<string>('');
 
   const [viewing, setViewing] = useState<Exercise | null>(null);
+  const [trainingPickerOpen, setTrainingPickerOpen] = useState(false);
+  const [pickerSection, setPickerSection] = useState<SectionTier>('silver');
+  const [addingToTrainingId, setAddingToTrainingId] = useState<string | null>(null);
+  const [addedFeedback, setAddedFeedback] = useState<{
+    trainingId: string;
+    trainingTitle: string;
+    section: SectionTier;
+  } | null>(null);
+  const [addError, setAddError] = useState<string | null>(null);
+
   const [editing, setEditing] = useState<Exercise | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
 
@@ -74,6 +92,62 @@ export function ExercisesPage() {
   const canCreate = can('exercises', 'create');
   const canEdit = can('exercises', 'edit');
   const canDelete = can('exercises', 'delete');
+  const canCreateTraining = can('trainings', 'create');
+  const canEditTraining = can('trainings', 'edit');
+
+  const openExerciseDetail = (ex: Exercise) => {
+    setViewing(ex);
+    setTrainingPickerOpen(false);
+    setAddedFeedback(null);
+    setAddError(null);
+    setPickerSection(ex.recommendedSections[0] || 'silver');
+  };
+
+  const handleAddToExistingTraining = async (tr: Training, ex: Exercise) => {
+    if (!canEditTraining) return;
+    if (tr.blocks.length >= 30) {
+      setAddError('Cet entraînement contient déjà le maximum de 30 blocs.');
+      return;
+    }
+    setAddingToTrainingId(tr.id);
+    setAddError(null);
+    try {
+      const newBlock: TrainingBlock = {
+        blockId: `blk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`,
+        exerciseId: ex.id,
+        title: ex.title,
+        phase: ex.phase,
+        targetSkills: [...ex.targetSkills],
+        durationMinutes: ex.durationMinutes,
+        customNotes: '',
+      };
+      const nextBlocks = [...tr.blocks, newBlock];
+      const focusSet = new Set<SkillKey>();
+      nextBlocks.forEach((b) => b.targetSkills.forEach((sk) => focusSet.add(sk)));
+      await saveTraining({
+        ...tr,
+        focusSkills: Array.from(focusSet),
+        blocks: nextBlocks,
+        updatedAt: new Date().toISOString(),
+      });
+      setAddedFeedback({
+        trainingId: tr.id,
+        trainingTitle: tr.title,
+        section: tr.section,
+      });
+    } catch (err) {
+      setAddError(
+        err instanceof Error ? err.message : 'Impossible d’ajouter l’exercice à cet entraînement.'
+      );
+    } finally {
+      setAddingToTrainingId(null);
+    }
+  };
+
+  const handleCreateTrainingWithExercise = (ex: Exercise, targetSection: SectionTier) => {
+    setViewing(null);
+    navigate(`/trainings?section=${targetSection}&addExercise=${encodeURIComponent(ex.id)}`);
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -319,7 +393,7 @@ export function ExercisesPage() {
           {filtered.map((ex) => (
             <div
               key={ex.id}
-              onClick={() => setViewing(ex)}
+              onClick={() => openExerciseDetail(ex)}
               className="bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-400 hover:shadow-md transition-all cursor-pointer flex flex-col"
             >
               <div className="p-2.5 bg-slate-900/5 border-b border-gray-100">
@@ -382,8 +456,8 @@ export function ExercisesPage() {
       {viewing && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl border border-gray-200 w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-xl">
-            <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-4 flex items-start justify-between gap-4">
-              <div>
+            <div className="sticky top-0 z-10 bg-white border-b border-gray-100 px-6 py-4 flex items-start justify-between gap-4 flex-wrap">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <span
                     className={`px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${PHASE_META[viewing.phase]?.color}`}
@@ -401,7 +475,19 @@ export function ExercisesPage() {
                 </div>
                 <h2 className="text-xl font-bold text-gray-900">{viewing.title}</h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                {(canEditTraining || canCreateTraining) && (
+                  <button
+                    onClick={() => {
+                      setTrainingPickerOpen((prev) => !prev);
+                      setAddError(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                  >
+                    <ClipboardList className="w-3.5 h-3.5" />
+                    Ajouter à un entraînement
+                  </button>
+                )}
                 {canEdit && (
                   <button
                     onClick={() => openEditor(viewing)}
@@ -429,6 +515,131 @@ export function ExercisesPage() {
             </div>
 
             <div className="p-6 space-y-6">
+              {/* Panneau d'ajout rapide à un entraînement */}
+              {trainingPickerOpen && (canEditTraining || canCreateTraining) && (
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <ClipboardList className="w-4 h-4 text-emerald-700" />
+                      <h3 className="text-sm font-bold text-emerald-950">
+                        Ajouter « {viewing.title} » ({viewing.durationMinutes} min) à un entraînement
+                      </h3>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      {SECTION_TIERS.map((tier) => (
+                        <button
+                          key={tier}
+                          type="button"
+                          onClick={() => setPickerSection(tier)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                            pickerSection === tier
+                              ? 'bg-emerald-700 text-white border-emerald-700'
+                              : 'bg-white text-gray-700 border-emerald-200 hover:bg-emerald-100/60'
+                          }`}
+                        >
+                          {SECTION_META[tier].label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {addedFeedback && (
+                    <div className="flex items-center justify-between gap-3 flex-wrap rounded-xl bg-white border border-emerald-300 px-3.5 py-2.5 text-xs text-emerald-900">
+                      <span className="inline-flex items-center gap-1.5 font-semibold">
+                        <Check className="w-4 h-4 text-emerald-600" />
+                        Exercice ajouté à « {addedFeedback.trainingTitle} » !
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setViewing(null);
+                          navigate(
+                            `/trainings?section=${addedFeedback.section}&trainingId=${encodeURIComponent(addedFeedback.trainingId)}`
+                          );
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 cursor-pointer"
+                      >
+                        Voir l’entraînement
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  {addError && (
+                    <div className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 font-medium">
+                      {addError}
+                    </div>
+                  )}
+
+                  {canEditTraining && (
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-900/70">
+                        Entraînements {SECTION_META[pickerSection].label} existants
+                      </div>
+                      {trainings.filter((t) => t.section === pickerSection).length === 0 ? (
+                        <p className="text-xs text-emerald-900/70 italic">
+                          Aucun entraînement {SECTION_META[pickerSection].label} enregistré pour le
+                          moment.
+                        </p>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
+                          {trainings
+                            .filter((t) => t.section === pickerSection)
+                            .map((tr) => {
+                              const currentMin = tr.blocks.reduce(
+                                (sum, b) => sum + b.durationMinutes,
+                                0
+                              );
+                              const busy = addingToTrainingId === tr.id;
+                              return (
+                                <div
+                                  key={tr.id}
+                                  className="flex items-center justify-between gap-2 bg-white border border-emerald-200/80 rounded-xl px-3 py-2"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="text-xs font-bold text-gray-900 truncate">
+                                      {tr.title}
+                                    </div>
+                                    <div className="text-[11px] text-gray-500">
+                                      {tr.date} • {currentMin}/{SESSION_DURATION_MINUTES} min (
+                                      {tr.blocks.length} blocs)
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    disabled={busy}
+                                    onClick={() => handleAddToExistingTraining(tr, viewing)}
+                                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
+                                  >
+                                    <Plus className="w-3.5 h-3.5" />
+                                    {busy ? 'Ajout...' : 'Ajouter'}
+                                  </button>
+                                </div>
+                              );
+                            })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {canCreateTraining && (
+                    <div className="pt-2 border-t border-emerald-200/80 flex items-center justify-between gap-3 flex-wrap">
+                      <span className="text-xs text-emerald-950/80">
+                        Ou démarrez directement une nouvelle séance avec cet exercice :
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCreateTrainingWithExercise(viewing, pickerSection)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-bold cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        Nouvel entraînement {SECTION_META[pickerSection].label}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="rounded-xl bg-gray-50 border border-gray-200 p-3">
                   <div className="text-[10px] font-semibold uppercase text-gray-400">Durée</div>

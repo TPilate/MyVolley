@@ -7860,5 +7860,3147 @@
     },
     "sourceBook": "Rookie Coaches Volleyball Guide & AVCA Skills & Drills",
     "sourceChapter": "Unité 4 & Ch. 10 : Terminer la séance positivement"
+  },
+  {
+    "id": "ex-ffvb-echauffement-miroir",
+    "title": "Échauffement miroir collectif (gestuelles volley sans ballon)",
+    "summary": "Échauffement ludique et progressif en miroir (face au coach ou en duo) combinant cardio, mobilisation articulaire, gainage dynamique et postures volley (manchette, contre, plongeon).",
+    "instructions": "1. Dispose les joueurs en cercle ou face au coach avec suffisamment d'espace libre (loin des murs et poteaux), idéalement sur fond musical dynamique (10 min).\n2. Phase 1 (3 min) : Mobilisations articulaires en miroir — flexions-extensions, rotations d'épaules, cercles de bras, fentes latérales main au pied opposé, torsions au sol.\n3. Phase 2 (4 min) : Montée cardio progressive avec déplacements variés (pas chassés, montées de genoux, talons-fesses multidirectionnels) et renforcement léger.\n4. Phase 3 (3 min) : Intègre des gestuelles volley à blanc (posture manchette, saut de contre vertical, feinte de plongeon contrôlé) — passe en miroir par binômes (1 guide, 1 imite).",
+    "coachingCues": [
+      "Proscris les tours de terrain monotones : varie les rythmes et les directions.",
+      "Reste pilote et régulateur de la qualité des postures (dos droit, genoux alignés).",
+      "Augmente l'intensité graduellement pour préparer épaules, chevilles et cardio."
+    ],
+    "commonMistakes": [
+      "Joueurs trop serrés risquant de se heurter sur les déplacements latéraux.",
+      "Démarrer trop vite sans déverrouillage articulaire préalable."
+    ],
+    "variations": {
+      "easierForBronze": "Garde des gestes simples et un rythme modéré guidé par le coach en cercle.",
+      "harderForOr": "Binômes face à face : le guide enchaîne accélérations, feintes latérales et sauts de contre à reproduire instantanément."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "defense",
+      "block",
+      "pass"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 10,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "Sono / musique (optionnel)",
+      "4 plots d'espace"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Cercle / miroir face au coach",
+          "tokens": [
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 50,
+              "y": 50
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 28,
+              "y": 24
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 50,
+              "y": 18
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 72,
+              "y": 24
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 76,
+              "y": 50
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 72,
+              "y": 76
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 50,
+              "y": 82
+            },
+            {
+              "id": "p7",
+              "type": "playerA",
+              "label": "7",
+              "x": 28,
+              "y": 76
+            },
+            {
+              "id": "p8",
+              "type": "playerA",
+              "label": "8",
+              "x": 24,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 28,
+                "y": 24
+              },
+              "to": {
+                "x": 38,
+                "y": 32
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 72,
+                "y": 76
+              },
+              "to": {
+                "x": 62,
+                "y": 68
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiche 1 : Entrer dans l'activité par le jeu (Échauffement miroir)"
+  },
+  {
+    "id": "ex-ffvb-parcours-moteur",
+    "title": "Parcours moteur & agilité cardio-volley (circuit)",
+    "summary": "Échauffement cardiovasculaire en circuit continu autour et dans le terrain alternant slaloms, échelle de rythme, sauts, équilibres et tirages élastiques.",
+    "instructions": "1. Matérialise un parcours moteur de 6 ateliers sur le pourtour et l'intérieur du terrain avec plots, coupelles, cerceaux, bancs et échelle de rythme.\n2. Atelier 1 : Slalom en pas chassés bas ; Atelier 2 : Échelle de rythme (2 appuis/case) ; Atelier 3 : Sauts pieds joints dans cerceaux ; Atelier 4 : Équilibre unipodal ; Atelier 5 : Gainage dynamique ; Atelier 6 : Tirages élastiques ou lancers légers de médecine-ball.\n3. Travaille au temps (40 s d'effort / 20 s de rotation) ou en flux continu espacé pour éviter tout embouteillage.\n4. Effectue 2 tours en montant progressivement l'intensité sur le 2e tour.",
+    "coachingCues": [
+      "Répartis les 12 joueurs par binômes sur les 6 ateliers dès le départ pour zéro temps mort.",
+      "Privilégie la qualité d'appui et le silence de réception plutôt que la précipitation.",
+      "Règle les rotations au sifflet pour maintenir un rythme fluide."
+    ],
+    "commonMistakes": [
+      "Créer une file d'attente sur un atelier trop long qui refroidit les joueurs.",
+      "Négliger la posture du dos sur les ateliers de gainage et médecine-ball."
+    ],
+    "variations": {
+      "easierForBronze": "Temps de travail 30 s / récup 30 s avec sauts bas et appuis simples.",
+      "harderForOr": "Enchaînement 45 s / 15 s avec sauts latéraux explosifs et réaction visuelle à la sortie de l'échelle."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "defense",
+      "block",
+      "spike"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6 plots",
+      "Échelle de rythme",
+      "Coupelles / cerceaux",
+      "Élastiques",
+      "Médecine-ball légère"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Circuit 6 ateliers autour du terrain",
+          "tokens": [
+            {
+              "id": "cn1",
+              "type": "cone",
+              "label": "",
+              "x": 22,
+              "y": 20
+            },
+            {
+              "id": "cn2",
+              "type": "cone",
+              "label": "",
+              "x": 65,
+              "y": 20
+            },
+            {
+              "id": "cn3",
+              "type": "cone",
+              "label": "",
+              "x": 115,
+              "y": 20
+            },
+            {
+              "id": "cn4",
+              "type": "cone",
+              "label": "",
+              "x": 155,
+              "y": 50
+            },
+            {
+              "id": "cn5",
+              "type": "cone",
+              "label": "",
+              "x": 115,
+              "y": 80
+            },
+            {
+              "id": "cn6",
+              "type": "cone",
+              "label": "",
+              "x": 40,
+              "y": 80
+            },
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 26,
+              "y": 28
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 68,
+              "y": 28
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 118,
+              "y": 28
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 148,
+              "y": 52
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 112,
+              "y": 74
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 44,
+              "y": 74
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 26,
+                "y": 20
+              },
+              "to": {
+                "x": 62,
+                "y": 20
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 70,
+                "y": 20
+              },
+              "to": {
+                "x": 112,
+                "y": 20
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 120,
+                "y": 22
+              },
+              "to": {
+                "x": 152,
+                "y": 46
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 152,
+                "y": 56
+              },
+              "to": {
+                "x": 118,
+                "y": 78
+              }
+            },
+            {
+              "id": "a5",
+              "kind": "move",
+              "from": {
+                "x": 110,
+                "y": 80
+              },
+              "to": {
+                "x": 45,
+                "y": 80
+              }
+            },
+            {
+              "id": "a6",
+              "kind": "move",
+              "from": {
+                "x": 36,
+                "y": 76
+              },
+              "to": {
+                "x": 22,
+                "y": 26
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiche 2 : Parcours moteur cardiovasculaire"
+  },
+  {
+    "id": "ex-ffvb-filet-rebond-relais",
+    "title": "Franchissement filet & récupération avant 2e rebond (1+1)",
+    "summary": "Échauffement dynamique avec ballon par binômes travaillant l'envoi par-dessus le filet, le passage rapide sous le filet, la lecture de trajectoire et le renvoi précis.",
+    "instructions": "1. Forme des binômes (A et B) avec 1 ballon pour deux (6 ateliers en parallèle sur toute la largeur du filet pour 12 joueurs).\n2. A lance (ou passe) le ballon par-dessus le filet vers le camp adverse, sprinte aussitôt sous le filet et doit récupérer le ballon avant le 2e rebond.\n3. A renvoie proprement le ballon à B par-dessus le filet (lancer, manchette ou contrôle-passe) et vient se replacer derrière B.\n4. B enchaîne immédiatement le même aller-retour en rythme continu.",
+    "coachingCues": [
+      "Adapte la hauteur de la cloche au départ pour te laisser le temps de passer sous le filet.",
+      "Reste fléchi en passant sous le filet et oriente vite tes épaules vers le partenaire.",
+      "Rends la balle jouable et précise sur B pour maintenir la continuité."
+    ],
+    "commonMistakes": [
+      "Envoyer un ballon trop bas ou trop loin, rendant la récupération impossible.",
+      "Relever la tête trop tôt en passant sous le filet."
+    ],
+    "variations": {
+      "easierForBronze": "Premier envoi en lancer haut à deux mains, récupération après 1 rebond et renvoi en lancer.",
+      "harderForOr": "Premier envoi en passe haute, récupération SANS rebond (avant le 1er rebond !) puis contrôle-passe précis."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "pass",
+      "set",
+      "defense"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 10,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6 ballons (1 pour deux)"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Envoi par-dessus & course sous le filet",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "A",
+              "x": 66,
+              "y": 26
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "B",
+              "x": 54,
+              "y": 26
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 70,
+              "y": 26
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "A",
+              "x": 66,
+              "y": 72
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "B",
+              "x": 54,
+              "y": 72
+            },
+            {
+              "id": "b2",
+              "type": "ball",
+              "label": "",
+              "x": 70,
+              "y": 72
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 70,
+                "y": 26
+              },
+              "to": {
+                "x": 122,
+                "y": 26
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 68,
+                "y": 32
+              },
+              "to": {
+                "x": 118,
+                "y": 32
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 70,
+                "y": 72
+              },
+              "to": {
+                "x": 122,
+                "y": 72
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 68,
+                "y": 78
+              },
+              "to": {
+                "x": 118,
+                "y": 78
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "Récupération & renvoi sur B",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "A",
+              "x": 122,
+              "y": 26
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "B",
+              "x": 66,
+              "y": 26
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 118,
+              "y": 26
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "A",
+              "x": 122,
+              "y": 72
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "B",
+              "x": 66,
+              "y": 72
+            },
+            {
+              "id": "b2",
+              "type": "ball",
+              "label": "",
+              "x": 118,
+              "y": 72
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 116,
+                "y": 26
+              },
+              "to": {
+                "x": 70,
+                "y": 26
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 116,
+                "y": 72
+              },
+              "to": {
+                "x": 70,
+                "y": 72
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiche 3 : Actions motrices spécifiques (1+1 filet)"
+  },
+  {
+    "id": "ex-ffvb-quatuor-double-ballon",
+    "title": "Quatuor 2 ballons : échanges ras du filet & aller-retour fond",
+    "summary": "Situation polyvalente à 4 joueurs (3 ateliers pour 12 joueurs) combinant posture fléchie sous le filet pour un duo et touches hautes avec replacement profond pour l'autre.",
+    "instructions": "1. Répartis les joueurs par groupes de 4 (A, B, C, D) avec 2 ballons par quatuor.\n2. A et B s'échangent le ballon par-dessous (ou en manchettes courtes) en se déplaçant de droite à gauche sous le filet en posture fléchie.\n3. Pendant ce temps, C et D s'échangent leur ballon par-dessus le filet en lancer touche de foot (ou contrôle-passe) ; dès que C ou D a renvoyé, il sprinte toucher la ligne de fond (ou le mur) avant de revenir.\n4. Après 4 échanges propres (ou 45 s), AB et CD inversent les rôles.",
+    "coachingCues": [
+      "Duo A/B : reste bas sur les jambes tout le long du filet, dos plat.",
+      "Duo C/D : donne suffisamment de hauteur à ton renvoi pour laisser le temps au partenaire de revenir du fond.",
+      "Garde une vigilance périphérique pour gérer les deux ballons sans collision."
+    ],
+    "commonMistakes": [
+      "Se redresser entre deux touches sous le filet.",
+      "Lancer trop tendu entre C et D, empêchant le toucher de ligne de fond."
+    ],
+    "variations": {
+      "easierForBronze": "Lancers par-dessous pour A/B et lancers à deux mains pour C/D (ligne des 6 m au lieu du mur).",
+      "harderForOr": "Manchettes pures en déplacement rapide pour A/B ; défense + passe haute ou downball contrôlé pour C/D."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "pass",
+      "set",
+      "defense"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 12,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6 ballons (2 pour quatre)"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "A/B sous le filet + C/D aller-retour fond",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "A",
+              "x": 82,
+              "y": 32
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "B",
+              "x": 98,
+              "y": 32
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 86,
+              "y": 32
+            },
+            {
+              "id": "p3",
+              "type": "playerB",
+              "label": "C",
+              "x": 45,
+              "y": 64
+            },
+            {
+              "id": "p4",
+              "type": "playerB",
+              "label": "D",
+              "x": 135,
+              "y": 64
+            },
+            {
+              "id": "b2",
+              "type": "ball",
+              "label": "",
+              "x": 50,
+              "y": 64
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 82,
+                "y": 36
+              },
+              "to": {
+                "x": 82,
+                "y": 68
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 98,
+                "y": 36
+              },
+              "to": {
+                "x": 98,
+                "y": 68
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 50,
+                "y": 64
+              },
+              "to": {
+                "x": 130,
+                "y": 64
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 42,
+                "y": 64
+              },
+              "to": {
+                "x": 14,
+                "y": 64
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiche 4 : Quatuor double ballon"
+  },
+  {
+    "id": "ex-ffvb-construction-3m-aller-retour",
+    "title": "Construction en 3 touches dans les 3 m & sortie/entrée rapide",
+    "summary": "Atelier en 2 vs 2 sur couloir étroit (3 m de large) combinant construction obligatoire en 3 touches dans la zone avant et sortie/retour dynamique après chaque renvoi.",
+    "instructions": "1. Découpe le terrain en 3 couloirs parallèles de 3 m de large (4 joueurs par couloir : duo AC côté gauche, duo BD côté droit, 1 ballon par couloir).\n2. Dans la zone des 3 m, A et C construisent en 3 touches propres (contrôle → passe → renvoi en passe haute vers BD).\n3. Dès que le ballon franchit le filet, A et C sortent toucher la ligne des 3 m (ou la ligne de fond sur la variante relais Fiche 6) puis reviennent vite se replacer.\n4. En face, BD réceptionnent et construisent à leur tour en 3 touches (le non-réceptionneur devient automatiquement passeur).",
+    "coachingCues": [
+      "Le joueur qui ne prend pas la 1re touche se place aussitôt en position de passeur.",
+      "Vise une hauteur confortable sur la 2e touche pour réussir un renvoi contrôlé en 3e touche.",
+      "Sprinte vite au repère de sortie pour revenir arrêté avant le renvoi adverse."
+    ],
+    "commonMistakes": [
+      "Renvoyer directement en 1 ou 2 touches au lieu de construire.",
+      "Revenir en marchant et subir le ballon suivant en déséquilibre."
+    ],
+    "variations": {
+      "easierForBronze": "Autorise un attrapé-lancé sur la 1re réception avant de construire en 3 touches.",
+      "harderForOr": "Contrôle en manchette, passe haute et attaque placée/feintée dans les 3 m ; sprint jusqu'à la ligne des 6 m après renvoi."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "pass",
+      "set",
+      "defense"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "3 ballons (1 pour quatre)",
+      "6 plots de couloir"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Construction 3 touches AC puis sortie",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "A",
+              "x": 66,
+              "y": 32
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "C",
+              "x": 78,
+              "y": 46
+            },
+            {
+              "id": "p3",
+              "type": "playerB",
+              "label": "B",
+              "x": 114,
+              "y": 32
+            },
+            {
+              "id": "p4",
+              "type": "playerB",
+              "label": "D",
+              "x": 102,
+              "y": 46
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 70,
+              "y": 34
+            },
+            {
+              "id": "cn1",
+              "type": "cone",
+              "label": "",
+              "x": 60,
+              "y": 20
+            },
+            {
+              "id": "cn2",
+              "type": "cone",
+              "label": "",
+              "x": 60,
+              "y": 56
+            },
+            {
+              "id": "cn3",
+              "type": "cone",
+              "label": "",
+              "x": 120,
+              "y": 20
+            },
+            {
+              "id": "cn4",
+              "type": "cone",
+              "label": "",
+              "x": 120,
+              "y": 56
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 68,
+                "y": 34
+              },
+              "to": {
+                "x": 76,
+                "y": 44
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 80,
+                "y": 44
+              },
+              "to": {
+                "x": 112,
+                "y": 34
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 32
+              },
+              "to": {
+                "x": 42,
+                "y": 32
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiches 5 & 6 : Construction en 3 touches dans les 3 m"
+  },
+  {
+    "id": "ex-ffvb-circuit-renforcement-volley",
+    "title": "Circuit de renforcement musculaire spécifique volley (Prim'Anim)",
+    "summary": "Circuit PPG complet en binômes alternant haut du corps, bas du corps, gainage et proprioception sans jamais solliciter deux fois de suite le même groupe musculaire.",
+    "instructions": "1. Installe 6 ateliers autour du terrain en alternant les groupes musculaires : (1) Squats ou chaise murale 15 s + saut, (2) Pompes (genoux ou pieds), (3) Fentes arrière alternées, (4) Gainage « araignée » (4 appuis écartés) & dorsaux, (5) Montées ou sauts pieds joints sur banc, (6) Équilibre unipodal en cerceau (déplacer une coupelle) ou lancer médecine-ball mur.\n2. Travail par paire sur chaque atelier : Joueur 1 travaille 30 s pendant que Joueur 2 observe la posture et récupère, puis inversion immédiate.\n3. Rotation sur l'atelier suivant toutes les 75 s — 2 tours complets (15 min).",
+    "coachingCues": [
+      "Alterne toujours jambes / haut du corps / gainage / équilibre pour garder une exécution propre.",
+      "Le partenaire au repos corrige l'alignement du bassin et des genoux.",
+      "Qualité du geste prioritaire sur le nombre de répétitions."
+    ],
+    "commonMistakes": [
+      "Creuser le bas du dos en gainage ou en pompes.",
+      "Enchaîner deux ateliers de quadriceps d'affilée."
+    ],
+    "variations": {
+      "easierForBronze": "Pompes sur les genoux, montées de banc un pied après l'autre, gainage 20 s.",
+      "harderForOr": "Chaise 20 s + 5 sauts verticaux enchaînés, sauts latéraux par-dessus banc et médecine-ball explosif."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "spike",
+      "block",
+      "defense"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "1 banc",
+      "2 cerceaux + coupelles",
+      "1 médecine-ball légère",
+      "Tapis de sol"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "6 ateliers PPG en binômes",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 26,
+              "y": 24
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 64,
+              "y": 24
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 116,
+              "y": 24
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 154,
+              "y": 76
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 108,
+              "y": 76
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 36,
+              "y": 76
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 30,
+                "y": 24
+              },
+              "to": {
+                "x": 60,
+                "y": 24
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 68,
+                "y": 24
+              },
+              "to": {
+                "x": 112,
+                "y": 24
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 120,
+                "y": 28
+              },
+              "to": {
+                "x": 152,
+                "y": 70
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 148,
+                "y": 76
+              },
+              "to": {
+                "x": 114,
+                "y": 76
+              }
+            },
+            {
+              "id": "a5",
+              "kind": "move",
+              "from": {
+                "x": 102,
+                "y": 76
+              },
+              "to": {
+                "x": 42,
+                "y": 76
+              }
+            },
+            {
+              "id": "a6",
+              "kind": "move",
+              "from": {
+                "x": 34,
+                "y": 70
+              },
+              "to": {
+                "x": 26,
+                "y": 30
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley — Prim'Anim 2024 : Échauffement et renforcement",
+    "sourceChapter": "Fiches 7.1 à 7.3 : Renforcement & PPG"
+  },
+  {
+    "id": "ex-cre-prevention-genoux-epaules",
+    "title": "Routine prévention FFVB : genoux isométriques & coiffe épaules",
+    "summary": "Protocole fédéral FFvolley protégeant les deux zones les plus exposées au volley (tendon rotulien et coiffe des rotateurs) via isométrie multi-angles et travail excentrique lent.",
+    "instructions": "1. Déverrouillage & activation (3 min) : 2 min course douce + 15 cercles de bras mains sur épaules + 15 bras tendus.\n2. Bloc Genoux (5 min) : Chaise murale isométrique à 3 angulations (10 s à 140° + 5 flexions, 10 s à 110° + 5 flexions, 10 s à 80° + 5 flexions) + 2×5 squats unipodaux en freinant la descente sur 3–4 s + isométrie ischio-jambiers au sol (15 s à 90°/120°/150°).\n3. Bloc Épaules (7 min) : Tirages élastique coudes hauts + rotation externe (2×8 reps), abaisseurs d'épaule à l'élastique (2×8/côté, épaule basse), rotateurs externes coude au corps puis à 90° en freinant le retour 3–4 s, proprioception main en appui sur ballon (2×15 s/côté).",
+    "coachingCues": [
+      "Sur les rotateurs externes, garde TOUJOURS l'épaule basse et freine le retour sur 3 à 4 secondes.",
+      "Sur les flexions unipodales, veille à ce que le genou reste dans l'axe du 2e orteil.",
+      "À placer 1 à 2 fois par semaine en début de séance pour prévenir les blessures de surcharge."
+    ],
+    "commonMistakes": [
+      "Exécuter les rotations d'épaule trop vite en haussant les trapèzes.",
+      "Négliger le freinage excentrique qui est précisément ce qui renforce le tendon."
+    ],
+    "variations": {
+      "easierForBronze": "Réduis l'isométrie chaise à 2 angles (140° et 110°) et utilise un élastique souple.",
+      "harderForOr": "Ajoute 2×10 pas chassés abduction hanche avec mini-bande aux genoux + étirement rotateurs internes au sol (2×15 s)."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "spike",
+      "serve",
+      "block"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 2,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "Élastiques de résistance",
+      "Ballons de volley",
+      "Mur disponible"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Ligne murale genoux + zone élastiques épaules",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 16,
+              "y": 24
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 16,
+              "y": 42
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 16,
+              "y": 60
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 16,
+              "y": 78
+            },
+            {
+              "id": "p5",
+              "type": "playerB",
+              "label": "5",
+              "x": 58,
+              "y": 28
+            },
+            {
+              "id": "p6",
+              "type": "playerB",
+              "label": "6",
+              "x": 58,
+              "y": 50
+            },
+            {
+              "id": "p7",
+              "type": "playerB",
+              "label": "7",
+              "x": 58,
+              "y": 72
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 38,
+              "y": 50
+            }
+          ],
+          "arrows": [],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 4 : Routines prévention Genoux & Épaules (p. 32–33)"
+  },
+  {
+    "id": "ex-cre-vivacite-lattes-appuis",
+    "title": "Circuit vivacité, fréquence d'appuis & coordination sur lattes (CRE)",
+    "summary": "Travail fédéral de vitesse gestuelle et qualité d'appuis en 3 blocs courts et explosifs (6–7 s d'effort, 30 s de récup) sur lattes ou plots.",
+    "instructions": "1. Installe 2 couloirs de 8 lattes/plots espacés de 45 cm sur la largeur du terrain (6 joueurs par couloir).\n2. Bloc 1 (fréquence avant) : 1 jambe tendue à gauche + 1 jambe montée de genou dans les lattes (changer de côté), puis 2 appuis rapides par intervalle en montées de genoux et talons-fesses (3 passages, 30 s récup).\n3. Bloc 2 (ouverture/fermeture) : Pied gauche dehors, pied droit dehors, gauche dedans, droit dedans en avançant — puis idem en course arrière et de profil (2 appuis/intervalle).\n4. Bloc 3 (coordination latérale) : De profil, gauche-droite dans l'intervalle, sortie en bas gauche-droite, remontée dans l'intervalle suivant. 1 min de récup entre blocs.",
+    "coachingCues": [
+      "Effort court (6–7 s) mais à vitesse maximale : respecte les 30 s de récupération complète !",
+      "Appuis actifs sur l'avant-pied (plante), bras dynamiques coordonnés.",
+      "Regard vers l'avant dès que le motif d'appuis est assimilé."
+    ],
+    "commonMistakes": [
+      "Enchaîner les passages sans repos et transformer le travail de vitesse en endurance lente.",
+      "Poser les talons à plat et écraser les appuis."
+    ],
+    "variations": {
+      "easierForBronze": "Ralentis le 1er passage pour mémoriser le placement des pieds avant d'accélérer.",
+      "harderForOr": "Ajoute une défense ou une passe sur lancer du coach dès la sortie de la dernière latte."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "defense",
+      "block",
+      "pass"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "2 échelles de rythme ou 16 lattes/plots"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "2 couloirs de lattes — fréquence maximale",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 20,
+              "y": 30
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 12,
+              "y": 30
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 20,
+              "y": 70
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 12,
+              "y": 70
+            },
+            {
+              "id": "cn1",
+              "type": "cone",
+              "label": "",
+              "x": 38,
+              "y": 30
+            },
+            {
+              "id": "cn2",
+              "type": "cone",
+              "label": "",
+              "x": 54,
+              "y": 30
+            },
+            {
+              "id": "cn3",
+              "type": "cone",
+              "label": "",
+              "x": 70,
+              "y": 30
+            },
+            {
+              "id": "cn4",
+              "type": "cone",
+              "label": "",
+              "x": 38,
+              "y": 70
+            },
+            {
+              "id": "cn5",
+              "type": "cone",
+              "label": "",
+              "x": 54,
+              "y": 70
+            },
+            {
+              "id": "cn6",
+              "type": "cone",
+              "label": "",
+              "x": 70,
+              "y": 70
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 82,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 24,
+                "y": 30
+              },
+              "to": {
+                "x": 76,
+                "y": 30
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 24,
+                "y": 70
+              },
+              "to": {
+                "x": 76,
+                "y": 70
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 4 : Appuis / Coordination / Vitesse — Vivacité-Motricité (p. 38–40)"
+  },
+  {
+    "id": "ex-cre-service-saute-flottant",
+    "title": "Service sauté flottant : lancer court & trajectoire tendue (CRE)",
+    "summary": "Apprentissage structuré du service sauté flottant visant 9/10 de réussite, une réduction du temps de vol et la sortie du passeur adverse hors des 3 m.",
+    "instructions": "1. Phase 1 (4 min, lancer) : Derrière la ligne de fond, travaille un lancer régulier (à 1 ou 2 mains) juste devant soi qui retombe à l'intérieur du terrain sans tourner.\n2. Phase 2 (5 min, frappe sèche) : Petit élan 2–3 pas + impulsion vers l'avant + frappe sèche au centre du ballon paume ferme, poignet verrouillé (le ballon ne doit PAS tourner sur lui-même).\n3. Phase 3 (6 min, duel 2 trajectoires) : Alterne 5 services longs descendants (alignement main–balle–cible en zones 1/5) et 5 services courts (impact légèrement sous le ballon vers la ligne des 3 m). Objectif : 9/10 réussis.",
+    "coachingCues": [
+      "Construis ta routine avant chaque balle : choix de cible, respiration, visualisation de la trajectoire.",
+      "Frappe sèche paume dure et arrêt net du poignet : zéro rotation du ballon = flottement maximal.",
+      "Ton duel est gagné dès que tu sors le passeur adverse de la zone des 3 mètres."
+    ],
+    "commonMistakes": [
+      "Lancer trop haut ou qui part sur le côté, obligeant à tordre le buste.",
+      "Casser le poignet à l'impact (le ballon tourne en lift au lieu de flotter)."
+    ],
+    "variations": {
+      "easierForBronze": "Exécute la même frappe sèche flottante pieds au sol depuis la ligne de fond avant d'ajouter le saut.",
+      "harderForOr": "Place 3 réceptionneurs + 1 passeur en face : le serveur marque 1 pt seulement si le passeur sort de sa zone cible."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "serve"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons",
+      "4 plots cibles (court & long)"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Trajectoires sautées flottantes courte & longue",
+          "tokens": [
+            {
+              "id": "s1",
+              "type": "playerA",
+              "label": "Sv1",
+              "x": 10,
+              "y": 30
+            },
+            {
+              "id": "s2",
+              "type": "playerA",
+              "label": "Sv2",
+              "x": 10,
+              "y": 70
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 15,
+              "y": 30
+            },
+            {
+              "id": "cn1",
+              "type": "cone",
+              "label": "",
+              "x": 115,
+              "y": 30
+            },
+            {
+              "id": "cn2",
+              "type": "cone",
+              "label": "",
+              "x": 160,
+              "y": 24
+            },
+            {
+              "id": "cn3",
+              "type": "cone",
+              "label": "",
+              "x": 160,
+              "y": 76
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 8
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 10,
+                "y": 30
+              },
+              "to": {
+                "x": 22,
+                "y": 30
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 24,
+                "y": 30
+              },
+              "to": {
+                "x": 115,
+                "y": 30
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 24,
+                "y": 32
+              },
+              "to": {
+                "x": 158,
+                "y": 74
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 1 : Service sauté flottant (p. 8)"
+  },
+  {
+    "id": "ex-cre-passe-non-passeur",
+    "title": "Passe haute du non-passeur (sécurité & volume aux ailes)",
+    "summary": "Forme tous les joueurs de champ (libéros, centraux, ailiers) à remplacer le passeur sur 2e touche en délivrant une passe haute attaquable à 1 m du filet et 1 m de la mire.",
+    "instructions": "1. Dispositif sur demi-terrain : Passeur en défense zone 1, 2 non-passeurs (zones 6 et 5), 2 attaquants ailes (zones 4 et 2), Coach lanceur en face.\n2. Le coach attaque ou lance le 1er ballon directement sur le Passeur (zone 1) qui défend haut vers le milieu du terrain.\n3. Le non-passeur le plus proche annonce « J'AI ! », se place tôt sous le ballon (mains en triangle au front ou plateau manchette si balle basse), regarde extérieur poteau et donne du VOLUME (2× la hauteur de la mire, à 1 m du filet et 1 m de la ligne).\n4. L'ailier enchaîne son attaque placée ou frappée ; tourne les rôles toutes les 5 balles.",
+    "coachingCues": [
+      "Prise d'information vers le poteau pendant la phase ascendante du 1er contact.",
+      "Pousse avec les jambes vers le haut : tes mains ne font que monter (ne pas amortir).",
+      "Exigence maximale sur ces balles rares : hauteur + 1 m du filet = attaquant libre."
+    ],
+    "commonMistakes": [
+      "Hésiter entre deux joueurs quand le passeur défend le premier ballon.",
+      "Faire une passe tendue ou collée au filet qui piège l'attaquant."
+    ],
+    "variations": {
+      "easierForBronze": "Travaille uniquement en passe haute ou manchette sans attaque sautée (l'ailier attrape la passe dans la zone cible).",
+      "harderForOr": "Défense sur vraie attaque frappée côté coach + contre adverse en face de l'ailier."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "set",
+      "pass",
+      "spike"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 5,
+    "playersOptimal": 10,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Le passeur défend → Le non-passeur relaie haut à l'aile",
+          "tokens": [
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 112,
+              "y": 24
+            },
+            {
+              "id": "s1",
+              "type": "playerA",
+              "label": "S",
+              "x": 36,
+              "y": 76
+            },
+            {
+              "id": "l1",
+              "type": "playerA",
+              "label": "L",
+              "x": 46,
+              "y": 48
+            },
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 64,
+              "y": 16
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 66,
+              "y": 82
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 108,
+              "y": 26
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "attack",
+              "from": {
+                "x": 106,
+                "y": 28
+              },
+              "to": {
+                "x": 38,
+                "y": 74
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 38,
+                "y": 72
+              },
+              "to": {
+                "x": 52,
+                "y": 50
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 54,
+                "y": 48
+              },
+              "to": {
+                "x": 78,
+                "y": 18
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 16
+              },
+              "to": {
+                "x": 80,
+                "y": 18
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 1 : Passe du non-passeur (p. 11)"
+  },
+  {
+    "id": "ex-cre-systeme-laisse",
+    "title": "Système « Laisse » collectif (transition sur balle gratuite)",
+    "summary": "Automatise le quadrillage collectif et le dégagement rapide sur l'annonce « LAISSE ! » dès que l'adversaire ne peut pas attaquer fort, afin de lancer une attaque à 3 options.",
+    "instructions": "1. Place 6 joueurs côté A en posture de contre/défense (teste tour à tour passeur arrière puis passeur avant) ; le coach alterne balles attaquées et balles gratuites hautes depuis côté B.\n2. Dès que l'adversaire ne peut pas frapper fort, les joueurs avant crient « LAISSE ! » : toute l'équipe décroche en un temps vers son quadrillage (passeur sprinte au filet, attaquants reculent aux 3 m, arrières couvrent court et fond).\n3. Tous les joueurs doivent être ARRÊTÉS avant le dernier contact adverse.\n4. Relance haute vers le passeur + attaque immédiate ; 10 répétitions par rotation.",
+    "coachingCues": [
+      "Annonce « LAISSE ! » le plus tôt possible pour déclencher tout le bloc collectif.",
+      "Sois arrêté à ta place AVANT que l'adversaire ne renvoie le ballon.",
+      "Finis proprement ta relance haute avant d'enchaîner ton élan d'attaque."
+    ],
+    "commonMistakes": [
+      "Rester collé au filet quand l'adversaire renvoie en manchette facile.",
+      "Se précipiter sur la relance et donner un ballon rasant au passeur."
+    ],
+    "variations": {
+      "easierForBronze": "Le coach annonce visuellement la balle gratuite (bras levé) pour automatiser le repli synchronisé.",
+      "harderForOr": "Enchaînement aléatoire attaque réelle / feinte / balle gratuite en 6 vs 6 avec bonus +2 pts sur kill après « Laisse »."
+    },
+    "phase": "tactical",
+    "targetSkills": [
+      "pass",
+      "defense",
+      "spike"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 6,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": true,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Posture contre → Annonce « LAISSE ! »",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "OH",
+              "x": 82,
+              "y": 22
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "MB",
+              "x": 82,
+              "y": 50
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "OP",
+              "x": 82,
+              "y": 78
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "L",
+              "x": 38,
+              "y": 26
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "OH2",
+              "x": 28,
+              "y": 50
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "S",
+              "x": 42,
+              "y": 74
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 132,
+              "y": 50
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 126,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 80,
+                "y": 22
+              },
+              "to": {
+                "x": 58,
+                "y": 18
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 80,
+                "y": 50
+              },
+              "to": {
+                "x": 60,
+                "y": 50
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 44,
+                "y": 74
+              },
+              "to": {
+                "x": 78,
+                "y": 62
+              }
+            }
+          ],
+          "zones": []
+        },
+        {
+          "id": "f2",
+          "label": "Quadrillage prêt → Relance & 3 options",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "OH",
+              "x": 58,
+              "y": 18
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "MB",
+              "x": 60,
+              "y": 50
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "OP",
+              "x": 62,
+              "y": 82
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "L",
+              "x": 36,
+              "y": 28
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "OH2",
+              "x": 30,
+              "y": 56
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "S",
+              "x": 78,
+              "y": 62
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 132,
+              "y": 50
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 38,
+              "y": 30
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 126,
+                "y": 50
+              },
+              "to": {
+                "x": 38,
+                "y": 30
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 40,
+                "y": 30
+              },
+              "to": {
+                "x": 76,
+                "y": 60
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 2 : Système Laisse (p. 13)"
+  },
+  {
+    "id": "ex-cre-systeme-soutien-3-2",
+    "title": "Système de soutien d'attaque 3 proches + 2 lointains (CRE)",
+    "summary": "Organise les 5 partenaires autour de l'attaquant en deux rideaux (3 joueurs proches + 2 lointains) pour récupérer les contres et permettre aux attaquants de prendre des risques.",
+    "instructions": "1. Dispositif 6 joueurs côté A contre 2 contreurs + coach côté B (sur caisson si possible).\n2. À chaque attaque en zone 4 (ou zone 2), les 5 coéquipiers forment deux arcs : 3 soutiens PROCHES à 2–2,5 m de l'attaquant (central, passeur/ailier, libéro/défenseur) et 2 soutiens LOINTAINS pour les balles contrées hautes ou déviées.\n3. Tous les joueurs de soutien doivent être ARRÊTÉS, très bas sur leurs appuis, mains écartées, avant-bras orientés vers le haut avant la frappe.\n4. Les contreurs cherchent à rabattre la balle (ou le coach claque une balle simulée contrée) : l'équipe doit relever haut au milieu du terrain et ré-attaquer !",
+    "coachingCues": [
+      "« Le soutien est l'âme de l'équipe » : prends la balle basse pour gagner du temps de lecture.",
+      "Regarde les mains du contre adverse, pas seulement le dos de ton attaquant.",
+      "Relève toujours HAUT vers le milieu du terrain pour relancer l'action."
+    ],
+    "commonMistakes": [
+      "Soutiens trop droits et trop loin de l'attaquant (trou béant juste derrière le contre).",
+      "Courir encore au moment où l'attaquant frappe."
+    ],
+    "variations": {
+      "easierForBronze": "Le coach bloque volontairement des balles souples dans les 3 m pour valider la position des deux rideaux.",
+      "harderForOr": "Match 6 vs 6 où toute récupération au soutien suivie d'un point rapporte 2 points bonus."
+    },
+    "phase": "tactical",
+    "targetSkills": [
+      "defense",
+      "spike",
+      "pass"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 6,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Rideau 3 proches + 2 lointains sur attaque zone 4",
+          "tokens": [
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 82,
+              "y": 16
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 74,
+              "y": 38
+            },
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 58,
+              "y": 34
+            },
+            {
+              "id": "l",
+              "type": "playerA",
+              "label": "L",
+              "x": 52,
+              "y": 18
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 42,
+              "y": 62
+            },
+            {
+              "id": "oh2",
+              "type": "playerA",
+              "label": "R6",
+              "x": 24,
+              "y": 38
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "B1",
+              "x": 96,
+              "y": 16
+            },
+            {
+              "id": "b2",
+              "type": "playerB",
+              "label": "B2",
+              "x": 96,
+              "y": 26
+            },
+            {
+              "id": "ball",
+              "type": "ball",
+              "label": "",
+              "x": 88,
+              "y": 18
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 92,
+                "y": 20
+              },
+              "to": {
+                "x": 60,
+                "y": 32
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 60,
+                "y": 32
+              },
+              "to": {
+                "x": 58,
+                "y": 54
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN — Travail technique en CRE (2020)",
+    "sourceChapter": "Ch. 2 : Système de soutien (p. 14)"
+  },
+  {
+    "id": "ex-fivb-combinaisons-multiples-croise",
+    "title": "Attaques combinées multiples : fixe, croisé & décalée (FIVB Niv. II)",
+    "summary": "Met en place les combinaisons offensives FIVB (fixe central + croisé ou tendue ailier + 2e ligne) pour fixer le contre adverse et créer des situations sans bloc.",
+    "instructions": "1. Côté attaque : Passeur + 3 attaquants (Central, R4, Pointu) + 1 attaquant 2e ligne (Pipe) ; côté défense : 3 contreurs + 2 défenseurs.\n2. Annonce la combinaison avant chaque réception parfaite (système de zones FIVB) : Combinaison A = Fixe devant du central + Croisé du R4 derrière lui ; Combinaison B = Tendue devant + Décalée (2e temps) dans l'intervalle ; Combinaison C = Fixe central + Pipe rapide zone 6.\n3. Le passeur observe le central adverse et choisit le finisseur libre.\n4. 2 points si l'attaquant frappe face à 0 ou 1 contreur, 1 point face à 2 contreurs ; 15 ballons puis rotation.",
+    "coachingCues": [
+      "Le central doit sauter « comme s'il recevait la balle à 100 % » pour réellement fixer le contre.",
+      "Le deuxième attaquant démarre son élan au moment où le central décolle : timing décalé, zéro collision.",
+      "Si la réception sort des 3 m, bascule immédiatement en jeu simple aux ailes."
+    ],
+    "commonMistakes": [
+      "Central qui fait un faux appel mou et n'attire aucun contreur.",
+      "Attaquant croisé qui part trop tôt et percute le central."
+    ],
+    "variations": {
+      "easierForBronze": "Travaille uniquement la combinaison Fixe central + Passe rapide zone 4 sans croisement.",
+      "harderForOr": "Enchaîne sur services réels flottants/smashés avec annonce codée par le passeur avant le service."
+    },
+    "phase": "tactical",
+    "targetSkills": [
+      "spike",
+      "set",
+      "pass"
+    ],
+    "recommendedSections": [
+      "or"
+    ],
+    "durationMinutes": 20,
+    "playersMin": 6,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Appel fixe central + croisé ailier + pipe",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 80,
+              "y": 62
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 62,
+              "y": 48
+            },
+            {
+              "id": "oh",
+              "type": "playerA",
+              "label": "OH",
+              "x": 58,
+              "y": 16
+            },
+            {
+              "id": "op",
+              "type": "playerA",
+              "label": "OP",
+              "x": 64,
+              "y": 86
+            },
+            {
+              "id": "pipe",
+              "type": "playerA",
+              "label": "Pipe",
+              "x": 42,
+              "y": 50
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "B1",
+              "x": 96,
+              "y": 24
+            },
+            {
+              "id": "b2",
+              "type": "playerB",
+              "label": "B2",
+              "x": 96,
+              "y": 50
+            },
+            {
+              "id": "b3",
+              "type": "playerB",
+              "label": "B3",
+              "x": 96,
+              "y": 76
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 48
+              },
+              "to": {
+                "x": 82,
+                "y": 52
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 58,
+                "y": 18
+              },
+              "to": {
+                "x": 80,
+                "y": 38
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 44,
+                "y": 50
+              },
+              "to": {
+                "x": 62,
+                "y": 50
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "ball",
+              "from": {
+                "x": 80,
+                "y": 60
+              },
+              "to": {
+                "x": 80,
+                "y": 38
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FIVB — Manuel pour Entraîneurs Niveau II (FR)",
+    "sourceChapter": "Ch. IV : Système offensif de combinaison de jeu (p. 60–66)"
+  },
+  {
+    "id": "ex-fivb-routine-mentale-switch",
+    "title": "Jeu de résilience mentale « Le Switch » & scénarios sous pression",
+    "summary": "Entraîne la bascule mentale immédiate après une faute ou un fait de jeu défavorable (respiration abdominale + routine de reconcentration) en format match scénarisé 6 vs 6.",
+    "instructions": "1. Match 6 vs 6 en manches courtes démarrant à 18–21 (l'équipe A part avec 3 points de retard, objectif 25 pts).\n2. Ajoute la règle du « Switch » : après toute faute directe (ou une décision arbitrale volontairement contestable du coach une fois par manche), l'équipe se rassemble 3 secondes, expire profondément, réalise un geste repère (tape dans la main + mot-clé « SUIVANT ! ») et repart immédiatement sur l'objectif technique du point suivant.\n3. Bonus +1 point si l'équipe menée réussit un side-out propre immédiatement après une faute directe.\n4. Inverse l'équipe menée sur la manche suivante et débriefe 2 minutes sur la gestion émotionnelle.",
+    "coachingCues": [
+      "Le volley est un sport d'erreurs : la clé n'est pas de ne jamais rater, mais de basculer en moins de 3 secondes.",
+      "Utilise la respiration abdominale (expiration lente) avant le service pour faire tomber la tension.",
+      "Concentre-toi sur une intention d'action (« réception haute ») plutôt que sur le score."
+    ],
+    "commonMistakes": [
+      "Ruminer la faute précédente et offrir 2 ou 3 points d'affilée à l'adversaire.",
+      "Se taire ou baisser la tête collectivement quand l'écart se creuse."
+    ],
+    "variations": {
+      "easierForBronze": "Démarre à 10–12 (match en 15 pts) en mettant l'accent sur les encouragements vocaux après chaque point.",
+      "harderForOr": "Démarre à 20–23 sans temps mort disponible — zéro faute de service tolérée (sinon -2 pts)."
+    },
+    "phase": "game",
+    "targetSkills": [
+      "serve",
+      "pass",
+      "spike",
+      "defense"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 20,
+    "playersMin": 8,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6 ballons",
+      "Tableau de score",
+      "Sifflet"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "6 vs 6 scénarisé (18–21) + routine Switch",
+          "tokens": [
+            {
+              "id": "a1",
+              "type": "playerA",
+              "label": "1",
+              "x": 30,
+              "y": 74
+            },
+            {
+              "id": "a2",
+              "type": "playerA",
+              "label": "6",
+              "x": 26,
+              "y": 50
+            },
+            {
+              "id": "a3",
+              "type": "playerA",
+              "label": "5",
+              "x": 30,
+              "y": 26
+            },
+            {
+              "id": "a4",
+              "type": "playerA",
+              "label": "4",
+              "x": 74,
+              "y": 24
+            },
+            {
+              "id": "a5",
+              "type": "playerA",
+              "label": "3",
+              "x": 74,
+              "y": 50
+            },
+            {
+              "id": "a6",
+              "type": "playerA",
+              "label": "2",
+              "x": 74,
+              "y": 76
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "1",
+              "x": 168,
+              "y": 26
+            },
+            {
+              "id": "b2",
+              "type": "playerB",
+              "label": "6",
+              "x": 152,
+              "y": 50
+            },
+            {
+              "id": "b3",
+              "type": "playerB",
+              "label": "5",
+              "x": 148,
+              "y": 74
+            },
+            {
+              "id": "b4",
+              "type": "playerB",
+              "label": "4",
+              "x": 106,
+              "y": 76
+            },
+            {
+              "id": "b5",
+              "type": "playerB",
+              "label": "3",
+              "x": 106,
+              "y": 50
+            },
+            {
+              "id": "b6",
+              "type": "playerB",
+              "label": "2",
+              "x": 106,
+              "y": 24
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 6
+            }
+          ],
+          "arrows": [
+            {
+              "id": "ar1",
+              "kind": "ball",
+              "from": {
+                "x": 164,
+                "y": 26
+              },
+              "to": {
+                "x": 34,
+                "y": 50
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "FFvolley DTN CRE (2020) & FIVB Manuel Entraîneurs Niveau II",
+    "sourceChapter": "Ch. 3 : Le Switch & Routines (p. 18–20) / Ch. VI : Préparation psychologique"
+  },
+  {
+    "id": "ex-so-base-drill",
+    "title": "Exercice B.A.S.E. (construire tous les fondamentaux en continu)",
+    "summary": "Exercice ultra-adaptable à 3 postes (A lance/sert par-dessus le filet → B réceptionne vers C → C passe/attrape) permettant à des joueurs de niveaux variés de progresser ensemble.",
+    "instructions": "1. Place 1 joueur en poste A (lanceur/serveur côté B), 1 joueur en poste B (réceptionneur zone 5/6 côté A) et 1 joueur en poste C (passeur/cible au filet zone 2/3 côté A) ; les autres forment une file fluide derrière A (ou 2 ateliers en miroir pour 12 joueurs).\n2. A envoie le ballon par-dessus le filet vers B (lancer haut pour Bronze, service réel pour Silver).\n3. B réceptionne proprement vers C ; C réalise une passe haute (ou attrape puis relance) vers l'aile et récupère le ballon.\n4. Rotation continue après chaque balle : A → B → C → retour en file A. Fixe un objectif de 10 réceptions jouables réussies.",
+    "coachingCues": [
+      "Chaque ballon arrive par-dessus le filet : installe dès le début la vraie lecture de trajectoire.",
+      "Oriente ton plateau vers la cible C au lieu de renvoyer tout droit par-dessus le filet.",
+      "Adapte la difficulté de l'envoi de A au niveau exact du joueur en B."
+    ],
+    "commonMistakes": [
+      "Renvoyer le ballon directement de l'autre côté du filet dès la 1re touche.",
+      "Laisser un temps mort lors des rotations entre A, B et C."
+    ],
+    "variations": {
+      "easierForBronze": "A lance à deux mains depuis la ligne des 3 m ; C attrape la réception et félicite immédiatement B.",
+      "harderForOr": "A sert de la ligne de fond, C passe à un 4e poste attaquant en zone 4 qui conclut l'action."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "pass",
+      "set",
+      "serve"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 10,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "8–10 ballons",
+      "Chariot à ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "A envoie → B réceptionne → C passe & rotation",
+          "tokens": [
+            {
+              "id": "pa",
+              "type": "playerB",
+              "label": "A",
+              "x": 136,
+              "y": 48
+            },
+            {
+              "id": "pa2",
+              "type": "playerB",
+              "label": "A2",
+              "x": 152,
+              "y": 48
+            },
+            {
+              "id": "pb",
+              "type": "playerA",
+              "label": "B",
+              "x": 38,
+              "y": 54
+            },
+            {
+              "id": "pc",
+              "type": "playerA",
+              "label": "C",
+              "x": 76,
+              "y": 32
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 130,
+              "y": 48
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 8
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 128,
+                "y": 48
+              },
+              "to": {
+                "x": 42,
+                "y": 54
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 42,
+                "y": 52
+              },
+              "to": {
+                "x": 74,
+                "y": 34
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "move",
+              "from": {
+                "x": 40,
+                "y": 60
+              },
+              "to": {
+                "x": 74,
+                "y": 38
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "Special Olympics — Teaching Volleyball Skills & Coaching Guide FR",
+    "sourceChapter": "Warm-Up & Passing Drills : BASE Drill (Build All Skills Efficiently)"
+  },
+  {
+    "id": "ex-so-3v3-dans-les-3m",
+    "title": "Jeu 3 contre 3 dans les 3 mètres (contrôle court & 3 touches)",
+    "summary": "Jeu réduit très ludique en 3 vs 3 limité strictement à la zone des 3 mètres de chaque côté du filet, obligeant toucher doux, passes courtes et jeu placé en 3 touches.",
+    "instructions": "1. Aligne 3 joueurs de chaque côté du filet exclusivement à l'intérieur de la zone des 3 m (avec 12 joueurs, fais tourner 2 équipes de 6 ou deux demi-terrains en parallèle).\n2. Le coach engage en lançant le ballon depuis la touche vers un joueur d'une équipe.\n3. Règles : l'équipe doit jouer en 3 touches (réception/contrôle → passe → attaque placée/feinte) et TOUT ballon sortant derrière la ligne des 3 m est faute !\n4. Manches courtes en 5 points directs ; l'équipe gagnante reste ou rotation complète toutes les 3 minutes.",
+    "coachingCues": [
+      "Amortis la balle avec les jambes : dans 3 mètres, la finesse bat la force.",
+      "Reste fléchi en permanence et anticipe les feintes derrière le filet.",
+      "Utilise toujours les 3 touches pour créer un angle d'attaque court."
+    ],
+    "commonMistakes": [
+      "Frapper trop fort et envoyer le ballon systématiquement derrière les 3 mètres.",
+      "Se gêner à trois faute de communiquer dès la 1re touche."
+    ],
+    "variations": {
+      "easierForBronze": "Autorise uniquement des passes hautes/manchettes contrôlées en 3e touche (sans frappe smashée).",
+      "harderForOr": "Autorise contres et feintes sautées au filet ; toute attaque gagnante dans les 3 m vaut 2 points."
+    },
+    "phase": "game",
+    "targetSkills": [
+      "pass",
+      "set",
+      "defense"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 6,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6 ballons",
+      "Plots marquant la ligne des 3 m"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "3 vs 3 strictement dans la zone des 3 m",
+          "tokens": [
+            {
+              "id": "a1",
+              "type": "playerA",
+              "label": "1",
+              "x": 74,
+              "y": 24
+            },
+            {
+              "id": "a2",
+              "type": "playerA",
+              "label": "2",
+              "x": 74,
+              "y": 50
+            },
+            {
+              "id": "a3",
+              "type": "playerA",
+              "label": "3",
+              "x": 74,
+              "y": 76
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "1",
+              "x": 106,
+              "y": 24
+            },
+            {
+              "id": "b2",
+              "type": "playerB",
+              "label": "2",
+              "x": 106,
+              "y": 50
+            },
+            {
+              "id": "b3",
+              "type": "playerB",
+              "label": "3",
+              "x": 106,
+              "y": 76
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 6
+            },
+            {
+              "id": "ball",
+              "type": "ball",
+              "label": "",
+              "x": 86,
+              "y": 14
+            }
+          ],
+          "arrows": [
+            {
+              "id": "ar1",
+              "kind": "ball",
+              "from": {
+                "x": 86,
+                "y": 14
+              },
+              "to": {
+                "x": 74,
+                "y": 24
+              }
+            },
+            {
+              "id": "ar2",
+              "kind": "ball",
+              "from": {
+                "x": 74,
+                "y": 28
+              },
+              "to": {
+                "x": 74,
+                "y": 46
+              }
+            },
+            {
+              "id": "ar3",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 50
+              },
+              "to": {
+                "x": 104,
+                "y": 74
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "Special Olympics — Teaching Volleyball Skills",
+    "sourceChapter": "Warm-Up & Passing Drills : 3 on 3 in 3 Drill"
+  },
+  {
+    "id": "ex-so-zigzag-direction",
+    "title": "Manchette & passe en Zig-Zag (changement de direction)",
+    "summary": "Atelier collectif simple et très efficace pour apprendre aux joueurs Bronze à orienter volontairement leur plateau et changer la direction du ballon.",
+    "instructions": "1. Aligne les joueurs sur deux rangées face à face, espacées de 3 à 4 mètres (sur un même demi-terrain, ex. 6 joueurs par rangée).\n2. Le coach lance le ballon au joueur A1 en bout de ligne → A1 oriente sa manchette (ou passe haute) en diagonale vers A2 en face → A2 renvoie en diagonale vers A3 → ainsi de suite en zig-zag jusqu'au dernier joueur.\n3. Arrivé au bout de la ligne, le dernier joueur inverse le sens pour faire revenir le ballon jusqu'à A1.\n4. Compte le nombre d'allers-retours complets sans que le ballon ne touche le sol (ou enchaîne 2 ballons en décalé).",
+    "coachingCues": [
+      "Oriente tes épaules et ton plateau vers ta cible AVANT de toucher le ballon.",
+      "Donne une trajectoire haute et calme pour aider le partenaire suivant.",
+      "Appelle le prénom du joueur à qui tu adresses le ballon."
+    ],
+    "commonMistakes": [
+      "Renvoyer le ballon droit devant soi au lieu de créer l'angle diagonal.",
+      "Coup de bras brusque qui fait sortir le ballon du couloir."
+    ],
+    "variations": {
+      "easierForBronze": "Rapproche les deux lignes à 3 m et autorise un contrôle-passe si besoin pour réussir l'aller-retour.",
+      "harderForOr": "Écarte à 5 m, impose uniquement des manchettes à une touche et lance 2 ballons en même temps."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "pass",
+      "set"
+    ],
+    "recommendedSections": [
+      "bronze"
+    ],
+    "durationMinutes": 12,
+    "playersMin": 6,
+    "playersOptimal": 10,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "4 ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Circulation diagonale en zig-zag",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 20,
+              "y": 28
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 36,
+              "y": 68
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 52,
+              "y": 28
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 68,
+              "y": 68
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 84,
+              "y": 28
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 100,
+              "y": 68
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 22,
+              "y": 32
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 22,
+                "y": 32
+              },
+              "to": {
+                "x": 35,
+                "y": 64
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 38,
+                "y": 64
+              },
+              "to": {
+                "x": 51,
+                "y": 32
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 54,
+                "y": 32
+              },
+              "to": {
+                "x": 67,
+                "y": 64
+              }
+            },
+            {
+              "id": "a4",
+              "kind": "ball",
+              "from": {
+                "x": 70,
+                "y": 64
+              },
+              "to": {
+                "x": 83,
+                "y": 32
+              }
+            },
+            {
+              "id": "a5",
+              "kind": "ball",
+              "from": {
+                "x": 86,
+                "y": 32
+              },
+              "to": {
+                "x": 99,
+                "y": 64
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "Special Olympics — Teaching Volleyball Skills",
+    "sourceChapter": "Passing Drills : Zig Zag Drill"
+  },
+  {
+    "id": "ex-so-flick-rundown-passe",
+    "title": "Passe rapide « Flick » & poursuite « Run Down » (mains vives)",
+    "summary": "Combine un travail de vivacité des doigts/poignets à 1 mètre (Flick) et un déplacement rapide pour se replacer face à la cible sur passe imparfaite (Run Down).",
+    "instructions": "1. Partie 1 — Flick (6 min, en duos) : Deux joueurs face à face à 1–1,5 m. Le lanceur pose doucement le ballon dans les mains hautes du passeur qui renvoie immédiatement d'un coup de doigts/poignets vif droit dans les mains du partenaire (15 reps puis inversion). Monte progressivement la hauteur de cible.\n2. Partie 2 — Run Down (9 min, en trios) : Lanceur en zone 6, Passeur en zone 2/3, Cible en zone 4. Le lanceur envoie des ballons décalés (courts, 3 m, côté droit) : le passeur sprinte sous le ballon, bloque ses appuis FACE à la zone 4 et adresse une passe haute propre.\n3. Rotation toutes les 8 passes.",
+    "coachingCues": [
+      "Sur le Flick : mains déjà formées tôt au-dessus du front, contact ultra-bref sans porter le ballon.",
+      "Sur le Run Down : fais toujours face à ta CIBLE (zone 4), pas à la provenance de la passe !",
+      "Reste bas en courant pour arriver stable sous le ballon."
+    ],
+    "commonMistakes": [
+      "Double contact parce que les mains arrivent trop tard autour du ballon.",
+      "Passer en restant orienté vers le réceptionneur au lieu de pivoter vers l'attaquant."
+    ],
+    "variations": {
+      "easierForBronze": "Lancers proches à 1–2 pas autour du passeur et cible fixe en zone 4.",
+      "harderForOr": "Ajoute des balles très basses obligeant une passe sautée ou un sauvetage en roulade vers zone 4."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "set"
+    ],
+    "recommendedSections": [
+      "bronze",
+      "silver"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "6–8 ballons"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Run Down : poursuite + orientation face zone 4",
+          "tokens": [
+            {
+              "id": "f1p",
+              "type": "playerA",
+              "label": "F",
+              "x": 32,
+              "y": 50
+            },
+            {
+              "id": "s1",
+              "type": "playerA",
+              "label": "S",
+              "x": 78,
+              "y": 62
+            },
+            {
+              "id": "t1",
+              "type": "playerA",
+              "label": "Z4",
+              "x": 76,
+              "y": 16
+            },
+            {
+              "id": "b1",
+              "type": "ball",
+              "label": "",
+              "x": 38,
+              "y": 50
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "ball",
+              "from": {
+                "x": 38,
+                "y": 50
+              },
+              "to": {
+                "x": 58,
+                "y": 72
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 78,
+                "y": 62
+              },
+              "to": {
+                "x": 60,
+                "y": 72
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "ball",
+              "from": {
+                "x": 60,
+                "y": 70
+              },
+              "to": {
+                "x": 76,
+                "y": 20
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "Special Olympics — Teaching Volleyball Skills",
+    "sourceChapter": "Hand Setting Drills : Flick Drill & Run Down Drill"
+  },
+  {
+    "id": "ex-usav-attaque-slide-pied-appel",
+    "title": "Attaque glissée (« Slide » / 1 pied) & angle d'élan à droite (USAV)",
+    "summary": "Enseigne l'angle d'élan parallèle au filet vers la mire droite et l'impulsion dynamique sur un pied (« Slide » / courue) pour déborder le contre central.",
+    "instructions": "1. Phase 1 (4 min, sans ballon) : Travail d'appuis de la courue (Slide) depuis le centre vers la zone 2 : course parallèle au filet le long des 2 m → impulsion explosive sur le pied gauche (pour droitier) en montant le genou droit haut, tout en restant face au terrain adverse.\n2. Phase 2 (5 min, lancer du coach) : Le coach lance une passe rapide derrière lui vers la zone 2 (1 m du filet) ; l'attaquant glisse le long du filet, frappe au sommet en croisant vers la zone 5 ou le long de la ligne zone 1.\n3. Phase 3 (6 min, sur passe réelle) : Enchaînement réception/relance → passe arrière rapide du passeur → attaque Slide face à un contreur central qui tente de suivre.",
+    "coachingCues": [
+      "Reste parallèle au filet pendant la course : ne plonge pas dans la bande !",
+      "Monte vigoureusement le genou libre pour gagner de la hauteur sur l'impulsion unipodale.",
+      "Garde les épaules ouvertes vers le terrain pour voir ligne ET grande diagonale."
+    ],
+    "commonMistakes": [
+      "Dériver dans le filet à cause d'une course trop perpendiculaire.",
+      "Sauter trop tôt avant d'avoir rejoint la zone de la passe arrière."
+    ],
+    "variations": {
+      "easierForBronze": "Travaille d'abord l'angle d'élan classique 3 pas en zone 2 parallèle à la ligne de touche sur passe haute.",
+      "harderForOr": "Alterne 1er temps devant et courue Slide derrière le passeur face à un double contre actif."
+    },
+    "phase": "technical",
+    "targetSkills": [
+      "spike",
+      "set"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 4,
+    "playersOptimal": 10,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "12 ballons",
+      "Chariot à ballons",
+      "2 plots cibles (zones 1 et 5)"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "Course parallèle au filet + impulsion 1 pied zone 2",
+          "tokens": [
+            {
+              "id": "s",
+              "type": "playerA",
+              "label": "S",
+              "x": 78,
+              "y": 54
+            },
+            {
+              "id": "mb",
+              "type": "playerA",
+              "label": "MB",
+              "x": 62,
+              "y": 52
+            },
+            {
+              "id": "b1",
+              "type": "playerB",
+              "label": "B",
+              "x": 96,
+              "y": 54
+            },
+            {
+              "id": "cn1",
+              "type": "cone",
+              "label": "",
+              "x": 152,
+              "y": 24
+            },
+            {
+              "id": "cn2",
+              "type": "cone",
+              "label": "",
+              "x": 156,
+              "y": 82
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 46,
+              "y": 46
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 64,
+                "y": 54
+              },
+              "to": {
+                "x": 80,
+                "y": 82
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "ball",
+              "from": {
+                "x": 78,
+                "y": 56
+              },
+              "to": {
+                "x": 80,
+                "y": 82
+              }
+            },
+            {
+              "id": "a3",
+              "kind": "attack",
+              "from": {
+                "x": 82,
+                "y": 82
+              },
+              "to": {
+                "x": 150,
+                "y": 26
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "USA Volleyball — Chapter 9: IMPACT Plus (The Skills)",
+    "sourceChapter": "Attacking Skills : Right-Side & Slide Approach"
+  },
+  {
+    "id": "ex-strength-explosivite-detente-gainage",
+    "title": "Circuit puissance verticale, pliométrie latérale & gainage volley",
+    "summary": "Circuit athlétique en salle tiré de Strength Training for Volleyball développant mobilité de hanches, détente latérale, stabilité d'épaules et gainage anti-rotation.",
+    "instructions": "1. Bloc Mobilité & Prévention (5 min) : Cossack Squats alternés (2×6/côté), Spidermans avec ouverture thoracique (2×5/côté), X-Walk latéral avec bande élastique (2×10 pas/côté) et Band Pull-Apart à 45° (2×12 reps).\n2. Bloc Gainage Volley (5 min) : Prone Cobra au sol (2×30 s pour la chaîne postérieure) + Planche stricte avec progression bras/jambe opposés (2×30 s) + Body Saw (2×10 reps).\n3. Bloc Puissance & Pliométrie (5 min) : Speed Skaters latéraux avec stabilisation 1 s sur une jambe (2×8/côté) + Sauts en longueur contrôlés avec réception silencieuse sur deux pieds (2×5 reps, 45 s de récup).",
+    "coachingCues": [
+      "Sur les Speed Skaters, fige chaque réception 1 seconde sur un pied : contrôle avant explosivité.",
+      "Sur le Band Pull-Apart à 45°, serre les omoplates vers le bas sans cambrer les lombaires.",
+      "Privilégie une qualité irréprochable sur des séries courtes en pleine saison (in-season)."
+    ],
+    "commonMistakes": [
+      "Laisser le genou rentrer vers l'intérieur lors des Cossack squats ou des réceptions latérales.",
+      "Transformer le circuit pliométrique en fatigue cardiovasculaire sans récupération."
+    ],
+    "variations": {
+      "easierForBronze": "Remplace les sauts explosifs par des fentes latérales contrôlées et planche statique 20 s.",
+      "harderForOr": "Ajoute un élastique autour des genoux sur les pas latéraux + saut vertical maximal enchaîné."
+    },
+    "phase": "warmup",
+    "targetSkills": [
+      "spike",
+      "block",
+      "defense"
+    ],
+    "recommendedSections": [
+      "silver",
+      "or"
+    ],
+    "durationMinutes": 15,
+    "playersMin": 2,
+    "playersOptimal": 12,
+    "playersMax": 12,
+    "coachesNeeded": 1,
+    "equipment": [
+      "Mini-élastiques & bandes",
+      "Tapis de sol (optionnel)"
+    ],
+    "courtScene": {
+      "viewMode": "full",
+      "showZones": false,
+      "frames": [
+        {
+          "id": "f1",
+          "label": "3 zones athlétiques : Mobilité, Gainage, Pliométrie",
+          "tokens": [
+            {
+              "id": "p1",
+              "type": "playerA",
+              "label": "1",
+              "x": 28,
+              "y": 28
+            },
+            {
+              "id": "p2",
+              "type": "playerA",
+              "label": "2",
+              "x": 28,
+              "y": 50
+            },
+            {
+              "id": "p3",
+              "type": "playerA",
+              "label": "3",
+              "x": 28,
+              "y": 72
+            },
+            {
+              "id": "p4",
+              "type": "playerA",
+              "label": "4",
+              "x": 64,
+              "y": 28
+            },
+            {
+              "id": "p5",
+              "type": "playerA",
+              "label": "5",
+              "x": 64,
+              "y": 50
+            },
+            {
+              "id": "p6",
+              "type": "playerA",
+              "label": "6",
+              "x": 64,
+              "y": 72
+            },
+            {
+              "id": "p7",
+              "type": "playerB",
+              "label": "7",
+              "x": 122,
+              "y": 30
+            },
+            {
+              "id": "p8",
+              "type": "playerB",
+              "label": "8",
+              "x": 122,
+              "y": 70
+            },
+            {
+              "id": "c1",
+              "type": "coach",
+              "label": "C",
+              "x": 90,
+              "y": 10
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a1",
+              "kind": "move",
+              "from": {
+                "x": 122,
+                "y": 30
+              },
+              "to": {
+                "x": 146,
+                "y": 30
+              }
+            },
+            {
+              "id": "a2",
+              "kind": "move",
+              "from": {
+                "x": 122,
+                "y": 70
+              },
+              "to": {
+                "x": 146,
+                "y": 70
+              }
+            }
+          ],
+          "zones": []
+        }
+      ]
+    },
+    "sourceBook": "Strength Training for Volleyball (Curtis Jackson, The Art of Coaching Volleyball)",
+    "sourceChapter": "Sections 1–3 : Prehab, Core & Lateral/Jump Power"
   }
 ]

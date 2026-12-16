@@ -49,7 +49,7 @@ import type {
 } from '../types/models';
 
 export function TrainingsPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user, coach, can } = useAuth();
   const {
     trainings,
@@ -63,7 +63,9 @@ export function TrainingsPage() {
   const [sectionTab, setSectionTab] = useState<SectionTier>(
     SECTION_TIERS.includes(initialSection) ? initialSection : 'silver'
   );
-  const [selectedTrainingId, setSelectedTrainingId] = useState<string | null>(null);
+  const [selectedTrainingId, setSelectedTrainingId] = useState<string | null>(
+    () => searchParams.get('trainingId') || null
+  );
 
   const [builderOpen, setBuilderOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -91,6 +93,49 @@ export function TrainingsPage() {
   const canCreate = can('trainings', 'create');
   const canEdit = can('trainings', 'edit');
   const canDelete = can('trainings', 'delete');
+
+  // Synchronise la sélection ou l'ouverture du constructeur depuis les paramètres URL (?trainingId / ?addExercise)
+  useEffect(() => {
+    const paramSec = searchParams.get('section') as SectionTier | null;
+    if (paramSec && SECTION_TIERS.includes(paramSec)) {
+      setSectionTab(paramSec);
+    }
+    const paramTrainingId = searchParams.get('trainingId');
+    if (paramTrainingId) {
+      setSelectedTrainingId(paramTrainingId);
+    }
+    const addExId = searchParams.get('addExercise');
+    if (addExId && canCreate && exercises.length > 0) {
+      const targetEx = exercises.find((e) => e.id === addExId);
+      if (targetEx) {
+        const sec: SectionTier =
+          paramSec && SECTION_TIERS.includes(paramSec)
+            ? paramSec
+            : targetEx.recommendedSections[0] || sectionTab;
+        setEditingId(null);
+        setSection(sec);
+        setSectionTab(sec);
+        setDate(new Date().toISOString().slice(0, 10));
+        setTitle(`Entraînement ${SECTION_META[sec].label}`);
+        setBlocks([
+          {
+            blockId: `blk_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 5)}`,
+            exerciseId: targetEx.id,
+            title: targetEx.title,
+            phase: targetEx.phase,
+            targetSkills: [...targetEx.targetSkills],
+            durationMinutes: targetEx.durationMinutes,
+            customNotes: '',
+          },
+        ]);
+        setPickerSearch('');
+        setBuilderOpen(true);
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete('addExercise');
+        setSearchParams(nextParams, { replace: true });
+      }
+    }
+  }, [searchParams, setSearchParams, canCreate, exercises, sectionTab]);
 
   const sectionTrainings = useMemo(
     () => trainings.filter((t) => t.section === sectionTab),
